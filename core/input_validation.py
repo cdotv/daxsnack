@@ -20,6 +20,13 @@ def instrument_code(value: str) -> str:
     return value
 
 
+def portfolio_universe(value: str) -> str:
+    """A portfolio filter can contain multiple terms but never CLI options."""
+    if value and not re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_.,| +:-]{0,4095}", value):
+        raise ValueError("Invalid portfolio universe")
+    return value
+
+
 def _safe_components(path: Path) -> None:
     for component in path.parts[1:]:
         if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9._ +()-]{0,254}", component):

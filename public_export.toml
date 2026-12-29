@@ -1520,3 +1520,7 @@ target = "core/input_validation.py"
 [[public_file]]
 path = "tests/test_validated_inputs.py"
 target = "tests/test_validated_inputs.py"
+
+[[public_file]]
+path = "tools/candle_refresh.py"
+target = "tools/candle_refresh.py"

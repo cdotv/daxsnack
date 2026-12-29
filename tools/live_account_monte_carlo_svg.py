@@ -629,20 +629,18 @@ def render_svg(
 
 def main() -> int:
     args = parse_args()
-    args.json_out = data_file(args.json_out)
-    args.svg_out = data_file(args.svg_out, ".svg")
-    if args.snapshot:
-        args.snapshot = data_file(args.snapshot)
-    if args.log:
-        args.log = data_file(args.log, ".log", ".txt")
-    if args.log and os.path.exists(args.log):
+    json_out = data_file(args.json_out)
+    svg_out = data_file(args.svg_out, ".svg")
+    snapshot_path = data_file(args.snapshot) if args.snapshot else ""
+    log_path = data_file(args.log, ".log", ".txt") if args.log else ""
+    if log_path and os.path.exists(log_path):
         raw_equity = _load_live_equity_from_log(
-            args.log, args.snapshot, since=str(args.since or "")
+            log_path, snapshot_path, since=str(args.since or "")
         )
         source_kind = "account_snapshot.log"
     else:
         raw_equity = _load_live_equity_series(
-            args.history, args.snapshot, since=str(args.since or "")
+            args.history, snapshot_path, since=str(args.since or "")
         )
         source_kind = "account_history.json"
     if len(raw_equity) < 10:
@@ -682,8 +680,8 @@ def main() -> int:
 
     metrics = _metrics_from_returns(returns)
     snapshot = (
-        _read_json(args.snapshot)
-        if args.snapshot and os.path.exists(args.snapshot)
+        _read_json(snapshot_path)
+        if snapshot_path and os.path.exists(snapshot_path)
         else {}
     )
     snapshot_total_delta_pct = 0.0
@@ -698,8 +696,8 @@ def main() -> int:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "history_path": str(args.history),
-        "log_path": str(args.log),
-        "snapshot_path": str(args.snapshot),
+        "log_path": str(log_path),
+        "snapshot_path": str(snapshot_path),
         "source_kind": source_kind,
         "since": str(args.since or ""),
         "config": {
@@ -745,8 +743,8 @@ def main() -> int:
         "monte_carlo_summary": summary,
     }
 
-    Path(args.json_out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.json_out).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    Path(json_out).parent.mkdir(parents=True, exist_ok=True)
+    Path(json_out).write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     render_svg(
         equity=equity,
@@ -768,11 +766,11 @@ def main() -> int:
             "visible_paths": int(args.paths),
             "snapshot_total_delta_pct": float(snapshot_total_delta_pct),
         },
-        out_path=args.svg_out,
+        out_path=svg_out,
     )
 
-    print(f"Saved JSON: {args.json_out}")
-    print(f"Saved SVG: {args.svg_out}")
+    print(f"Saved JSON: {json_out}")
+    print(f"Saved SVG: {svg_out}")
     return 0
 
 

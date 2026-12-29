@@ -179,6 +179,51 @@ def _save_restart_state(path: str, state: dict[str, float]) -> None:
         Path(tmp.name).unlink(missing_ok=True)
 
 
+def _supervisor_targets(requested: list[str]) -> list[str]:
+    """Resolve names against the local supervisor before restarting any target."""
+    syntax = re.compile(
+        r"[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,80}(?::(?:[a-zA-Z0-9_.-]{1,80}|\*))?"
+    )
+    for name in requested:
+        if not syntax.fullmatch(name) or name.lower() == "all":
+            raise ValueError("Invalid supervisor target")
+
+    # The scheduled emergency recovery must also work under process pressure.
+    # Other names are selected only from the supervisor's own inventory.
+    approved = {"streams:*": "streams:*"}
+    if any(name not in approved for name in requested):
+        status = subprocess.run(
+            ["supervisorctl", "status"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        # Supervisor also returns nonzero for stopped processes.
+        for line in status.stdout.splitlines():
+            fields = line.split()
+            if len(fields) < 2 or fields[1] not in {
+                "STOPPED",
+                "STARTING",
+                "RUNNING",
+                "BACKOFF",
+                "STOPPING",
+                "EXITED",
+                "FATAL",
+                "UNKNOWN",
+            }:
+                continue
+            name = fields[0]
+            if syntax.fullmatch(name) and name.lower() != "all":
+                approved[name] = name
+                if ":" in name:
+                    group = name.partition(":")[0] + ":*"
+                    approved[group] = group
+    if any(name not in approved for name in requested):
+        raise ValueError("Unknown supervisor target")
+    return [approved[name] for name in requested]
+
+
 def _maybe_restart_supervisor(args: argparse.Namespace, report: str) -> str:
     targets = [str(t).strip() for t in args.restart_supervisor if str(t).strip()]
     if not targets:
@@ -194,15 +239,7 @@ def _maybe_restart_supervisor(args: argparse.Namespace, report: str) -> str:
         )
 
     results: list[str] = []
-    for target in targets:
-        if (
-            not re.fullmatch(
-                r"[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,80}(?::(?:[a-zA-Z0-9_.-]{1,80}|\*))?",
-                target,
-            )
-            or target.lower() == "all"
-        ):
-            raise ValueError("Invalid supervisor target")
+    for target in _supervisor_targets(targets):
         cmd = ["supervisorctl", "restart", target]
         try:
             proc = subprocess.run(

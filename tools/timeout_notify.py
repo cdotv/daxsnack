@@ -189,14 +189,10 @@ def _configured_job(argv):
     return None
 
 
-def checked_job(command: Sequence[str], cwd: str) -> list[str]:
-    """Restrict the scheduler to project jobs or exact operator-approved commands."""
-    if os.path.realpath(cwd) != os.path.realpath(ROOT):
-        raise ValueError("Start scheduled tasks from the project directory")
-    args = list(command)
-    custom = _configured_job(args)
-    if custom:
-        return custom
+def _project_job(args: list[str]) -> list[str]:
+    """Build the arguments for one of the project's two Python entry points."""
+    if not isinstance(args, list) or not all(isinstance(part, str) for part in args):
+        raise ValueError("Expected a list of scheduler arguments")
     if len(args) < 2 or args[0] not in {
         sys.executable,
         "python",
@@ -256,12 +252,47 @@ def checked_job(command: Sequence[str], cwd: str) -> list[str]:
     return result
 
 
+def _run_project_job() -> int:
+    """Parse the job again in the child. Never interpret a script path or shell text."""
+    command = _project_job(json.load(sys.stdin))
+    if command[1] == os.path.join(ROOT, "manage.py"):
+        from manage import main as entry
+    else:
+        from backtest_all import main as entry
+
+    sys.argv = command[1:]
+    return entry() or 0
+
+
+def _start_job(command: Sequence[str], cwd: str) -> tuple[subprocess.Popen, str | None]:
+    if os.path.realpath(cwd) != os.path.realpath(ROOT):
+        raise ValueError("Start scheduled tasks from the project directory")
+    args = list(command)
+    custom = _configured_job(args)
+    if custom:
+        # Only the owner's exact configured vector may start an external program.
+        return subprocess.Popen(custom, cwd=ROOT, start_new_session=True), None
+    payload = json.dumps(_project_job(args))
+    proc = subprocess.Popen(
+        [
+            sys.executable,
+            "-I",
+            os.path.join(HERE, "timeout_notify.py"),
+            "--run-project-job",
+        ],
+        cwd=ROOT,
+        stdin=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    return proc, payload
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     started = datetime.now(timezone.utc)
     cwd = os.path.abspath(args.cwd or os.getcwd())
-    command = checked_job(args.command, cwd)
-    command_text = os.path.basename(command[0])
+    command_text = os.path.basename(args.command[0])
 
     print(
         f"{started.isoformat()} START timeout_notify label={args.label} "
@@ -269,7 +300,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         flush=True,
     )
     try:
-        proc = subprocess.Popen(command, cwd=cwd, start_new_session=True)
+        proc, payload = _start_job(args.command, cwd)
     except Exception as exc:
         print(f"timeout_notify: failed to start command: {exc}", file=sys.stderr)
         return 127
@@ -277,7 +308,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     timed_out = False
     killed = False
     try:
-        exit_code = proc.wait(timeout=float(args.limit))
+        if payload is None:
+            exit_code = proc.wait(timeout=float(args.limit))
+        else:
+            proc.communicate(input=payload, timeout=float(args.limit))
+            exit_code = proc.returncode
     except subprocess.TimeoutExpired:
         timed_out = True
         timeout_at = datetime.now(timezone.utc)
@@ -288,6 +323,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             flush=True,
         )
         exit_code, killed = _terminate_process_group(proc, float(args.kill_after))
+        if proc.stdin is not None:
+            proc.stdin.close()
         finished = datetime.now(timezone.utc)
         runtime = (finished - started).total_seconds()
         body = "\n".join(
@@ -330,4 +367,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--run-project-job"]:
+        raise SystemExit(_run_project_job())
     raise SystemExit(main())

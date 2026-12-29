@@ -39,6 +39,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from core.input_validation import data_file, instrument_code
+from tools.candle_refresh import refresh_candles
 from core.broker_url import broker_url
 from core.runtime_limits import apply_process_thread_env_defaults
 
@@ -703,21 +704,8 @@ def _refresh_candles(
 ) -> None:
     """Best-effort candle refresh so downstream sweeps see latest data."""
     _apply_startup_login_jitter_once()
-    fetch_cmd = [
-        sys.executable,
-        os.path.join(ROOT, "manage.py"),
-        "fetch_candles",
-        "--epic=" + instrument_code(epic),
-        "--max",
-        "30",
-        "--merge-today",
-    ]
-    if include_hourly:
-        fetch_cmd.append("--hourly")
-        if hourly_days is not None and int(hourly_days) > 0:
-            fetch_cmd += ["--hourly-days", str(int(hourly_days))]
-    print("> Refreshing candles:", " ".join(fetch_cmd))
-    proc = subprocess.run(fetch_cmd, capture_output=True, text=True)
+    print("> Refreshing candles:", instrument_code(epic))
+    proc = refresh_candles(epic, include_hourly=include_hourly, hourly_days=hourly_days)
     out = (proc.stdout or "").strip()
     err = (proc.stderr or "").strip()
     _record_output_issues(out)

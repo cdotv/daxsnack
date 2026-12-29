@@ -45,7 +45,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from core.input_validation import data_file
+from core.input_validation import data_file, portfolio_universe
 from core.broker_url import broker_url
 from core.runtime_limits import apply_process_thread_env_defaults
 
@@ -226,7 +226,13 @@ def parse_args() -> argparse.Namespace:
         default=0.01,
         help="Base per-trade risk used in strategy runs (e.g., 0.01 equals 1 percent).",
     )
-    p.add_argument(
+    source = p.add_mutually_exclusive_group()
+    source.add_argument(
+        "--universe-stdin",
+        action="store_true",
+        help="Read the filter from standard input.",
+    )
+    source.add_argument(
         "--universe",
         type=str,
         default="",
@@ -459,7 +465,10 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     p.add_argument("--debug", action="store_true")
-    return p.parse_args()
+    args = p.parse_args()
+    if args.universe_stdin:
+        args.universe = portfolio_universe(sys.stdin.read(4097))
+    return args
 
 
 def _filter_instruments(rows: List[dict], universe: str) -> List[dict]:

@@ -11,7 +11,6 @@ import argparse
 import json
 import math
 import os
-import re
 import sys
 import tempfile
 import subprocess
@@ -23,7 +22,8 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from core.input_validation import data_file, instrument_code
+from core.input_validation import data_file, portfolio_universe
+from tools.candle_refresh import refresh_candles
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -93,20 +93,12 @@ def _refresh_candles(
     hourly_days: Optional[int] = None,
 ) -> None:
     """Best-effort refresh so gate runs on recent data."""
-    fetch_cmd = [
-        sys.executable,
-        os.path.join(REPO_ROOT, "manage.py"),
-        "fetch_candles",
-        "--epic=" + instrument_code(epic),
-        "--max",
-        str(max(1, int(daily_max))),
-        "--merge-today",
-    ]
-    if include_hourly:
-        fetch_cmd.append("--hourly")
-        if hourly_days is not None and int(hourly_days) > 0:
-            fetch_cmd += ["--hourly-days", str(int(hourly_days))]
-    proc = subprocess.run(fetch_cmd, capture_output=True, text=True)
+    proc = refresh_candles(
+        epic,
+        daily_max=daily_max,
+        include_hourly=include_hourly,
+        hourly_days=hourly_days,
+    )
     if proc.returncode != 0:
         out = (proc.stdout or "").strip()
         err = (proc.stderr or "").strip()
@@ -594,11 +586,7 @@ def _parse_window_sets(spec: str) -> List[List[int]]:
 
 
 def _run_portfolio_compare(gate_path: str, args: argparse.Namespace) -> Dict[str, Any]:
-    universe = str(args.universe or "")
-    if universe and not re.fullmatch(
-        r"[a-zA-Z0-9_][a-zA-Z0-9_.,| +:-]{0,4095}", universe
-    ):
-        raise ValueError("Invalid portfolio universe")
+    universe = portfolio_universe(str(args.universe or ""))
     cmd = [
         sys.executable,
         os.path.join(REPO_ROOT, "tools", "portfolio_compare.py"),
@@ -618,7 +606,7 @@ def _run_portfolio_compare(gate_path: str, args: argparse.Namespace) -> Dict[str
         str(int(args.grid_max_concurrent_trades)),
         "--max-concurrent-crypto-trades",
         str(int(args.grid_max_concurrent_crypto_trades)),
-        "--universe=" + universe,
+        "--universe-stdin",
         "--instrument-gate=" + data_file(gate_path),
         "--emit-series",
     ]
@@ -628,7 +616,7 @@ def _run_portfolio_compare(gate_path: str, args: argparse.Namespace) -> Dict[str
         cmd.append("--vse-entry-on-touch")
     if bool(getattr(args, "vse_entry_on_touch_hourly", False)):
         cmd.append("--cached-intraday-only")
-    out = subprocess.check_output(cmd, text=True)
+    out = subprocess.check_output(cmd, input=universe, text=True)
     try:
         return json.loads(out)
     except Exception:

@@ -1,5 +1,6 @@
 import os
 import random
+import sys
 import time
 from typing import Dict, List, Iterable
 
@@ -8,6 +9,8 @@ import requests
 from decouple import config as dconfig
 from django.core.management.base import BaseCommand
 
+from core.broker_url import broker_url
+from core.input_validation import instrument_code
 from core.capital_auth import get_token_headers_with_retry, CAPITAL_BASE
 from core.management.commands.setup_of_the_day import (
     fetch_last_n_day_candles,
@@ -92,7 +95,11 @@ def _capital_get_prices(
 ) -> tuple[int, dict]:
     last_resp: requests.Response | None = None
     for attempt in range(max(1, int(retries))):
-        resp = requests.get(url, headers=headers, params=params, timeout=30)
+        resp = requests.get(
+            url, headers=headers, params=params, timeout=30, allow_redirects=False
+        )
+        if 300 <= resp.status_code < 400:
+            raise requests.HTTPError("Unexpected candle price redirect", response=resp)
         last_resp = resp
         if debug:
             print(f"[DBG] → status={resp.status_code}, bytes={len(resp.content)}")
@@ -121,7 +128,7 @@ def _fetch_intraday_candles_recent(
     max_n: int = 96,
     debug: bool = False,
 ) -> pd.DataFrame:
-    url = f"{CAPITAL_BASE}/api/v1/prices/{epic}"
+    url = broker_url(CAPITAL_BASE, "prices", epic)
     params = {"resolution": resolution, "max": int(max_n)}
     if debug:
         print(f"[DBG] GET {url}?resolution={resolution}&max={max_n}")
@@ -146,7 +153,7 @@ def _fetch_intraday_history(
     max_per: int = 500,
     debug: bool = False,
 ) -> pd.DataFrame:
-    url = f"{CAPITAL_BASE}/api/v1/prices/{epic}"
+    url = broker_url(CAPITAL_BASE, "prices", epic)
     out: List[pd.DataFrame] = []
     bar_delta = _resolution_bar_delta(resolution)
     start_dt = pd.Timestamp(start_dt).tz_localize(None)
@@ -208,10 +215,15 @@ class Command(BaseCommand):
     requires_system_checks = []
 
     def add_arguments(self, parser):
-        parser.add_argument(
+        source = parser.add_mutually_exclusive_group(required=True)
+        source.add_argument(
+            "--epic-stdin",
+            action="store_true",
+            help="Read one instrument code from standard input.",
+        )
+        source.add_argument(
             "--epic",
             action="append",
-            required=True,
             help="EPIC(s) separated by '|' or ','; may be specified multiple times.",
         )
         parser.add_argument(
@@ -258,7 +270,10 @@ class Command(BaseCommand):
         parser.add_argument("--debug", action="store_true")
 
     def handle(self, *args, **opts):
-        epics = _parse_epics(opts.get("epic", []) or [])
+        if opts.get("epic_stdin"):
+            epics = [instrument_code(sys.stdin.read(129)).upper()]
+        else:
+            epics = _parse_epics(opts.get("epic", []) or [])
         if not epics:
             self.stderr.write("No EPICs provided.")
             return
