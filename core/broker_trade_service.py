@@ -4,10 +4,11 @@ import math
 import time
 from typing import Any, Callable, Dict, Optional, Tuple
 
+from core.broker_url import broker_url
 import requests
 from decouple import config as _dc
 
-from core.capital_auth import get_token_headers_with_retry_for_base
+from core.capital_auth import checked_base, get_token_headers_with_retry_for_base
 
 TERMINAL_CONFIRM_FAILURE_STATUSES = frozenset({"REJECTED", "FAILED", "ERROR"})
 
@@ -63,8 +64,9 @@ def ensure_account_header(
         return
     try:
         r = requests.get(
-            f"{str(api_base).rstrip('/')}/api/v1/accounts",
+            f"{checked_base(api_base)}/api/v1/accounts",
             headers=headers,
+            allow_redirects=False,
             timeout=timeout,
         )
         if not r.ok:
@@ -84,6 +86,7 @@ def build_trade_headers(api_base: str, debug: bool = False) -> Dict[str, str]:
     headers = get_token_headers_with_retry_for_base(
         api_base, debug=debug, retries=3, base_delay=0.7
     )
+    api_base = checked_base(api_base)
     hdrs = dict(headers or {})
     _attach_api_key(hdrs)
     hdrs.setdefault("Accept", "application/json")
@@ -106,10 +109,12 @@ def resolve_confirm(
     deal_ref = out.get("dealReference")
     if not isinstance(deal_ref, str) or not deal_ref:
         return out
-    conf_url = f"{str(api_base).rstrip('/')}/api/v1/confirms/{deal_ref}"
+    conf_url = broker_url(checked_base(api_base), "confirms", deal_ref)
     for attempt in range(1, attempts + 1):
         try:
-            r = requests.get(conf_url, headers=headers, timeout=timeout)
+            r = requests.get(
+                conf_url, headers=headers, allow_redirects=False, timeout=timeout
+            )
             if r.ok:
                 cj = _json_or_empty(r)
                 try:
@@ -151,10 +156,10 @@ def resolve_open_deal_id_from_positions(
     if not target_epic or not target_direction or target_size is None:
         return None
 
-    url = f"{str(api_base).rstrip('/')}/api/v1/positions"
+    url = f"{checked_base(api_base)}/api/v1/positions"
     for attempt in range(1, 7):
         try:
-            resp = requests.get(url, headers=headers, timeout=20)
+            resp = requests.get(url, headers=headers, allow_redirects=False, timeout=20)
             if resp.ok:
                 data = _json_or_empty(resp)
                 items = data.get("positions") if isinstance(data, dict) else None
@@ -246,8 +251,6 @@ def submit_open_order(
     Submit a trade open order (POST /positions).
     Returns: (ok, ack, error_message, headers_used)
     """
-    from core.capital_auth import checked_base
-
     api_base = checked_base(api_base)
     from core.capital_auth import LIVE_CAPITAL_BASE, live_new_trades_enabled
 
@@ -262,16 +265,18 @@ def submit_open_order(
         hdrs.setdefault("Content-Type", "application/json")
         ensure_account_header(api_base, hdrs)
 
-    url = f"{str(api_base).rstrip('/')}/api/v1/positions"
+    url = f"{checked_base(api_base)}/api/v1/positions"
     # No authentication/account HTTP work may intervene between this guard
     # and the POST. A refusal is guaranteed to mean no order was submitted.
     if before_submit is not None:
         before_submit(order)
     try:
-        resp = requests.post(url, headers=hdrs, json=order, timeout=timeout)
+        resp = requests.post(
+            url, headers=hdrs, json=order, allow_redirects=False, timeout=timeout
+        )
     except Exception as e:
         return False, {}, f"open_error: {e}", hdrs
-    if not resp.ok:
+    if not resp.ok or not 200 <= resp.status_code < 300:
         return False, {}, f"open_http_{resp.status_code}: {resp.text}", hdrs
 
     ack = _json_or_empty(resp)
@@ -331,8 +336,6 @@ def submit_close_order(
     - Else: POST /positions.
     Returns: (ok, ack, error_message, headers_used)
     """
-    from core.capital_auth import checked_base
-
     api_base = checked_base(api_base)
     hdrs = dict(headers or {})
     if not hdrs:
@@ -347,20 +350,32 @@ def submit_close_order(
     resp: Optional[requests.Response] = None
     try:
         if isinstance(deal_id, str) and deal_id:
-            url_del = f"{base}/api/v1/positions/{deal_id}"
-            resp = requests.delete(url_del, headers=hdrs, timeout=timeout)
+            url_del = broker_url(base, "positions", deal_id)
+            resp = requests.delete(
+                url_del, headers=hdrs, allow_redirects=False, timeout=timeout
+            )
             if (not resp.ok) and bool(allow_post_fallback_on_delete_failure):
                 url_post = f"{base}/api/v1/positions"
                 resp = requests.post(
-                    url_post, headers=hdrs, json=order, timeout=timeout
+                    url_post,
+                    headers=hdrs,
+                    json=order,
+                    allow_redirects=False,
+                    timeout=timeout,
                 )
         else:
             url_post = f"{base}/api/v1/positions"
-            resp = requests.post(url_post, headers=hdrs, json=order, timeout=timeout)
+            resp = requests.post(
+                url_post,
+                headers=hdrs,
+                json=order,
+                allow_redirects=False,
+                timeout=timeout,
+            )
     except Exception as e:
         return False, {}, f"close_error: {e}", hdrs
 
-    if resp is None or not resp.ok:
+    if resp is None or not resp.ok or not 200 <= resp.status_code < 300:
         if resp is None:
             return False, {}, "close_error: no response", hdrs
         return False, {}, f"close_http_{resp.status_code}: {resp.text}", hdrs
@@ -388,8 +403,6 @@ def submit_stop_update(
     if not (isinstance(deal_id, str) and deal_id):
         return False, "missing_deal_id", dict(headers or {})
 
-    from core.capital_auth import checked_base
-
     api_base = checked_base(api_base)
     hdrs = dict(headers or {})
     if not hdrs:
@@ -406,8 +419,10 @@ def submit_stop_update(
         "guaranteedStop": bool(guaranteed_stop),
     }
     try:
-        url1 = f"{base}/api/v1/positions/{deal_id}"
-        resp = requests.put(url1, headers=hdrs, json=body1, timeout=timeout)
+        url1 = broker_url(base, "positions", deal_id)
+        resp = requests.put(
+            url1, headers=hdrs, json=body1, allow_redirects=False, timeout=timeout
+        )
         if 200 <= resp.status_code < 300:
             return True, "", hdrs
 
@@ -417,7 +432,9 @@ def submit_stop_update(
             "guaranteedStop": bool(guaranteed_stop),
         }
         url2 = f"{base}/api/v1/positions/otc"
-        resp2 = requests.put(url2, headers=hdrs, json=body2, timeout=timeout)
+        resp2 = requests.put(
+            url2, headers=hdrs, json=body2, allow_redirects=False, timeout=timeout
+        )
         if 200 <= resp2.status_code < 300:
             return True, "", hdrs
         return False, f"stop_http_{resp.status_code}/{resp2.status_code}", hdrs

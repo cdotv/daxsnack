@@ -64,7 +64,11 @@ def _manifest_has_hashed_outputs(manifest_path: Path) -> bool:
 
 
 def _run_collectstatic(python_bin: str) -> bool:
-    cmd = [python_bin, str(REPO_ROOT / "manage.py"), "collectstatic", "--noinput"]
+    # Do not let a CLI option select an arbitrary program. Invoke this
+    # checker with the desired virtual environment's interpreter.
+    if not os.path.samefile(python_bin, sys.executable):
+        raise ValueError("Use the active Python environment for static collection")
+    cmd = [sys.executable, str(REPO_ROOT / "manage.py"), "collectstatic", "--noinput"]
     res = subprocess.run(cmd, cwd=str(REPO_ROOT))
     return res.returncode == 0
 
@@ -89,7 +93,7 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument(
         "--python-bin",
         default=sys.executable,
-        help="Python binary used for collectstatic.",
+        help="Must refer to the current Python interpreter.",
     )
     return ap.parse_args()
 

@@ -17,6 +17,7 @@ import sys
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from core.input_validation import data_file
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -71,6 +72,7 @@ def _load_candidates(
 ) -> List[Candidate]:
     out: List[Candidate] = []
     try:
+        path = data_file(path)
         with open(path, "r", encoding="utf-8") as f:
             payload = json.load(f)
     except Exception:

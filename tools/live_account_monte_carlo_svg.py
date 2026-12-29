@@ -16,6 +16,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
+from core.input_validation import data_file
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -65,6 +66,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def _read_json(path: str) -> Any:
+    path = data_file(path)
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -74,6 +76,7 @@ def _load_live_equity_from_log(
 ) -> pd.Series:
     rows: dict[int, float] = {}
     pending_ts: str | None = None
+    log_path = data_file(log_path, ".log", ".txt")
     with open(log_path, "r", encoding="utf-8", errors="replace") as fh:
         for raw in fh:
             line = raw.rstrip("\n")
@@ -94,7 +97,7 @@ def _load_live_equity_from_log(
                     rows[ts] = float(eq)
                 pending_ts = None
 
-    if snapshot_path and os.path.exists(snapshot_path):
+    if snapshot_path and os.path.exists(data_file(snapshot_path)):
         snap = _read_json(snapshot_path)
         if isinstance(snap, dict):
             try:
@@ -144,7 +147,7 @@ def _load_live_equity_series(
             continue
         rows[ts] = eq
 
-    if snapshot_path and os.path.exists(snapshot_path):
+    if snapshot_path and os.path.exists(data_file(snapshot_path)):
         snap = _read_json(snapshot_path)
         if isinstance(snap, dict):
             try:
@@ -619,12 +622,19 @@ def render_svg(
         )
     )
     svg.append("</svg>")
+    out_path = data_file(out_path, ".svg")
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     Path(out_path).write_text("\n".join(svg), encoding="utf-8")
 
 
 def main() -> int:
     args = parse_args()
+    args.json_out = data_file(args.json_out)
+    args.svg_out = data_file(args.svg_out, ".svg")
+    if args.snapshot:
+        args.snapshot = data_file(args.snapshot)
+    if args.log:
+        args.log = data_file(args.log, ".log", ".txt")
     if args.log and os.path.exists(args.log):
         raw_equity = _load_live_equity_from_log(
             args.log, args.snapshot, since=str(args.since or "")

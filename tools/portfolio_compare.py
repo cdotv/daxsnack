@@ -45,6 +45,8 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
+from core.input_validation import data_file
+from core.broker_url import broker_url
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -520,6 +522,7 @@ def _filter_by_instrument_gate(
 
 def _load_winners(path: str, only_vse: bool, universe: str, debug: bool) -> List[dict]:
     try:
+        path = data_file(path)
         with open(path, "r", encoding="utf-8") as f:
             rows = json.load(f)
         if not isinstance(rows, list):
@@ -919,6 +922,7 @@ def _as_naive_timestamp(value: Any) -> Optional[pd.Timestamp]:
 def _load_historical_strategy_epochs(path: str) -> Dict[str, List[Dict[str, Any]]]:
     history_path = path if os.path.isabs(path) else os.path.join(REPO_ROOT, path)
     try:
+        history_path = data_file(history_path, ".json", ".jsonl")
         with open(history_path, "r", encoding="utf-8") as f:
             payload = json.load(f)
     except Exception:
@@ -1317,9 +1321,9 @@ def _fetch_gslo_map(epics: Set[str], debug: bool) -> Dict[str, float]:
 
     out: Dict[str, float] = {}
     for epic in sorted(epics):
-        url = f"{CAPITAL_BASE}/api/v1/markets/{epic}"
+        url = broker_url(CAPITAL_BASE, "markets", epic)
         try:
-            resp = requests.get(url, headers=headers, timeout=20)
+            resp = requests.get(url, headers=headers, allow_redirects=False, timeout=20)
         except Exception as e:
             if debug:
                 print(f"[WARN] GSLO fetch error for {epic}: {e}")
@@ -1400,7 +1404,7 @@ def _fetch_intraday_history(
     max_per: int = 500,
     debug: bool = False,
 ) -> pd.DataFrame:
-    url = f"{CAPITAL_BASE}/api/v1/prices/{epic}"
+    url = broker_url(CAPITAL_BASE, "prices", epic)
     out: List[pd.DataFrame] = []
     bar_delta = _resolution_bar_delta(resolution)
     start_dt = pd.Timestamp(start_dt).tz_localize(None)
@@ -1421,7 +1425,9 @@ def _fetch_intraday_history(
             print(
                 f"[DBG] GET {url}?resolution={resolution}&from={params['from']}&to={params['to']}"
             )
-        r = requests.get(url, headers=headers, params=params, timeout=30)
+        r = requests.get(
+            url, headers=headers, params=params, allow_redirects=False, timeout=30
+        )
         if debug:
             print(f"[DBG] → status={r.status_code}, bytes={len(r.content)}")
         if r.status_code == 404:
@@ -1458,7 +1464,9 @@ def _fetch_intraday_history(
                 print(
                     f"[DBG] GET {url}?resolution={resolution}&max={max_per}&to={params['to']}"
                 )
-            r = requests.get(url, headers=headers, params=params, timeout=30)
+            r = requests.get(
+                url, headers=headers, params=params, allow_redirects=False, timeout=30
+            )
             if debug:
                 print(f"[DBG] → status={r.status_code}, bytes={len(r.content)}")
             r.raise_for_status()

@@ -11,6 +11,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 import subprocess
@@ -22,6 +23,7 @@ REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
+from core.input_validation import data_file, instrument_code
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -95,8 +97,7 @@ def _refresh_candles(
         sys.executable,
         os.path.join(REPO_ROOT, "manage.py"),
         "fetch_candles",
-        "--epic",
-        str(epic),
+        "--epic=" + instrument_code(epic),
         "--max",
         str(max(1, int(daily_max))),
         "--merge-today",
@@ -196,6 +197,7 @@ def _load_best_rows(
     best_path: str, universe_terms: List[str], strategy_name: str
 ) -> List[dict]:
     rows: List[dict] = []
+    best_path = data_file(best_path)
     if os.path.exists(best_path):
         try:
             with open(best_path, "r", encoding="utf-8") as f:
@@ -519,6 +521,7 @@ def _load_existing_gate(path: str, strat_nm: str) -> Dict[str, Any]:
     if not path:
         return {}
     try:
+        path = data_file(path)
         if not os.path.exists(path) or os.path.getsize(path) <= 0:
             return {}
         with open(path, "r", encoding="utf-8") as f:
@@ -591,29 +594,32 @@ def _parse_window_sets(spec: str) -> List[List[int]]:
 
 
 def _run_portfolio_compare(gate_path: str, args: argparse.Namespace) -> Dict[str, Any]:
+    universe = str(args.universe or "")
+    if universe and not re.fullmatch(
+        r"[a-zA-Z0-9_][a-zA-Z0-9_.,| +:-]{0,4095}", universe
+    ):
+        raise ValueError("Invalid portfolio universe")
     cmd = [
         sys.executable,
         os.path.join(REPO_ROOT, "tools", "portfolio_compare.py"),
         "--back",
-        str(args.grid_back),
+        str(int(args.grid_back)),
         "--forward",
-        str(args.grid_forward),
+        str(int(args.grid_forward)),
         "--risk-cap",
-        str(args.grid_risk_cap),
+        str(float(args.grid_risk_cap)),
         "--base-risk",
-        str(args.grid_base_risk),
+        str(float(args.grid_base_risk)),
         "--only-vse",
         "--cash-mode",
         "--cash-per-trade",
-        str(args.grid_cash_per_trade),
+        str(float(args.grid_cash_per_trade)),
         "--max-concurrent-trades",
-        str(args.grid_max_concurrent_trades),
+        str(int(args.grid_max_concurrent_trades)),
         "--max-concurrent-crypto-trades",
-        str(args.grid_max_concurrent_crypto_trades),
-        "--universe",
-        str(args.universe or ""),
-        "--instrument-gate",
-        gate_path,
+        str(int(args.grid_max_concurrent_crypto_trades)),
+        "--universe=" + universe,
+        "--instrument-gate=" + data_file(gate_path),
         "--emit-series",
     ]
     if bool(getattr(args, "vse_entry_on_touch_hourly", False)):
@@ -665,10 +671,10 @@ def _evaluate_gate_portfolio(
     # Keep excluded instruments in the temporary gate as explicitly disabled;
     # portfolio_compare intentionally treats a missing gate entry as fail-open.
     payload = _build_gate_payload(strategy_name, scoped_instruments, scoped_enabled)
-    tmp_gate_path = os.path.join(tempfile.gettempdir(), "daxsnack_gate_tmp.json")
-    with open(tmp_gate_path, "w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as f:
         json.dump(payload, f)
-    result = _run_portfolio_compare(tmp_gate_path, args)
+        f.flush()
+        result = _run_portfolio_compare(f.name, args)
     if isinstance(result, dict):
         config = result.setdefault("config", {})
         if isinstance(config, dict):
@@ -1381,7 +1387,7 @@ def main() -> None:
                     f"{mc_p95_dd_val:.2f} > {float(args.portfolio_mc_p95_max_dd):.2f}"
                 )
 
-    out_path = args.output
+    out_path = data_file(args.output)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, sort_keys=False)

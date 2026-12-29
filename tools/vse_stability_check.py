@@ -49,6 +49,7 @@ ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from core.input_validation import data_file
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -225,6 +226,7 @@ def _build_windows(
 def _latest_candidate_from_json(
     best_json_path: str, epic: str, *, days: int | None = None
 ) -> Dict[str, Any] | None:
+    best_json_path = data_file(best_json_path)
     if not os.path.exists(best_json_path) or os.path.getsize(best_json_path) == 0:
         return None
     try:
@@ -424,7 +426,7 @@ def main() -> int:
             print("[ERR] Could not parse --params JSON or extract params")
             return 2
     elif args.params_json is not None:
-        path = args.params_json
+        path = data_file(args.params_json)
         try:
             with open(path, "r", encoding="utf-8") as f:
                 obj = _json.load(f)
@@ -803,7 +805,7 @@ def main() -> int:
 
     # Output JSON (optional)
     if args.out and args.out != "-":
-        out_path = args.out
+        out_path = data_file(args.out)
         folder = os.path.dirname(out_path)
         if folder:
             os.makedirs(folder, exist_ok=True)

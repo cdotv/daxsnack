@@ -18,27 +18,18 @@ def _replace(text, pattern, replacement, count=1):
 def _broker(text):
     text = _replace(
         text,
-        r"^def get_api_base\(\) -> str:",
+        r"^def checked_base\(base: str\) -> str:",
         """def live_access_enabled() -> bool:
     return _truthy(config("CAPITAL_LIVE_ACCESS_ENABLED", default="false"))
 
 
-def checked_base(base: str) -> str:
-    base = base.rstrip("/")
-    if base == DEMO_CAPITAL_BASE:
-        return base
-    if base == LIVE_CAPITAL_BASE and live_access_enabled():
-        return base
-    raise ValueError("Unapproved or disabled broker endpoint")
-
-
-def get_api_base() -> str:
-    return checked_base(_configured_base())
-
-
-def _configured_base() -> str:""",
+def checked_base(base: str) -> str:""",
     )
-    text = text.replace("default live URL", "default demo URL")
+    text = _replace(
+        text,
+        r"    if base == LIVE_CAPITAL_BASE:",
+        "    if base == LIVE_CAPITAL_BASE and live_access_enabled():",
+    )
     text = _replace(
         text,
         r"    return now >= DUAL_TRADE_WRITE_START_UTC",
@@ -49,18 +40,7 @@ def _configured_base() -> str:""",
         r'    return _truthy\(config\("CAPITAL_LIVE_NEW_TRADES_ENABLED".*',
         '    return live_access_enabled() and _truthy(config("CAPITAL_LIVE_NEW_TRADES_ENABLED", default="false"))',
     )
-    for base in ("CAPITAL_BASE", "api_base"):
-        # Insert at the start of each login, before sending credentials.
-        marker = '    ident = config("CAPITAL_ID")'
-        offset = text.index("def get_token_headers_for_base(")
-        start, end = (0, offset) if base == "CAPITAL_BASE" else (offset, len(text))
-        segment = _replace(
-            text[start:end], re.escape(marker), f"    checked_base({base})\n" + marker
-        )
-        text = text[:start] + segment + text[end:]
-    return text.replace(
-        "json=payload, timeout=", "json=payload, allow_redirects=False, timeout="
-    )
+    return text
 
 
 def _views(text):
@@ -163,23 +143,17 @@ def transform(path: str, content: bytes) -> bytes:
         text = _broker(text)
     elif path == "core/broker_trade_service.py":
         # The low-level order API also accepts caller-supplied headers.
-        text = _replace(
-            text,
-            r"    hdrs = dict\(headers or \{\}\)\n    if not hdrs:",
-            """    from core.capital_auth import checked_base
-    api_base = checked_base(api_base)
-    hdrs = dict(headers or {})
-    if not hdrs:""",
-            3,
-        )
-        text = text.replace(
-            "    api_base = checked_base(api_base)",
+        start = text.index("def submit_open_order(")
+        end = text.index("def submit_close_order(", start)
+        method = _replace(
+            text[start:end],
+            r"    api_base = checked_base\(api_base\)",
             """    api_base = checked_base(api_base)
     from core.capital_auth import LIVE_CAPITAL_BASE, live_new_trades_enabled
     if api_base == LIVE_CAPITAL_BASE and not live_new_trades_enabled():
         raise ValueError("New live orders disabled")""",
-            1,
         )
+        text = text[:start] + method + text[end:]
     elif path in {
         "tests/test_broker_trade_service.py",
         "public_scaffold/tests/test_broker_trade_service.py",

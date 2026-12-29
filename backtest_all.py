@@ -34,6 +34,7 @@ import json
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Tuple, Set
 
+from core.input_validation import data_file
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -691,7 +692,7 @@ def main():
             f"[INFO] DRY RUN: would save {len(filtered)} strategies to {args.save_best_path}"
         )
     else:
-        out_path = args.save_best_path
+        out_path = data_file(args.save_best_path)
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(filtered, f, indent=2)
         print(f"[INFO] Saved best strategies → {out_path} ({len(filtered)})")

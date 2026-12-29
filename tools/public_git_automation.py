@@ -13,8 +13,8 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
-import urllib.request
+import tomllib
+import threading
 from pathlib import Path
 
 if __package__ in {None, ""}:
@@ -47,10 +47,10 @@ MAIN_REF = "refs/heads/main"
 PREFLIGHT_REF = "refs/heads/automation/preflight"
 ZERO_OID = "0" * 40
 
-GITHUB_CHECKS_URL = (
-    "https://api.github.com/repos/cdotv/daxsnack/commits/{oid}/check-runs"
-    "?per_page=100"
-)
+GITHUB_API_ROOT = "repos/cdotv/daxsnack/"
+GITHUB_CHECKS_ROUTE = "commits/{oid}/check-runs?per_page=100"
+CODEQL_REF_QUERY = "ref=refs%2Fheads%2Fautomation%2Fpreflight"
+
 GITHUB_ACTIONS_APP_ID = 15368
 EXPECTED_CHECKS = {
     ("Public checks", GITHUB_ACTIONS_APP_ID),
@@ -70,6 +70,33 @@ POLL_SECONDS = 20
 
 class AutomationError(RuntimeError):
     """Raised when the automated public Git workflow must stop."""
+
+
+_STARTED = time.monotonic()
+
+
+def _progress(message):
+    print(f"[{time.monotonic()-_STARTED:.0f}s] {message}", flush=True)
+
+
+def _timed(label, function, *args, **kwargs):
+    started = time.monotonic()
+    stop = threading.Event()
+
+    def report():
+        while not stop.wait(60):
+            _progress(f"{label} still running ({time.monotonic()-started:.0f}s)")
+
+    _progress(label)
+    reporter = threading.Thread(target=report, daemon=True)
+    reporter.start()
+    try:
+        result = function(*args, **kwargs)
+    finally:
+        stop.set()
+        reporter.join()
+    _progress(f"{label} passed in {time.monotonic()-started:.0f}s")
+    return result
 
 
 def _display_failure(result: subprocess.CompletedProcess) -> str:
@@ -96,8 +123,15 @@ def _run(
     allowed_returncodes: tuple[int, ...] = (0,),
     timeout: int = 1800,
 ) -> subprocess.CompletedProcess:
+    programs = {
+        "git": str(SYSTEM_GIT),
+        "/bin/sh": "/bin/sh",
+        **{str(p): str(p) for p in (VERIFY_PYTHON, GITLEAKS, DETECT_SECRETS)},
+    }
+    if not arguments or arguments[0] not in programs:
+        raise AutomationError("Unapproved automation executable")
     result = subprocess.run(
-        arguments,
+        [programs[arguments[0]], *arguments[1:]],
         cwd=cwd,
         env=environment,
         capture_output=True,
@@ -291,10 +325,26 @@ def _tree_records(treeish: str | None) -> dict[str, tuple[str, str]]:
     )
 
 
-def _materialize_snapshot(treeish: str | None, destination: Path) -> None:
+def _materialize_snapshot(
+    treeish: str | None, destination: Path, *, historical=False
+) -> None:
     entries = _manifest_entries()
     targets = {target: entry["path"] for target, entry in entries.items()}
     records = _tree_records(treeish)
+    if historical and treeish and set(records) < set(targets):
+        # A signed intermediate commit can predate newly approved files.
+        # Require its exact embedded inventory AND current path approval.
+        prior = _record_content(records, "public_export.toml")
+        try:
+            inventory = tomllib.loads(prior.decode("utf-8"))["public_file"]
+            previous = {entry["target"]: entry for entry in inventory}
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            raise AutomationError("Invalid signed historical inventory") from exc
+        if len(inventory) != len(previous) or any(
+            entries.get(path) != item for path, item in previous.items()
+        ):
+            raise AutomationError("Unapproved historical manifest")
+        targets = {path: entry["path"] for path, entry in previous.items()}
     if set(records) != set(targets):
         missing = sorted(set(targets) - set(records))
         extra = sorted(set(records) - set(targets))
@@ -477,7 +527,7 @@ def _replace_public_file(target: str, content: bytes) -> None:
 
 def sync_approved_sources(*, verify_before_copy: bool = True) -> int:
     _assert_repository()
-    targets = _manifest_targets()
+    targets = _timed("Check export boundary", _manifest_targets)
     _ensure_approved_sources_committed(targets)
     _verify_tooling()
     AUTOMATION_ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -490,14 +540,24 @@ def sync_approved_sources(*, verify_before_copy: bool = True) -> int:
         temporary_root.chmod(0o700)
         source_snapshot = temporary_root / "snapshot"
         source_snapshot.mkdir(mode=0o700)
-        _materialize_source_snapshot(targets, source_snapshot)
+        _timed(
+            "Render committed sources",
+            _materialize_source_snapshot,
+            targets,
+            source_snapshot,
+        )
         if verify_before_copy:
             _scan_snapshot(source_snapshot, temporary_root)
             _run_snapshot_checks(source_snapshot)
         from tools.build_public_export import _validate_export_tree
 
         _validate_export_tree(source_snapshot, list(_manifest_entries().values()))
-        _ensure_sync_has_no_conflicts(targets, source_snapshot)
+        _timed(
+            "Check public edits",
+            _ensure_sync_has_no_conflicts,
+            targets,
+            source_snapshot,
+        )
 
         changed = 0
         for target in sorted(targets):
@@ -540,7 +600,9 @@ def _verify_tooling() -> None:
 
 def _scan_snapshot(snapshot: Path, temporary_root: Path) -> None:
     gitleaks_report = temporary_root / "gitleaks.json"
-    gitleaks_result = _run(
+    gitleaks_result = _timed(
+        "Gitleaks",
+        _run,
         [
             str(GITLEAKS),
             "dir",
@@ -574,7 +636,9 @@ def _scan_snapshot(snapshot: Path, temporary_root: Path) -> None:
     )
 
     try:
-        _run_detect_secrets(
+        _timed(
+            "detect-secrets",
+            _run_detect_secrets,
             DETECT_SECRETS,
             snapshot,
             environment=_subprocess_environment(SECURITY_TOOLS_ROOT),
@@ -603,8 +667,10 @@ def _run_snapshot_checks(snapshot: Path) -> None:
             "tools/run_tests.py",
         ],
     )
-    for command in commands:
-        _run(command, cwd=snapshot, environment=environment)
+    for label, command in zip(
+        ("Dependencies", "Black formatting", "Offline tests"), commands, strict=True
+    ):
+        _timed(label, _run, command, cwd=snapshot, environment=environment)
 
 
 def verify_public_tree(treeish: str | None) -> None:
@@ -619,7 +685,7 @@ def verify_public_tree(treeish: str | None) -> None:
         temporary_root.chmod(0o700)
         snapshot = temporary_root / "snapshot"
         snapshot.mkdir(mode=0o700)
-        _materialize_snapshot(treeish, snapshot)
+        _timed("Validate public tree", _materialize_snapshot, treeish, snapshot)
         from tools.build_public_export import _validate_export_tree
 
         _validate_export_tree(snapshot, list(_manifest_entries().values()))
@@ -725,7 +791,13 @@ def _verify_history(local_oid: str, remote_oid: str) -> None:
             with tempfile.TemporaryDirectory(dir=AUTOMATION_ROOT) as review:
                 snapshot = Path(review) / "snapshot"
                 snapshot.mkdir(mode=0o700)
-                _materialize_snapshot(commit, snapshot)
+                _timed(
+                    "Check signed intermediate tree " + commit[:8],
+                    _materialize_snapshot,
+                    commit,
+                    snapshot,
+                    historical=True,
+                )
                 _verify_tooling()
                 _scan_snapshot(snapshot, Path(review))
 
@@ -748,26 +820,158 @@ def _latest_checks(document: dict) -> dict[tuple[str, int], dict]:
     return latest
 
 
-def _fetch_checks(local_oid: str) -> dict[tuple[str, int], dict]:
-    request = urllib.request.Request(
-        GITHUB_CHECKS_URL.format(oid=local_oid),
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "daxsnack-public-preflight",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
+def _github_read(route: str) -> object:
+    """Read only from the reviewed project, with the owner's local gh login."""
+    cli = next(
+        (
+            p
+            for p in (
+                Path.home() / "bin/gh",
+                Path("/usr/bin/gh"),
+                Path("/usr/local/bin/gh"),
+            )
+            if p.is_file()
+        ),
+        None,
     )
+    if not cli:
+        raise AutomationError("GitHub CLI is required for code scanning")
+    result = subprocess.run(
+        [
+            str(cli),
+            "api",
+            "--hostname",
+            "github.com",
+            "--method",
+            "GET",
+            "--header",
+            "Cache-Control: no-cache",
+            GITHUB_API_ROOT + route,
+        ],
+        cwd=PUBLIC_ROOT,
+        env={
+            **os.environ,
+            "GH_PROMPT_DISABLED": "1",
+            "GH_NO_UPDATE_NOTIFIER": "1",
+            "GH_PAGER": "cat",
+        },
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        timeout=30,
+    )
+    if result.returncode:
+        raise AutomationError(
+            "GitHub API unavailable. Verify gh login and code scanning read access"
+        )
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            document = json.load(response)
-    except (OSError, urllib.error.URLError, json.JSONDecodeError) as exc:
-        raise AutomationError("could not read GitHub preflight checks") from exc
-    return _latest_checks(document)
+        return json.loads(result.stdout)
+    except (ValueError, UnicodeError) as exc:
+        raise AutomationError("Invalid GitHub response") from exc
+
+
+def _fetch_checks(local_oid: str) -> dict[tuple[str, int], dict]:
+    if not re.fullmatch(r"[a-f0-9]{40}", local_oid):
+        raise AutomationError("Invalid candidate revision")
+    doc = _github_read(GITHUB_CHECKS_ROUTE.format(oid=local_oid))
+    if not isinstance(doc, dict):
+        raise AutomationError("Invalid check runs")
+    return _latest_checks(doc)
+
+
+def _require_candidate(local_oid):
+    tip = _github_read("git/ref/heads/automation/preflight")
+    if (
+        not isinstance(tip, dict)
+        or not isinstance(tip.get("object"), dict)
+        or tip["object"].get("sha") != local_oid
+    ):
+        raise AutomationError("Preflight tip changed during review")
+
+
+def _scan_evidence(local_oid, checks):
+    """Match the latest successful jobs to their own CodeQL uploads.
+
+    The server enforces all alert severities. A green check only proves
+    the job completed. Do not approve stale, partial or failed uploads.
+    """
+    from datetime import datetime
+
+    ref = CODEQL_REF_QUERY
+    _require_candidate(local_oid)
+    analyses = _github_read(f"code-scanning/analyses?{ref}&per_page=100")
+    if not isinstance(analyses, list) or not all(
+        isinstance(row, dict) for row in analyses
+    ):
+        raise AutomationError("Invalid code scanning response")
+    evidence = []
+    count = 0
+    for name, app in sorted(EXPECTED_CHECKS):
+        job = checks.get((name, app), {})
+        if (
+            job.get("head_sha") != local_oid
+            or job.get("status") != "completed"
+            or job.get("conclusion") != "success"
+        ):
+            return None
+        evidence.append(int(job["id"]))
+        if name == "Public checks":
+            continue
+        category = "/language:" + name.removeprefix("Analyze (").removesuffix(")")
+        rows = [
+            row
+            for row in analyses
+            if row.get("commit_sha") == local_oid
+            and row.get("ref") == PREFLIGHT_REF
+            and row.get("category") == category
+            and (row.get("tool") or {}).get("name") == "CodeQL"
+        ]
+        if not rows:
+            return None
+        try:
+            upload = max(rows, key=lambda x: int(x["id"]))
+            started = datetime.fromisoformat(job["started_at"])
+            created = datetime.fromisoformat(upload["created_at"])
+            completed = datetime.fromisoformat(job["completed_at"])
+            if not started <= created <= completed:
+                return None
+            if (
+                upload.get("error")
+                or upload.get("warning")
+                or int(upload["rules_count"]) <= 0
+                or type(upload["results_count"]) is not int
+                or upload["results_count"] < 0
+            ):
+                raise AutomationError(
+                    f"Incomplete or invalid CodeQL analysis for {name}"
+                )
+            count += upload["results_count"]
+            evidence.append(int(upload["id"]))
+        except (ValueError, TypeError, KeyError) as exc:
+            raise AutomationError("Cannot verify CodeQL upload metadata") from exc
+    alerts = _github_read(f"code-scanning/alerts?{ref}&state=open&per_page=100")
+    if not isinstance(alerts, list):
+        raise AutomationError("Invalid code scanning alert response")
+    if count:
+        raise AutomationError(
+            f"CodeQL reported {count} findings for the candidate. Main push blocked"
+        )
+    if alerts:
+        # The branch index may still show the preceding commit for a while.
+        if any(
+            isinstance(alert, dict)
+            and (alert.get("most_recent_instance") or {}).get("commit_sha") == local_oid
+            for alert in alerts
+        ):
+            raise AutomationError("Open code scanning alerts block the candidate")
+        return None
+    _require_candidate(local_oid)
+    return tuple(evidence)
 
 
 def _wait_for_checks(local_oid: str) -> None:
     deadline = time.monotonic() + MAX_WAIT_SECONDS
     previous_summary = None
+    previous_evidence = None
     failed_conclusions = {
         "action_required",
         "cancelled",
@@ -787,7 +991,7 @@ def _wait_for_checks(local_oid: str) -> None:
             for name, app_id in sorted(EXPECTED_CHECKS)
         )
         if summary != previous_summary:
-            print(
+            _progress(
                 "GitHub preflight: "
                 + ", ".join(f"{name}={status}" for name, status, _ in summary)
             )
@@ -801,8 +1005,20 @@ def _wait_for_checks(local_oid: str) -> None:
             and checks[key].get("conclusion") == "success"
             for key in EXPECTED_CHECKS
         ):
-            print("GitHub CI and all CodeQL analyses passed preflight.")
-            return
+            evidence = _scan_evidence(local_oid, checks)
+            if evidence and evidence == previous_evidence:
+                _progress(
+                    "Verified CI, three current CodeQL uploads and zero open alerts"
+                )
+                return
+            previous_evidence = evidence
+            _progress(
+                "Confirm clean candidate again"
+                if evidence
+                else "Waiting for candidate CodeQL results"
+            )
+        else:
+            previous_evidence = None
         time.sleep(POLL_SECONDS)
     raise AutomationError("GitHub preflight timed out after 15 minutes")
 
@@ -853,13 +1069,13 @@ def _verified_preflight_child(line, marker):
     git_parent = (
         Path(f"/proc/{os.getppid()}/stat").read_text().rsplit(")", 1)[1].split()[1]
     )
-    if parent != git_parent:
+    if not parent.isascii() or not parent.isdecimal() or parent != git_parent:
         raise AutomationError("unrecognized preflight parent")
-    cmd = Path(f"/proc/{parent}/cmdline").read_bytes().split(b"\0")
+    cmd = Path(f"/proc/{int(git_parent)}/cmdline").read_bytes().split(b"\0")
     if len(cmd) < 3 or cmd[1:3] != [os.fsencode(Path(__file__).resolve()), b"pre-push"]:
         raise AutomationError("unexpected preflight caller")
     _ensure_clean_worktree()
-    _run(["git", "verify-commit", oid])
+    _run(["git", "verify-commit", MAIN_REF])
 
 
 def pre_push(remote_name: str, remote_location: str, updates: str) -> None:
@@ -878,11 +1094,15 @@ def pre_push(remote_name: str, remote_location: str, updates: str) -> None:
         return
     local_oid, remote_oid = _parse_push_update(lines[0])
     _ensure_clean_worktree()
+    _progress("Check signed fast-forward history")
     _verify_history(local_oid, remote_oid)
     verify_public_tree(local_oid)
     print("Local committed-tree verification passed; starting GitHub preflight.")
-    _push_preflight(local_oid)
-    _wait_for_checks(local_oid)
+    _timed("Update protected preflight", _push_preflight, local_oid)
+    _timed("Verify GitHub checks and alerts", _wait_for_checks, local_oid)
+    _ensure_clean_worktree()
+    if _git("rev-parse", MAIN_REF) != local_oid:
+        raise AutomationError("Local main changed during preflight")
 
 
 def _git_launcher_content() -> str:

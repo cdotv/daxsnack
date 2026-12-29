@@ -38,6 +38,8 @@ ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from core.input_validation import data_file, instrument_code
+from core.broker_url import broker_url
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -705,8 +707,7 @@ def _refresh_candles(
         sys.executable,
         os.path.join(ROOT, "manage.py"),
         "fetch_candles",
-        "--epic",
-        str(epic),
+        "--epic=" + instrument_code(epic),
         "--max",
         "30",
         "--merge-today",
@@ -817,7 +818,10 @@ def _refresh_gslo_min_stop(epic: str) -> Optional[float]:
         pass
     try:
         r = requests.get(
-            f"{CAPITAL_BASE}/api/v1/markets/{epic}", headers=hdrs, timeout=20
+            broker_url(CAPITAL_BASE, "markets", epic),
+            headers=hdrs,
+            allow_redirects=False,
+            timeout=20,
         )
     except Exception as e:
         _record_run_issue(f"GSLO refresh request failed for {epic}: {e}")
@@ -980,7 +984,7 @@ def _append_strategy_history(
 def _apply_lock():
     """Serialize writes to shared data files across parallel runs."""
     os.makedirs(os.path.dirname(APPLY_LOCK_PATH), exist_ok=True)
-    fd = os.open(APPLY_LOCK_PATH, os.O_CREAT | os.O_RDWR, 0o644)
+    fd = os.open(APPLY_LOCK_PATH, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
         yield
@@ -991,6 +995,7 @@ def _apply_lock():
 
 def _load_json_file(path: str) -> Optional[Dict[str, Any]]:
     try:
+        path = data_file(path)
         if not os.path.exists(path) or os.path.getsize(path) <= 0:
             return None
         with open(path, "r", encoding="utf-8") as f:
@@ -1037,7 +1042,7 @@ def _latest_best_record(
     best_json_path: Optional[str] = None,
 ) -> Optional[Dict[str, Any]]:
     """Return newest best-by-Sharpe record for epic from the selected best-runs file."""
-    path = best_json_path or os.path.join(ROOT, "data", "vse_best_runs.json")
+    path = data_file(best_json_path or os.path.join(ROOT, "data", "vse_best_runs.json"))
     if not os.path.exists(path) or os.path.getsize(path) == 0:
         return None
     try:
@@ -1653,9 +1658,10 @@ def _prepare_pipeline_for_days(
         else (p2.stdout or "")
     )
     refine_out_path = os.path.join(
-        _artifact_root(args), f"vse_refine_{epic}{day_suffix}.json"
+        _artifact_root(args), f"vse_refine_{instrument_code(epic)}{day_suffix}.json"
     )
     try:
+        refine_out_path = data_file(refine_out_path)
         os.makedirs(os.path.dirname(refine_out_path), exist_ok=True)
         with open(refine_out_path, "w", encoding="utf-8") as rf:
             rf.write(refine_out_text)

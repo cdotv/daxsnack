@@ -44,6 +44,7 @@ ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from core.input_validation import data_file
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -538,6 +539,7 @@ def _apply_small_wma_htf_off_guard(
 
 def _load_best_record(path: str, epic: str, days: int | None) -> dict | None:
     try:
+        path = data_file(path)
         with open(path, "r", encoding="utf-8") as f:
             arr = json.load(f)
         if not isinstance(arr, list):

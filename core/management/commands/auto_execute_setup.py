@@ -3,6 +3,7 @@ import os
 import re
 from typing import Any, Dict, Optional, List
 
+from core.input_validation import data_file, instrument_code
 from django.core.management.base import BaseCommand
 from django.core.management import call_command
 from django.conf import settings
@@ -215,15 +216,19 @@ class Command(BaseCommand):
                 "generated_at_utc": payload.get("generated_at_utc"),
                 "best": cand,
             }
-            trade_path = os.path.join(
-                str(base_dir), "data", f"setup_of_the_day_trade_{ep}.json"
-            )
             try:
+                trade_path = data_file(
+                    os.path.join(
+                        str(base_dir),
+                        "data",
+                        f"setup_of_the_day_trade_{instrument_code(ep)}.json",
+                    )
+                )
                 os.makedirs(os.path.dirname(trade_path), exist_ok=True)
                 with open(trade_path, "w", encoding="utf-8") as f:
                     json.dump(trade_payload, f, indent=2)
             except Exception as e:
-                self.stderr.write(f"Failed to write trade setup at {trade_path}: {e}")
+                self.stderr.write(f"Failed to write trade setup: {e}")
                 continue
 
             self.stdout.write(

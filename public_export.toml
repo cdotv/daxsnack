@@ -1508,3 +1508,15 @@ target = "tools/vse_stats_support.py"
 [[public_file]]
 path = "tools/vse_touch_confirm_support.py"
 target = "tools/vse_touch_confirm_support.py"
+
+[[public_file]]
+path = "core/broker_url.py"
+target = "core/broker_url.py"
+
+[[public_file]]
+path = "core/input_validation.py"
+target = "core/input_validation.py"
+
+[[public_file]]
+path = "tests/test_validated_inputs.py"
+target = "tests/test_validated_inputs.py"

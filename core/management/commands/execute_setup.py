@@ -9,6 +9,7 @@ from decimal import Decimal
 from django.core.management.base import BaseCommand
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
+from core.broker_url import broker_url
 import requests
 
 from core.capital_auth import (
@@ -339,7 +340,10 @@ def _mirror_positions(base_url, headers, leg):
     reason = f"pre_exec_{leg}_positions"
     try:
         response = requests.get(
-            f"{base_url}/api/v1/positions", headers=headers, timeout=2
+            f"{base_url}/api/v1/positions",
+            headers=headers,
+            allow_redirects=False,
+            timeout=2,
         )
         if not response.ok:
             raise ExecutionDeferred(f"{reason}_http_{response.status_code}")
@@ -509,9 +513,10 @@ def _fx_rate(
         def _try_pair(epic: str) -> Optional[float]:
             try:
                 r = requests.get(
-                    f"{str(base_url).rstrip('/')}/api/v1/prices/{epic}",
+                    broker_url(str(base_url).rstrip("/"), "prices", epic),
                     headers=headers,
                     params={"resolution": "DAY", "max": 1},
+                    allow_redirects=False,
                     timeout=15,
                 )
                 if r.ok:
@@ -811,8 +816,9 @@ def _get_market_meta(
 ) -> Dict[str, Any]:
     try:
         r = requests.get(
-            f"{str(base_url).rstrip('/')}/api/v1/markets/{epic}",
+            broker_url(str(base_url).rstrip("/"), "markets", epic),
             headers=headers,
+            allow_redirects=False,
             timeout=3 if base_url == LIVE_CAPITAL_BASE else 20,
         )
         if r.ok:
@@ -1254,9 +1260,10 @@ class Command(BaseCommand):
         if px_entry is None:
             try:
                 pr = requests.get(
-                    f"{CAPITAL_BASE}/api/v1/prices/{epic}",
+                    broker_url(CAPITAL_BASE, "prices", epic),
                     headers=hdrs,
                     params={"resolution": "DAY", "max": 1},
+                    allow_redirects=False,
                     timeout=20,
                 )
                 if pr.ok:
@@ -1282,7 +1289,10 @@ class Command(BaseCommand):
         if use_gslo:
             try:
                 mkt = requests.get(
-                    f"{CAPITAL_BASE}/api/v1/markets/{epic}", headers=hdrs, timeout=20
+                    broker_url(CAPITAL_BASE, "markets", epic),
+                    headers=hdrs,
+                    allow_redirects=False,
+                    timeout=20,
                 )
                 if mkt.ok:
                     j = mkt.json() or {}
@@ -1386,9 +1396,10 @@ class Command(BaseCommand):
                 try:
                     # Use authenticated + API-key headers for better compatibility
                     pr = requests.get(
-                        f"{CAPITAL_BASE}/api/v1/prices/{epic}",
+                        broker_url(CAPITAL_BASE, "prices", epic),
                         headers=hdrs,
                         params={"resolution": "DAY", "max": 1},
+                        allow_redirects=False,
                         timeout=20,
                     )
                     if pr.ok:
@@ -2562,9 +2573,10 @@ class Command(BaseCommand):
         if px_entry is None:
             try:
                 pr = requests.get(
-                    f"{LIVE_CAPITAL_BASE}/api/v1/prices/{epic}",
+                    broker_url(LIVE_CAPITAL_BASE, "prices", epic),
                     headers=hdrs,
                     params={"resolution": "DAY", "max": 1},
+                    allow_redirects=False,
                     timeout=20,
                 )
                 if pr.ok:

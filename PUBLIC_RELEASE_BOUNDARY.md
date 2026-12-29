@@ -24,3 +24,9 @@ The shared source is canonical. The renderer applies the local deployment substi
 4. For a full audit use `tools/audit_public_release.py` in the private repository with its reviewed tools environment. Pass the manual review confirmation only after reviewing all files. Never accept findings in bulk. Check each alert against its source and provenance. The digest of the sorted findings includes filenames, positions, types and finding hashes. Changed fingerprints require fresh review. Keep raw reports private.
 
 The preview builder creates only an ephemeral directory. It never initializes a repository or installs hooks. Check the effective paths with the validator. Changes to path policy, renderer, scanner configuration, tests, action pins and deployment defaults deserve special review.
+
+### Preflight evidence
+
+Use an authenticated GitHub CLI with read access to checks and code-scanning results. The automation compares the preflight ref and candidate SHA, checks all four expected jobs from the reviewed GitHub application, and matches each CodeQL upload to its language and job interval. It requires valid rule counts, no analysis errors or warnings, zero results and zero open alerts. Two consecutive matching observations are required. Stale data, missing access, an unexpected ref or a timeout cannot approve a release. GitHub enforces the final rules on main. An analysis job can succeed even when it reports findings.
+
+Each signed intermediate commit is also checked with the scanners. When later commits add files, a prior tree must still match its own signed inventory exactly and every entry must remain approved by the current policy.

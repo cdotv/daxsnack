@@ -141,7 +141,7 @@ class PublicGitAutomationTests(unittest.TestCase):
             ),
         ):
             _verified_preflight_child(line, f"42 {oid} {old}")
-            run.assert_called_once_with(["git", "verify-commit", oid])
+            run.assert_called_once_with(["git", "verify-commit", MAIN_REF])
             for marker in [f"99 {oid} {old}", f"42 {old} {oid}", "bad"]:
                 with self.assertRaises(AutomationError):
                     _verified_preflight_child(line, marker)
@@ -177,6 +177,137 @@ class PublicGitAutomationTests(unittest.TestCase):
             checks[("Public checks", GITHUB_ACTIONS_APP_ID)]["id"],
             2,
         )
+
+
+class PreflightEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        from tools import public_git_automation as automation
+
+        self.a = automation
+        self.oid = "c" * 40
+        self.tip = {"object": {"sha": self.oid}}
+        self.checks = {
+            k: {
+                "id": i + 1,
+                "head_sha": self.oid,
+                "started_at": "2026-10-20T01:02:03Z",
+                "completed_at": "2026-10-20T01:03:00Z",
+                "status": "completed",
+                "conclusion": "success",
+            }
+            for i, k in enumerate(sorted(EXPECTED_CHECKS))
+        }
+        self.rows = [
+            {
+                "ref": PREFLIGHT_REF,
+                "commit_sha": self.oid,
+                "error": "",
+                "warning": "",
+                "rules_count": 13,
+                "created_at": "2026-10-20T01:02:40Z",
+                "tool": {"name": "CodeQL"},
+                "category": "/language:" + language,
+                "id": n,
+                "results_count": 0,
+            }
+            for n, language in enumerate(
+                ["actions", "python", "javascript-typescript"], 12
+            )
+        ]
+
+    def evaluate(self, alerts=None):
+        with patch.object(
+            self.a,
+            "_github_read",
+            side_effect=[self.tip, self.rows, alerts or [], self.tip],
+        ):
+            return self.a._scan_evidence(self.oid, self.checks)
+
+    def test_completed_jobs_do_not_clear_findings(self):
+        self.rows[1]["results_count"] = 90
+        self.rows[2]["results_count"] = 1
+        with self.assertRaisesRegex(AutomationError, "91 findings"):
+            self.evaluate()
+
+    def test_old_or_missing_uploads_must_wait(self):
+        self.assertTrue(self.evaluate())
+        for data in [
+            {"created_at": "2026-10-20T01:01:00Z"},
+            {"ref": MAIN_REF},
+            {"commit_sha": "a" * 40},
+            {"tool": {"name": "other"}},
+        ]:
+            with self.subTest(data=data), patch.dict(self.rows[1], data):
+                self.assertIsNone(self.evaluate())
+        self.rows.pop()
+        self.assertIsNone(self.evaluate())
+
+    def test_active_alerts_and_missing_results_block(self):
+        with self.assertRaises(AutomationError):
+            self.evaluate([{"most_recent_instance": {"commit_sha": self.oid}}])
+        self.assertIsNone(
+            self.evaluate([{"most_recent_instance": {"commit_sha": "a" * 40}}])
+        )
+        with (
+            patch.dict(self.rows[0], {"rules_count": 0}),
+            self.assertRaises(AutomationError),
+        ):
+            self.evaluate()
+        self.rows[0].pop("results_count")
+        with self.assertRaises(AutomationError):
+            self.evaluate()
+
+    def test_check_bound_to_candidate_and_branch(self):
+        with patch.dict(
+            self.checks[("Public checks", GITHUB_ACTIONS_APP_ID)],
+            {"head_sha": "0" * 40},
+        ):
+            self.assertIsNone(self.evaluate())
+        self.tip = {"object": {"sha": "d" * 40}}
+        with self.assertRaises(AutomationError):
+            self.evaluate()
+
+    def test_two_consistent_observations_after_processing(self):
+        with (
+            patch.object(self.a, "_fetch_checks", return_value=self.checks),
+            patch.object(
+                self.a, "_scan_evidence", side_effect=[None, (1,), (2,), (2,)]
+            ) as evidence,
+            patch.object(self.a.time, "sleep"),
+        ):
+            self.a._wait_for_checks(self.oid)
+            self.assertEqual(evidence.call_count, 4)
+
+    def test_unavailable_scanner_cannot_approve(self):
+        with (
+            patch.object(self.a, "_fetch_checks", return_value=self.checks),
+            patch.object(
+                self.a, "_github_read", side_effect=AutomationError("no access")
+            ),
+            self.assertRaises(AutomationError),
+        ):
+            self.a._wait_for_checks(self.oid)
+
+    def test_historical_tree_requires_exact_authorized_inventory(self):
+        entries = {
+            x: {"path": x, "target": x} for x in ("public_export.toml", "new.py")
+        }
+        records = {"public_export.toml": ("100644", "a" * 40)}
+        with (
+            patch.object(self.a, "_manifest_entries", return_value=entries),
+            patch.object(self.a, "_tree_records", return_value=records),
+        ):
+            with self.assertRaises(AutomationError):
+                self.a._materialize_snapshot(self.oid, Path("."))
+            with (
+                patch.object(
+                    self.a,
+                    "_record_content",
+                    return_value=b'[[public_file]]\npath="x"\ntarget="y"',
+                ),
+                self.assertRaises(AutomationError),
+            ):
+                self.a._materialize_snapshot(self.oid, Path("."), historical=True)
 
 
 if __name__ == "__main__":

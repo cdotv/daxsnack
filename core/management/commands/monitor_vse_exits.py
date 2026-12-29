@@ -6,6 +6,7 @@ import concurrent.futures
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Iterable, Tuple
 
+from core.broker_url import broker_url
 import requests
 from django.core.management.base import BaseCommand
 from django.core.management import call_command
@@ -138,7 +139,10 @@ def _refresh_gslo_min_stop(
         return None
     try:
         r = requests.get(
-            f"{CAPITAL_BASE}/api/v1/markets/{epic}", headers=headers, timeout=20
+            broker_url(CAPITAL_BASE, "markets", epic),
+            headers=headers,
+            allow_redirects=False,
+            timeout=20,
         )
     except Exception:
         return None
@@ -611,7 +615,10 @@ class Command(BaseCommand):
         account_ccy = "EUR"
         try:
             r = requests.get(
-                f"{CAPITAL_BASE}/api/v1/accounts", headers=hdrs, timeout=20
+                f"{CAPITAL_BASE}/api/v1/accounts",
+                headers=hdrs,
+                allow_redirects=False,
+                timeout=20,
             )
             if r.ok:
                 data = r.json() or {}
@@ -766,6 +773,7 @@ class Command(BaseCommand):
                     acct_live = requests.get(
                         f"{LIVE_CAPITAL_BASE}/api/v1/accounts",
                         headers=live_hdrs,
+                        allow_redirects=False,
                         timeout=20,
                     )
                     if acct_live.ok:
@@ -808,6 +816,7 @@ class Command(BaseCommand):
                 rr_live = requests.get(
                     f"{LIVE_CAPITAL_BASE}/api/v1/positions",
                     headers=live_hdrs,
+                    allow_redirects=False,
                     timeout=20,
                 )
                 if not rr_live.ok:
@@ -928,7 +937,10 @@ class Command(BaseCommand):
         broker_open_map: Optional[dict[tuple[str, str], dict]] = None
         try:
             rr = requests.get(
-                f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                f"{CAPITAL_BASE}/api/v1/positions",
+                headers=hdrs,
+                allow_redirects=False,
+                timeout=20,
             )
             if rr.ok:
                 payload = None
@@ -1590,7 +1602,10 @@ class Command(BaseCommand):
 
                         _t.sleep(0.3)
                         rr_ck = requests.get(
-                            f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                            f"{CAPITAL_BASE}/api/v1/positions",
+                            headers=hdrs,
+                            allow_redirects=False,
+                            timeout=20,
                         )
                         if rr_ck.ok:
                             payload_ck = None
@@ -2624,6 +2639,7 @@ class Command(BaseCommand):
                             rr = requests.get(
                                 f"{CAPITAL_BASE}/api/v1/positions",
                                 headers=hdrs,
+                                allow_redirects=False,
                                 timeout=20,
                             )
                             if rr.ok:
@@ -4001,7 +4017,10 @@ class Command(BaseCommand):
                 try:
                     qty_broker = None
                     rpos = requests.get(
-                        f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                        f"{CAPITAL_BASE}/api/v1/positions",
+                        headers=hdrs,
+                        allow_redirects=False,
+                        timeout=20,
                     )
                     if rpos.ok:
                         payload = rpos.json() or {}
@@ -4041,7 +4060,10 @@ class Command(BaseCommand):
                 try:
                     if "X-CAP-ACCOUNT-ID" not in hdrs:
                         acct = requests.get(
-                            f"{CAPITAL_BASE}/api/v1/accounts", headers=hdrs, timeout=20
+                            f"{CAPITAL_BASE}/api/v1/accounts",
+                            headers=hdrs,
+                            allow_redirects=False,
+                            timeout=20,
                         )
                         if acct.ok:
                             data = acct.json() or {}
@@ -4066,7 +4088,7 @@ class Command(BaseCommand):
                 try:
                     use_delete = bool(deal_id)
                     url = (
-                        f"{CAPITAL_BASE}/api/v1/positions/{deal_id}"
+                        broker_url(CAPITAL_BASE, "positions", deal_id)
                         if use_delete
                         else f"{CAPITAL_BASE}/api/v1/positions"
                     )
@@ -4081,9 +4103,17 @@ class Command(BaseCommand):
                         except Exception:
                             pass
                     if use_delete:
-                        resp = requests.delete(url, headers=hdrs, timeout=30)
+                        resp = requests.delete(
+                            url, headers=hdrs, allow_redirects=False, timeout=30
+                        )
                     else:
-                        resp = requests.post(url, headers=hdrs, json=order, timeout=30)
+                        resp = requests.post(
+                            url,
+                            headers=hdrs,
+                            json=order,
+                            allow_redirects=False,
+                            timeout=30,
+                        )
                     if not resp.ok:
                         # If force-close via DELETE fails, fall back to normal close order
                         if use_delete:
@@ -4096,7 +4126,11 @@ class Command(BaseCommand):
                                         )
                                     )
                                 resp = requests.post(
-                                    fb_url, headers=hdrs, json=order, timeout=30
+                                    fb_url,
+                                    headers=hdrs,
+                                    json=order,
+                                    allow_redirects=False,
+                                    timeout=30,
                                 )
                             except Exception:
                                 resp = None
@@ -4130,9 +4164,14 @@ class Command(BaseCommand):
                 try:
                     deal_ref = (ack or {}).get("dealReference")
                     if deal_ref:
-                        conf_url = f"{CAPITAL_BASE}/api/v1/confirms/{deal_ref}"
+                        conf_url = broker_url(CAPITAL_BASE, "confirms", deal_ref)
                         for attempt in range(1, 6):
-                            r = requests.get(conf_url, headers=hdrs, timeout=20)
+                            r = requests.get(
+                                conf_url,
+                                headers=hdrs,
+                                allow_redirects=False,
+                                timeout=20,
+                            )
                             if r.ok:
                                 try:
                                     cj = r.json() or {}
@@ -4194,7 +4233,10 @@ class Command(BaseCommand):
                 still_open_after = True
                 try:
                     rr2 = requests.get(
-                        f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                        f"{CAPITAL_BASE}/api/v1/positions",
+                        headers=hdrs,
+                        allow_redirects=False,
+                        timeout=20,
                     )
                     if rr2.ok:
                         payload2 = rr2.json() or {}
@@ -4232,7 +4274,10 @@ class Command(BaseCommand):
 
                         _t.sleep(0.4)
                         rr3 = requests.get(
-                            f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                            f"{CAPITAL_BASE}/api/v1/positions",
+                            headers=hdrs,
+                            allow_redirects=False,
+                            timeout=20,
                         )
                         if rr3.ok:
                             payload3 = rr3.json() or {}
@@ -4626,7 +4671,10 @@ class Command(BaseCommand):
         # This ensures reverse parity checks reflect the post-close broker state.
         try:
             rr_rf = requests.get(
-                f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                f"{CAPITAL_BASE}/api/v1/positions",
+                headers=hdrs,
+                allow_redirects=False,
+                timeout=20,
             )
             if rr_rf.ok:
                 payload_rf = None
@@ -5635,7 +5683,10 @@ class Command(BaseCommand):
             return None, f"{account_name}_missing_deal_id"
         try:
             rr = requests.get(
-                f"{base_url}/api/v1/positions/{deal_id}", headers=headers, timeout=20
+                broker_url(base_url, "positions", deal_id),
+                headers=headers,
+                allow_redirects=False,
+                timeout=20,
             )
         except Exception as e:
             return None, f"{account_name}_position_lookup_error:{e}"
@@ -5707,7 +5758,10 @@ class Command(BaseCommand):
 
         try:
             rr = requests.get(
-                f"{base_url}/api/v1/positions", headers=headers, timeout=20
+                f"{base_url}/api/v1/positions",
+                headers=headers,
+                allow_redirects=False,
+                timeout=20,
             )
             if not rr.ok:
                 return (
@@ -5799,9 +5853,11 @@ class Command(BaseCommand):
                 if isinstance(st, str) and st:
                     confirm_status = st.strip().upper()
                 return None, confirm_status
-            conf_url = f"{base_url}/api/v1/confirms/{deal_ref}"
+            conf_url = broker_url(base_url, "confirms", deal_ref)
             for attempt in range(1, 6):
-                r = requests.get(conf_url, headers=headers, timeout=20)
+                r = requests.get(
+                    conf_url, headers=headers, allow_redirects=False, timeout=20
+                )
                 if r.ok:
                     try:
                         cj = r.json() or {}
@@ -5888,7 +5944,10 @@ class Command(BaseCommand):
                 return None
         try:
             rr = requests.get(
-                f"{base_url}/api/v1/positions", headers=headers, timeout=20
+                f"{base_url}/api/v1/positions",
+                headers=headers,
+                allow_redirects=False,
+                timeout=20,
             )
             if not rr.ok:
                 return None
@@ -6634,7 +6693,10 @@ class Command(BaseCommand):
             try:
                 if not deal_id:
                     r = requests.get(
-                        f"{CAPITAL_BASE}/api/v1/positions", headers=hdrs, timeout=20
+                        f"{CAPITAL_BASE}/api/v1/positions",
+                        headers=hdrs,
+                        allow_redirects=False,
+                        timeout=20,
                     )
                     if r.ok:
                         payload = None
@@ -6679,7 +6741,10 @@ class Command(BaseCommand):
             # 2) Include account header if available
             try:
                 acct = requests.get(
-                    f"{CAPITAL_BASE}/api/v1/accounts", headers=hdrs, timeout=20
+                    f"{CAPITAL_BASE}/api/v1/accounts",
+                    headers=hdrs,
+                    allow_redirects=False,
+                    timeout=20,
                 )
                 if acct.ok:
                     data = acct.json() or {}
@@ -6692,7 +6757,7 @@ class Command(BaseCommand):
                 pass
 
             # 3) PUT the new stop using documented endpoint /api/v1/positions/{dealId}
-            url1 = f"{CAPITAL_BASE}/api/v1/positions/{deal_id}"
+            url1 = broker_url(CAPITAL_BASE, "positions", deal_id)
             body1 = {
                 "stopLevel": float(new_stop),
                 "guaranteedStop": bool((rec or {}).get("guaranteed_stop") is True),
@@ -6702,7 +6767,9 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING(f"PUT {url1} → {body1}"))
                 except Exception:
                     pass
-            resp = requests.put(url1, headers=hdrs, json=body1, timeout=30)
+            resp = requests.put(
+                url1, headers=hdrs, json=body1, allow_redirects=False, timeout=30
+            )
             if 200 <= resp.status_code < 300:
                 try:
                     self._mirror_live_stop_update(rec, float(new_stop), debug)
@@ -6722,7 +6789,9 @@ class Command(BaseCommand):
                     self.stdout.write(self.style.WARNING(f"PUT {url2} → {body2}"))
                 except Exception:
                     pass
-            resp2 = requests.put(url2, headers=hdrs, json=body2, timeout=30)
+            resp2 = requests.put(
+                url2, headers=hdrs, json=body2, allow_redirects=False, timeout=30
+            )
             if 200 <= resp2.status_code < 300:
                 try:
                     self._mirror_live_stop_update(rec, float(new_stop), debug)
@@ -6762,7 +6831,13 @@ class Command(BaseCommand):
                     # Retry with clamped value on primary endpoint
                     body1b = dict(body1)
                     body1b["stopLevel"] = adj
-                    resp_b = requests.put(url1, headers=hdrs, json=body1b, timeout=30)
+                    resp_b = requests.put(
+                        url1,
+                        headers=hdrs,
+                        json=body1b,
+                        allow_redirects=False,
+                        timeout=30,
+                    )
                     if 200 <= resp_b.status_code < 300:
                         try:
                             self._mirror_live_stop_update(rec, float(adj), debug)
@@ -6772,7 +6847,13 @@ class Command(BaseCommand):
                     # Retry with clamped value on fallback endpoint
                     body2b = dict(body2)
                     body2b["stopLevel"] = adj
-                    resp2_b = requests.put(url2, headers=hdrs, json=body2b, timeout=30)
+                    resp2_b = requests.put(
+                        url2,
+                        headers=hdrs,
+                        json=body2b,
+                        allow_redirects=False,
+                        timeout=30,
+                    )
                     if 200 <= resp2_b.status_code < 300:
                         try:
                             self._mirror_live_stop_update(rec, float(adj), debug)

@@ -1763,7 +1763,19 @@
           const previous = host.querySelector('.trade-value-digits');
           const value = next.querySelector('.trade-value');
           if (previous && value) {
-            value.outerHTML = tradeValueMarkup(value.textContent, previous.textContent);
+            // The new markup already has digit spans. Compare place values
+            // and update their classes without parsing DOM text as HTML.
+            const oldDigits = new Map();
+            for (const token of benchmarkDigitTokens(previous.textContent)) {
+              if (token.place !== null) oldDigits.set(token.place, token.character);
+            }
+            const digits = value.querySelectorAll('.trade-digit');
+            let index = 0;
+            for (const token of benchmarkDigitTokens(value.textContent)) {
+              if (token.place === null) continue;
+              const digit = digits[index++];
+              if (digit) digit.classList.toggle('is-changed', oldDigits.get(token.place) !== token.character);
+            }
           }
           host.replaceChildren(...next.childNodes);
         }

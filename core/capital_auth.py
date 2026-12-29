@@ -31,19 +31,16 @@ def live_access_enabled() -> bool:
 
 
 def checked_base(base: str) -> str:
+    """Credentials and account headers may only travel to these origins."""
     base = base.rstrip("/")
     if base == DEMO_CAPITAL_BASE:
-        return base
+        return DEMO_CAPITAL_BASE
     if base == LIVE_CAPITAL_BASE and live_access_enabled():
-        return base
+        return LIVE_CAPITAL_BASE
     raise ValueError("Unapproved or disabled broker endpoint")
 
 
 def get_api_base() -> str:
-    return checked_base(_configured_base())
-
-
-def _configured_base() -> str:
     """
     Resolve Capital.com API base URL with the following precedence:
       1) CAPITAL_API_BASE (full URL)
@@ -53,19 +50,21 @@ def _configured_base() -> str:
     # 1) explicit full base URL
     explicit = config("CAPITAL_API_BASE", default=None)
     if explicit:
-        return str(explicit)
+        return checked_base(str(explicit))
 
     # 2) environment-style switch
     # If CAPITAL_USE_DEMO is explicitly set, it has priority over CAPITAL_ENV
     use_demo_val = config("CAPITAL_USE_DEMO", default=None)
     if use_demo_val is not None:
-        return DEMO_CAPITAL_BASE if _truthy(use_demo_val) else LIVE_CAPITAL_BASE
+        return checked_base(
+            DEMO_CAPITAL_BASE if _truthy(use_demo_val) else LIVE_CAPITAL_BASE
+        )
 
     env = (config("CAPITAL_ENV", default=None) or "").strip().lower()
     if env == "demo":
         return DEMO_CAPITAL_BASE
     if env == "live":
-        return LIVE_CAPITAL_BASE
+        return checked_base(LIVE_CAPITAL_BASE)
 
     # 3) default to demo when unspecified
     return DEMO_CAPITAL_BASE
@@ -107,7 +106,7 @@ def get_trade_write_targets(now_utc: datetime | None = None) -> list[dict]:
 
 
 def _api_session_for_base(api_base: str) -> str:
-    return f"{str(api_base).rstrip('/')}/api/v1/session"
+    return f"{checked_base(api_base)}/api/v1/session"
 
 
 def sample_login_jitter_delay(

@@ -42,6 +42,8 @@ ROOT = os.path.abspath(os.path.join(HERE, os.pardir))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
+from core.input_validation import data_file
+from core.broker_url import broker_url
 from core.runtime_limits import apply_process_thread_env_defaults
 
 apply_process_thread_env_defaults()
@@ -368,7 +370,10 @@ def _refresh_gslo_min_stop(epic: str) -> None:
         pass
     try:
         r = requests.get(
-            f"{CAPITAL_BASE}/api/v1/markets/{epic}", headers=hdrs, timeout=20
+            broker_url(CAPITAL_BASE, "markets", epic),
+            headers=hdrs,
+            allow_redirects=False,
+            timeout=20,
         )
     except Exception as e:
         print(f"[WARN] GSLO refresh: request failed for {epic} ({e}); continuing")
@@ -2783,6 +2788,7 @@ def _run_search(
         # Default output path
         if not out_path:
             out_path = os.path.join(ROOT, "data", "vse_best_runs.json")
+        out_path = data_file(out_path)
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
         # Append to array in file
         if os.path.exists(out_path) and os.path.getsize(out_path) > 0:

@@ -5,6 +5,10 @@ from __future__ import annotations
 
 import argparse
 import os
+import json
+import re
+import stat
+from pathlib import Path
 import signal
 import socket
 import subprocess
@@ -158,12 +162,106 @@ def _terminate_process_group(
         return proc.wait(), killed
 
 
+def _configured_job(argv):
+    """Custom jobs must match complete, operator-maintained argv entries."""
+    config = Path.home() / ".config" / "daxsnack" / "timeout-jobs.json"
+    if not config.exists():
+        return None
+    with os.fdopen(os.open(config, os.O_RDONLY | os.O_NOFOLLOW)) as handle:
+        metadata = os.fstat(handle.fileno())
+        if (
+            metadata.st_uid != os.getuid()
+            or metadata.st_mode & 0o077
+            or not stat.S_ISREG(metadata.st_mode)
+        ):
+            raise ValueError("Expected owner-only timeout configuration")
+        jobs = json.load(handle)
+    if not isinstance(jobs, list):
+        raise ValueError("Expected an array of allowed argument lists")
+    for approved in jobs:
+        if (
+            isinstance(approved, list)
+            and approved
+            and approved == argv
+            and os.path.isabs(approved[0])
+        ):
+            return approved
+    return None
+
+
+def checked_job(command: Sequence[str], cwd: str) -> list[str]:
+    """Restrict the scheduler to project jobs or exact operator-approved commands."""
+    if os.path.realpath(cwd) != os.path.realpath(ROOT):
+        raise ValueError("Start scheduled tasks from the project directory")
+    args = list(command)
+    custom = _configured_job(args)
+    if custom:
+        return custom
+    if len(args) < 2 or args[0] not in {
+        sys.executable,
+        "python",
+        "python3",
+        "python3.11",
+    }:
+        raise ValueError("Expected the scheduler's Python interpreter")
+    script = args[1]
+    result = [sys.executable]
+    if script in {"backtest_all.py", os.path.join(ROOT, "backtest_all.py")}:
+        result.append(os.path.join(ROOT, "backtest_all.py"))
+        tail = args[2:]
+    elif script in {"manage.py", os.path.join(ROOT, "manage.py")} and len(args) >= 3:
+        commands = (
+            "account_snapshot",
+            "auto_execute_setup",
+            "build_home_payload",
+            "close_position",
+            "daily_trade",
+            "execute_setup",
+            "fetch_candles",
+            "monitor_vse_exits",
+            "place_extreme_stop",
+            "setup_of_the_day",
+            "stream_benchmarks",
+            "stream_open_trades",
+            "stream_vse_entries",
+            "stream_vse_stops",
+            "stream_vse_trail_touch",
+            "update_epics",
+            "update_stop",
+            "update_version",
+            "vse_exit_color_test",
+            "vse_gslo_compat",
+        )
+        job = next((name for name in commands if name == args[2]), None)
+        if not job:
+            raise ValueError("Unapproved management command")
+        result.extend([os.path.join(ROOT, "manage.py"), job])
+        tail = args[3:]
+    else:
+        raise ValueError("Unapproved scheduled program")
+    for part in tail:
+        if (
+            not re.fullmatch(r"[a-zA-Z0-9_.,:/ |+=@%~-]{1,8192}", part)
+            or ".." in part.split("/")
+            or (
+                part.startswith("--")
+                and any(
+                    flag.startswith(part.partition("=")[0])
+                    for flag in ("--settings", "--pythonpath")
+                )
+            )
+        ):
+            raise ValueError("Unsafe scheduler argument")
+        result.append(part)
+    return result
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     started = datetime.now(timezone.utc)
     cwd = os.path.abspath(args.cwd or os.getcwd())
-    command = [str(part) for part in args.command]
-    command_text = " ".join(command)
+    command = checked_job(args.command, cwd)
+    command_text = os.path.basename(command[0])
 
     print(
         f"{started.isoformat()} START timeout_notify label={args.label} "

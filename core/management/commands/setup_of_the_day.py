@@ -29,6 +29,8 @@ except Exception:  # pragma: no cover
 from typing import List, Dict, Any, Optional, Tuple
 
 import pandas as pd
+from core.input_validation import data_file, candle_root, instrument_code
+from core.broker_url import broker_url
 import requests
 
 try:
@@ -299,10 +301,20 @@ def _with_gslo_min_stop(epic: Optional[str], params: Dict[str, Any]) -> Dict[str
     return out
 
 
+def _remove_unsubscribe_paragraphs(html: str) -> str:
+    """Visit each plain-text paragraph once, including malformed input."""
+
+    def keep(match):
+        text = match.group(1).casefold()
+        return "" if "unsubscribe" in text or "abmelden" in text else match.group(0)
+
+    return re.sub(r"<p\b[^<>]*>([^<]*)</p>", keep, html, flags=re.IGNORECASE)
+
+
 def _candles_cache_path(epic: str, resolution: str = "DAY") -> str:
     """Build path for cached daily candles CSV (data/candles/<epic>_<res>.csv)."""
     base = os.path.join(_repo_root(), "data", "candles")
-    fname = f"{epic}_{resolution}.csv"
+    fname = f"{instrument_code(epic)}_{instrument_code(resolution)}.csv"
     return os.path.join(base, fname)
 
 
@@ -321,13 +333,10 @@ def _candles_cache_repo_roots() -> list[str]:
         if not path:
             return
         try:
-            norm = os.path.abspath(path)
+            norm = candle_root(path)
         except Exception:
             return
         if norm in seen:
-            return
-        candles_dir = os.path.join(norm, "data", "candles")
-        if not os.path.isdir(candles_dir):
             return
         seen.add(norm)
         roots.append(norm)
@@ -342,8 +351,9 @@ def _candles_cache_repo_roots() -> list[str]:
     return roots
 
 
-def _read_candles_cache_file(path: str) -> pd.DataFrame:
+def _read_candles_cache_file(path: str, *, roots=()) -> pd.DataFrame:
     try:
+        path = data_file(path, ".csv", candle_roots=roots)
         if not os.path.exists(path):
             return pd.DataFrame()
         df = pd.read_csv(path, parse_dates=["date"])  # type: ignore
@@ -404,11 +414,15 @@ def _load_candles_cache(epic: str, resolution: str = "DAY") -> pd.DataFrame:
     """
     combined: Optional[pd.DataFrame] = None
     try:
-        for repo_root in _candles_cache_repo_roots():
+        roots = _candles_cache_repo_roots()
+        for repo_root in roots:
             path = os.path.join(
-                repo_root, "data", "candles", f"{epic}_{resolution}.csv"
+                repo_root,
+                "data",
+                "candles",
+                f"{instrument_code(epic)}_{instrument_code(resolution)}.csv",
             )
-            df = _read_candles_cache_file(path)
+            df = _read_candles_cache_file(path, roots=roots)
             if df is None or df.empty:
                 continue
             if combined is None or combined.empty:
@@ -1143,7 +1157,7 @@ def _save_candles_cache(
     try:
         if df is None or df.empty:
             return
-        path = _candles_cache_path(epic, resolution)
+        path = data_file(_candles_cache_path(epic, resolution), ".csv")
         os.makedirs(os.path.dirname(path), exist_ok=True)
 
         # Prepare new data (ensure schema). Preserve optional bid/ask extras if present.
@@ -1225,12 +1239,14 @@ def fetch_last_n_day_candles(
     """
     Pull last N daily candles from Capital prices endpoint (trading days).
     """
-    url = f"{CAPITAL_API_BASE}/api/v1/prices/{epic}"
+    url = broker_url(CAPITAL_API_BASE, "prices", epic)
     params = {"resolution": "DAY", "max": int(max_n)}
     if debug:
         print(f"[DBG] GET {url}?resolution=DAY&max={max_n}")
 
-    r = requests.get(url, headers=token_headers, params=params, timeout=30)
+    r = requests.get(
+        url, headers=token_headers, params=params, allow_redirects=False, timeout=30
+    )
     if debug:
         print(f"[DBG] → status={r.status_code}, bytes={len(r.content)}")
 
@@ -1264,11 +1280,13 @@ def _fetch_intraday_candles(
     Fetch recent intraday candles to synthesize a partial daily bar (e.g., at 18:00 Berlin).
     Resolution examples: HOUR, MINUTE_15.
     """
-    url = f"{CAPITAL_API_BASE}/api/v1/prices/{epic}"
+    url = broker_url(CAPITAL_API_BASE, "prices", epic)
     params = {"resolution": resolution, "max": int(max_n)}
     if debug:
         print(f"[DBG] GET {url}?resolution={resolution}&max={max_n}")
-    r = requests.get(url, headers=token_headers, params=params, timeout=30)
+    r = requests.get(
+        url, headers=token_headers, params=params, allow_redirects=False, timeout=30
+    )
     if debug:
         print(f"[DBG] → status={r.status_code}, bytes={len(r.content)}")
     r.raise_for_status()
@@ -1451,6 +1469,7 @@ def _load_instrument_gate(path: str, strat_nm: Optional[str] = None) -> Dict[str
     """
     if not path:
         return {}
+    path = data_file(path)
     try:
         if not os.path.exists(path) or os.path.getsize(path) <= 0:
             return {}
@@ -5064,12 +5083,7 @@ class Command(BaseCommand):  # type: ignore
             # Ensure only one unsubscribe area at the very end
             try:
                 # Remove any prior unsubscribe/abmelden paragraphs (with or without links)
-                html = re.sub(
-                    r"<p[^>]*>[^<]*?(?:Unsubscribe|unsubscribe|Abmelden|To unsubscribe)[^<]*</p>",
-                    "",
-                    html,
-                    flags=re.IGNORECASE,
-                )
+                html = _remove_unsubscribe_paragraphs(html)
                 # Append standardized sentence exactly once, before the final closing </div>
                 end_tag = "</div>"
                 idx = html.rfind(end_tag)

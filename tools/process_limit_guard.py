@@ -11,11 +11,19 @@ import argparse
 import json
 import os
 import subprocess
+import re
+import sys
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable, Optional
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from core.input_validation import data_file
 
 
 @dataclass
@@ -139,6 +147,7 @@ def _format_report(
 def _append_log(path: str, text: str) -> None:
     if not path:
         return
+    path = data_file(path, ".log", ".txt")
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8") as fh:
@@ -149,7 +158,7 @@ def _load_restart_state(path: str) -> dict[str, float]:
     if not path:
         return {}
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(Path(data_file(path)).read_text(encoding="utf-8"))
     except Exception:
         return {}
     return data if isinstance(data, dict) else {}
@@ -158,11 +167,16 @@ def _load_restart_state(path: str) -> dict[str, float]:
 def _save_restart_state(path: str, state: dict[str, float]) -> None:
     if not path:
         return
-    p = Path(path)
+    p = Path(data_file(path))
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(p.suffix + ".tmp")
-    tmp.write_text(json.dumps(state, sort_keys=True), encoding="utf-8")
-    os.replace(str(tmp), str(p))
+    with tempfile.NamedTemporaryFile(
+        mode="w", dir=p.parent, delete=False, encoding="utf-8"
+    ) as tmp:
+        json.dump(state, tmp, sort_keys=True)
+    try:
+        os.replace(tmp.name, p)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
 
 
 def _maybe_restart_supervisor(args: argparse.Namespace, report: str) -> str:
@@ -181,6 +195,14 @@ def _maybe_restart_supervisor(args: argparse.Namespace, report: str) -> str:
 
     results: list[str] = []
     for target in targets:
+        if (
+            not re.fullmatch(
+                r"[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,80}(?::(?:[a-zA-Z0-9_.-]{1,80}|\*))?",
+                target,
+            )
+            or target.lower() == "all"
+        ):
+            raise ValueError("Invalid supervisor target")
         cmd = ["supervisorctl", "restart", target]
         try:
             proc = subprocess.run(

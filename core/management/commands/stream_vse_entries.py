@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 import requests
+from core.input_validation import data_file, instrument_code
 from django.conf import settings
 from django.core.management import call_command
 from core.capital_account import ExecutionDeferred, session_offset_hours
@@ -2573,10 +2574,13 @@ class Command(BaseCommand):
             disabled_fast_gates = set()
             self._fast_gate_disabled_ids = disabled_fast_gates
         cache_path = os.path.join(
-            str(self.base_dir), "data", "candles", f"{epic_key}_DAY.csv"
+            str(self.base_dir),
+            "data",
+            "candles",
+            f"{instrument_code(epic_key)}_DAY.csv",
         )
         try:
-            stat = os.stat(cache_path)
+            stat = os.stat(data_file(cache_path, ".csv"))
             signature = (int(stat.st_mtime_ns), int(stat.st_size))
         except Exception:
             signature = (0, 0)
