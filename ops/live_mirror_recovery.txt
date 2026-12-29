@@ -1,0 +1,81 @@
+LIVE mirror execution recovery
+==============================
+
+Scope
+- Recovery is part of stream_vse_entries, including when it has no active watches.
+  No new cron job or separate service is required.
+- DEMO and LIVE are separate execution legs. A confirmed demo is persisted before
+  live submission; recovery never runs execute_setup.handle or reopens that demo.
+- Existing old failures are not automatically backfilled. A stale entry from
+  earlier in the day is not the same trading opportunity.
+
+Quote and risk checks
+- Quotes are checked immediately before each order POST, after authentication,
+  account and sizing preparation. The demo stream can fall back to fresh REST.
+- The LIVE leg uses LIVE market data, not a quote from the DEMO subscription.
+- GET /markets?epics=... can return marketDetails[].instrument.epic plus
+  snapshot, or flat markets[]. Use updateTimeUTC when supplied. For a naive
+  snapshot.updateTime, use only the authenticated session's timezoneOffset;
+  without it, require a separate exact-match UTC quote. Never use host time
+  or borrow a timestamp from a different price.
+- For a stale REST tick the entry stream waits 350 ms and reads again once.
+  The normal recovery window still applies, including after this re-read.
+- Both broker UTC timestamp and local receipt must be no more than 2 seconds old.
+  REST responses must identify the requested epic, be TRADEABLE and not delayed.
+  An HTTP response received now does not make an old price fresh.
+- Existing 1% strategy-stop risk, 20% cash/margin cap, size step and minimum risk
+  utilization checks remain. A refreshed price can shrink quantity, never grow it.
+  The live market rules must identify the exact instrument and provide its
+  minimum size and increment (minDealSize and minSizeIncrement or aliases).
+- A live entry may only be submitted within 30 seconds of intent creation after
+  the confirmed demo. It must remain inside the original signal's UTC validity
+  window; its demo must still exist, with no stop/exit invalidation recorded.
+- Price drift from the validated demo entry reference may not exceed the smaller
+  of 10% of its original strategy-stop distance and 0.25% of the entry price.
+  This is an additional conservative execution limit, not a strategy optimization.
+- Slow broker calls can outlast the window, but the final guard then refuses POST.
+  Market fills can still slip; configured sizing limits are not a loss guarantee.
+
+Persistent states
+- data/live_mirror_intents/<sha256-demo-deal-id>.json is local private runtime
+  state (git-ignored), written atomically with fsync and a per-intent process lock.
+  Preserve these files across deployments/restarts, just like open_trades.json.
+- pending: only preflight/known rejection occurred. Retry is eligible after
+  1 second, serviced by the existing entry worker on its 2-second recovery scan.
+  The worker reuses DEMO and LIVE session tokens separately in memory for
+  this intent only. It still checks current funds, live account ID, both
+  position lists and a fresh quote. No auth tokens are stored in the journal.
+- submitting: persisted immediately before POST. A crash here is ambiguous.
+- unknown: the POST may have succeeded. Never submit another open order. Poll a
+  saved dealReference every 30 seconds, including after entry expiry or when new
+  live trading is disabled. HTTP timeouts/5xx are not evidence of rejection.
+- confirmed: a broker-accepted deal ID is saved and propagated to the trade file.
+- failed / expired / cancelled: no further entry attempts. The demo remains managed.
+- Partial execution is marked partial, not fully executed. Recovery logs and
+  entry-stream health include live state, attempt count and reason. Transient
+  quote deferrals do not send an immediate failure email; terminal or unresolved
+  outcomes generate an actionable notification. For expiry, last_check shows
+  the last retry reason. A live_pre_exec_demo_positions_* error is a DEMO
+  positions check, not an order rejection. A live_ack_persistence_failed_*
+  error occurs after submission and must be treated as an uncertain order.
+
+Stop/exit handling and unknown outcomes
+- Stop and manual-close paths consult the authoritative journal even if a legacy
+  trade-file writer overwrites the denormalized broker_accounts.live metadata.
+- Entry recovery coordinates with the existing monitor lock. Manual close now
+  also takes that lock; if it is busy, retry the manual close shortly.
+- An unknown open outcome cannot be classified as "already closed" from one empty
+  positions snapshot, and cannot be matched to an unrelated position by guesswork.
+- If POST times out before returning a dealReference, automatic duplicate-safe
+  resolution may be impossible: verify the live broker account manually. Do not
+  delete/reset the journal or replay the demo setup to force a live entry. Resolve
+  the exact broker position and its management state first. Broker availability
+  and ambiguous responses mean execution cannot be guaranteed in all conditions.
+
+Offline regression tests (from the work repository, with its dependencies)
+DJANGO_SETTINGS_MODULE=config.devsettings python -m unittest \
+  tests.test_live_mirror_recovery tests.test_broker_trade_service \
+  tests.test_execute_setup_risk_utilization tests.test_stream_vse_execution_retry \
+  tests.test_stream_vse_entry_runtime tests.test_monitor_close_failure_notify
+
+Tests use temporary journals and simulated broker responses; they place no orders.

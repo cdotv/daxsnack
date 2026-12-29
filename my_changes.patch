@@ -1,0 +1,130 @@
+diff --git a/core/management/commands/fetch_capital.py b/core/management/commands/fetch_capital.py
+index 1234567..89abcde 100644
+--- a/core/management/commands/fetch_capital.py
++++ b/core/management/commands/fetch_capital.py
+@@ -10,6 +10,15 @@
+-RESOLUTION = "DAY"
+-# Use ~120 by default so most daily signals have enough context (ATR, lookbacks, etc.)
+-MAX_CANDLES = int(os.getenv("FETCH_MAX_CANDLES", "120"))
++RESOLUTION = "DAY"
++# Use ~120 by default so most daily signals have enough context (ATR, lookbacks, etc.)
++MAX_CANDLES = int(os.getenv("FETCH_MAX_CANDLES", "120"))
++# Capital.com page hard limit; their /prices endpoint rejects max>100
++MAX_PAGE_SIZE = 100
++# Safety cap on how many pages we'll walk if caller passes a giant max_n
++DEFAULT_MAX_PAGES = int(os.getenv("FETCH_MAX_PAGES", "50"))
++# Basic retry/backoff knobs for 429 "too many requests"
++RETRIES_PER_PAGE = int(os.getenv("FETCH_RETRIES_PER_PAGE", "4"))
++BASE_BACKOFF_SECS = float(os.getenv("FETCH_BASE_BACKOFF", "0.8"))
+
+@@
+-def fetch_candles(epic: str, token_headers: Dict[str, str], resolution: str = RESOLUTION, max_n: int = MAX_CANDLES):
+-    """
+-    Fetch latest daily candles from Capital.com.
+-    Capital's /prices endpoint caps `max` at 100, so we clamp to avoid 400 error.invalid.max.
+-    """
+-    epic = resolve_epic(epic)
+-
+-    # Capital cap is 100 — clamp & log if we trimmed
+-    requested = int(max_n or MAX_CANDLES)
+-    req_max = max(1, min(requested, 100))
+-    if requested != req_max:
+-        _dbg(f"Clamping requested max={requested} → {req_max} for epic={epic}")
+-
+-    url = f"{CAPITAL_PRICES_ENDPOINT}/{epic}?resolution={resolution}&max={req_max}"
+-    headers = {
+-        "X-CAP-API-KEY": token_headers["X-CAP-API-KEY"],
+-        "CST": token_headers["CST"],
+-        "X-SECURITY-TOKEN": token_headers["X-SECURITY-TOKEN"],
+-    }
+-    try:
+-        response = requests.get(url, headers=headers, timeout=30)
+-        if response.status_code != 200:
+-            raise Exception(f"{response.status_code} {response.text}")
+-        _dbg(f"Fetched candles for {epic}: {len(response.json().get('prices', []))} rows.")
+-        return response.json()
+-    except Exception as e:
+-        print(f"⚠️ Error fetching candles for {epic}: {e}")
+-        return None
++def fetch_candles(
++    epic: str,
++    token_headers: Dict[str, str],
++    resolution: str = RESOLUTION,
++    max_n: int = MAX_CANDLES,
++):
++    """
++    Fetch up to `max_n` candles using **pagination** with backoff.
++    - Uses ?max=100&pageNumber=N pages until we've accumulated >= max_n rows
++      or the API returns fewer than a full page.
++    - Retries politely on 429 with exponential backoff + jitter.
++    Returns a Capital.com-shaped JSON: {"prices": [...]} (merged & time-sorted).
++    """
++    import math, random, time  # local to keep top clean
++
++    epic = resolve_epic(epic)
++    target = int(max_n or MAX_CANDLES)
++    page_size = min(MAX_PAGE_SIZE, max(1, target))  # per API limit
++    max_pages = min(DEFAULT_MAX_PAGES, max(1, math.ceil(target / page_size)))
++
++    headers = {
++        "X-CAP-API-KEY": token_headers["X-CAP-API-KEY"],
++        "CST": token_headers["CST"],
++        "X-SECURITY-TOKEN": token_headers["X-SECURITY-TOKEN"],
++    }
++
++    all_rows = []
++    page = 1
++
++    while page <= max_pages and len(all_rows) < target:
++        url = f"{CAPITAL_PRICES_ENDPOINT}/{epic}?resolution={resolution}&max={page_size}&pageNumber={page}"
++        attempt = 0
++        while True:
++            try:
++                resp = requests.get(url, headers=headers, timeout=30)
++                if resp.status_code == 429:
++                    # Too many requests — backoff and retry
++                    if attempt >= RETRIES_PER_PAGE:
++                        raise Exception(f"429 after {RETRIES_PER_PAGE} retries")
++                    sleep_for = BASE_BACKOFF_SECS * (2 ** attempt) + random.random() * 0.3
++                    _dbg(f"429 for {epic} page={page}; backing off {sleep_for:.2f}s (attempt {attempt+1})")
++                    time.sleep(sleep_for)
++                    attempt += 1
++                    continue
++
++                if resp.status_code != 200:
++                    raise Exception(f"{resp.status_code} {resp.text}")
++
++                payload = resp.json() or {}
++                rows = payload.get("prices", []) or []
++                _dbg(f"Fetched page {page} for {epic}: {len(rows)} rows")
++                all_rows.extend(rows)
++                break  # success; move to next page
++
++            except Exception as e:
++                print(f"⚠️ Error fetching candles for {epic} (page {page}): {e}")
++                # If we fail mid-stream, return what we have (best-effort) instead of None
++                # unless we got nothing at all.
++                if not all_rows:
++                    return None
++                break
++
++        # Stop early if this page was short (no more data server-side)
++        if len(all_rows) < page * page_size:
++            _dbg(f"Stopping pagination early for {epic}: last page was partial.")
++            break
++        page += 1
++
++    if not all_rows:
++        return None
++
++    # Trim to target and normalize order (newest may be first/last depending on API)
++    # Capital often returns newest last; sort by snapshotTimeUTC/snapshotTime just in case.
++    try:
++        all_rows.sort(key=lambda r: r.get("snapshotTimeUTC") or r.get("snapshotTime"))
++    except Exception:
++        pass
++    if len(all_rows) > target:
++        all_rows = all_rows[-target:]
++
++    _dbg(f"Fetched candles for {epic}: total={len(all_rows)} rows across {min(page-1, max_pages)} page(s).")
++    return {"prices": all_rows}

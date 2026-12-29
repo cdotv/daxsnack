@@ -1,4 +1,4 @@
-"""Stable boundary between the public web app and a private strategy package."""
+"""Stable boundary between the public web app and an optional dashboard provider."""
 
 import json
 

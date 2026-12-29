@@ -3,8 +3,10 @@
     var isMobile = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
     var theme = null;
     if (!isMobile) {
-      var saved = localStorage.getItem('theme');
-      theme = (saved === 'light' || saved === 'dark') ? saved : null;
+      try {
+        var saved = localStorage.getItem('theme');
+        theme = (saved === 'light' || saved === 'dark') ? saved : null;
+      } catch (_) {}
       if (!theme) {
         try {
           var match = document.cookie.match('(?:^|; )theme=([^;]*)');
@@ -14,7 +16,7 @@
       }
     }
     if (!theme) {
-      theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      theme = (!isMobile || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'dark' : 'light';
     }
     if (theme) document.documentElement.dataset.theme = theme;
   } catch (_) {}

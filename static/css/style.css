@@ -231,56 +231,78 @@ h1, h2, .nav-link, .stat-num, .stat-label { text-shadow: 0 0 4px rgba(255,255,25
   0% {
     opacity: 0;
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 0 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 0 no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 0 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 0 no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / 0 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px 0 no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / 0 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 0 no-repeat;
   }
   6% {
     opacity: 1;
   }
   25% {
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 0 no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 0 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 0 no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px 0 no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / 0 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 0 no-repeat;
   }
   50% {
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 0 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 0 no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / 0 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 0 no-repeat;
   }
   75% {
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 0 no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 0 no-repeat;
   }
   96% {
     opacity: 1;
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 100% no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / 100% 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 100% no-repeat;
   }
   100% {
-    opacity: 0;
+    opacity: var(--money-flash-final-opacity);
     background:
-      linear-gradient(var(--money-green), var(--money-green)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 100% 100% / 100% 1px no-repeat,
-      linear-gradient(var(--money-green), var(--money-green)) 0 100% / 1px 100% no-repeat;
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 0 / var(--money-flash-final-top-width) 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 0 / 1px var(--money-flash-final-right-height) no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 100% 100% / var(--money-flash-final-bottom-width) 1px no-repeat,
+      linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px var(--money-flash-final-left-height) no-repeat;
   }
 }
 
 .money-flash-box {
   position: relative;
   isolation: isolate;
+  --money-flash-color: var(--money-green);
+  --money-flash-final-opacity: 0;
+  --money-flash-final-top-width: 100%;
+  --money-flash-final-right-height: 100%;
+  --money-flash-final-bottom-width: 100%;
+  --money-flash-final-left-height: 100%;
+}
+
+.trade-card-flash {
+  --money-flash-final-opacity: 1;
+  --money-flash-final-top-width: 0;
+  --money-flash-final-right-height: 0;
+  --money-flash-final-bottom-width: 0;
+  --money-flash-final-left-height: 100%;
+}
+
+.trade-card-flash.trade-side-long {
+  --money-flash-color: var(--money-green);
+}
+
+.trade-card-flash.trade-side-short {
+  --money-flash-color: var(--money-red);
 }
 
 .money-flash-box::after {
@@ -295,6 +317,10 @@ h1, h2, .nav-link, .stat-num, .stat-label { text-shadow: 0 0 4px rgba(255,255,25
 
 .money-flash-box.is-money-flash-visible::after {
   animation: money-border-flash 0.42s linear 1;
+}
+
+.trade-card-flash.is-money-flash-visible::after {
+  animation-fill-mode: forwards;
 }
 
 .money-flash-word {
@@ -327,11 +353,16 @@ h1, h2, .nav-link, .stat-num, .stat-label { text-shadow: 0 0 4px rgba(255,255,25
 
 @media (prefers-reduced-motion: reduce) {
   .money-flash-box.is-money-flash-visible::after {
-    animation-duration: 1ms;
-    opacity: 0.9;
-    inset: 0;
-    border: 1px solid var(--money-green);
+    animation: none;
+    opacity: 0;
+    border: 0;
     background: none;
+  }
+  .trade-card-flash.is-money-flash-visible::after {
+    animation: none;
+    opacity: 1;
+    border: 0;
+    background: linear-gradient(var(--money-flash-color), var(--money-flash-color)) 0 100% / 1px 100% no-repeat;
   }
   .money-flash-word {
     animation: none;
@@ -565,6 +596,24 @@ h1, h2 {
   min-width: 52px;
   text-align: right;
 }
+.benchmark-value-digits {
+  white-space: nowrap;
+}
+.benchmark-digit {
+  display: inline-block;
+  color: inherit;
+}
+@keyframes benchmark-digit-light-up {
+  0%, 65% {
+    color: var(--text);
+  }
+  100% {
+    color: inherit;
+  }
+}
+.benchmark-digit.is-changed {
+  animation: benchmark-digit-light-up 900ms ease-out 1;
+}
 .metric-badge-side-mix {
   display: inline-flex;
   flex-direction: column;
@@ -612,6 +661,41 @@ h1, h2 {
   }
   .metric-bar {
     min-width: 100px;
+  }
+}
+
+/* Compact comparison labels share aligned columns across all markets. */
+#benchmark-metrics .metric-card {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(1.5rem, 1fr) max-content;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+#benchmark-metrics .metric-line {
+  display: contents;
+}
+#benchmark-metrics .metric-label {
+  max-width: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#benchmark-metrics .metric-bar {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  #benchmark-metrics .metric-label {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 360px) {
+  #benchmark-metrics .metric-card {
+    grid-template-columns: minmax(0, max-content) minmax(1rem, 1fr) max-content;
+    column-gap: 0.35rem;
+  }
+  #benchmark-metrics .metric-badge {
+    min-width: 0;
+    font-size: 0.75rem;
   }
 }
 
@@ -682,7 +766,7 @@ h1, h2 {
 .running-trade-card {
   cursor: pointer;
 }
-.running-hdr { display: flex; justify-content: space-between; align-items: center; margin: 0 0 0.25rem 0; }
+.running-hdr { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin: 0 0 0.25rem 0; }
 .running-hdr-controls {
   display: inline-flex;
   align-items: center;
@@ -695,6 +779,35 @@ h1, h2 {
   color: var(--text);
   font-weight: 400;
   white-space: nowrap;
+}
+.trade-card-time {
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: var(--leading-ui);
+  white-space: nowrap;
+}
+.trade-card-time-opened {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 65%, transparent);
+}
+.trade-card-time-closed {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--muted) 65%, transparent);
+}
+.trade-card-time-label {
+  color: var(--muted);
+}
+.trade-card-time-value {
+  display: inline-flex;
+  align-items: center;
+}
+.trade-card-status-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 0.25rem 0;
 }
 .running-expand-btn,
 .running-main-chart-btn {
@@ -723,12 +836,19 @@ h1, h2 {
 .running-meta { color: var(--muted); font-size: 1rem; line-height: var(--leading-ui); }
 .inst-strong,
 .side-strong { font-weight: 700; color: var(--text); }
+.trade-side-long .side-strong { color: var(--money-green); }
+.trade-side-short .side-strong { color: var(--money-red); }
 .pill-wrap {
   display: inline-flex;
+  width: 100%;
   gap: 0.4rem;
   align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
+}
+.trade-card-status-row .status-exit,
+.trade-card-status-row .status-closed {
+  order: 1;
 }
 .return-line {
   display: flex;
@@ -746,8 +866,28 @@ h1, h2 {
   margin-left: auto;
   text-align: right;
 }
-.return-pos { color: #3ecf8e; }
-.return-neg { color: #ff7070; }
+.return-pos { color: var(--money-green); }
+.return-neg { color: var(--money-red); }
+.running-card .return-pos { --trade-digit-highlight: var(--money-green-soft); }
+.running-card .return-neg { --trade-digit-highlight: var(--money-red-soft); }
+.trade-value {
+  white-space: nowrap;
+}
+.trade-digit {
+  display: inline-block;
+  color: inherit;
+}
+@keyframes trade-digit-light-up {
+  0%, 65% {
+    color: var(--trade-digit-highlight, var(--money-green-soft));
+  }
+  100% {
+    color: inherit;
+  }
+}
+.trade-digit.is-changed {
+  animation: trade-digit-light-up 900ms ease-out 1;
+}
 .running-chart-wrap {
   margin-top: 0.65rem;
   border: 1px solid var(--panel-contrast);

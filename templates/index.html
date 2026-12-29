@@ -4,8 +4,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{{ site_profile.title }}</title>
-    <meta name="description" content="{{ site_profile.description }}" />
+    <title>daxsnack | one daily trade setup</title>
+    <meta name="description" content="daxsnack scans 349 instruments with 8 strategies every trading day and publishes one setup with entry and stop, or no setup." />
     <meta name="author" content="{{ site_profile.owner.name }}" />
     <link rel="canonical" href="{{ site_profile.url }}/" />
     <meta name="contact-ts" content="{{ contact_ts }}" />
@@ -43,20 +43,21 @@
       <!-- Intro section: golden-ratio grid with left slides and right quick-start -->
       <section id="intro" class="section section-intro">
         <div class="intro-inner how-inner">
+          <!-- Permanent brand badge: the outer-ring page heading reveals on startup -->
           <div class="intro-brand">
-            <a id="brand-home" href="{{ site_profile.url }}/" class="start-logo-link" aria-label="{{ site_profile.name }} home">
+            <a id="brand-home" href="{{ site_profile.url }}/" class="start-logo-link" aria-label="daxsnack home">
               <picture class="start-logo-picture">
                 <source srcset="{% static 'images/logo_badge_v6_512.webp' %}" type="image/webp" />
                 <img class="start-logo" src="{% static 'images/logo_badge_v6_512.png' %}" alt="" loading="eager" width="512" height="512" decoding="sync" />
               </picture>
-              <h1 id="intro-title" class="start-wordmark" aria-label="{{ site_profile.name }}">
+              <h1 id="intro-title" class="start-wordmark" aria-label="daxsnack">
                 <svg class="start-wordmark-ring" viewBox="0 0 240 240" role="img" aria-labelledby="intro-wordmark-title" focusable="false">
-                  <title id="intro-wordmark-title">{{ site_profile.name }}</title>
+                  <title id="intro-wordmark-title">daxsnack</title>
                   <defs>
                     <path id="intro-wordmark-arc" d="M 36 78 A 98 98 0 0 1 204 78" />
                   </defs>
                   <text>
-                    <textPath href="#intro-wordmark-arc" startOffset="50%" text-anchor="middle"><tspan class="start-wordmark-letter start-wordmark-snack" textLength="168" lengthAdjust="spacingAndGlyphs">{{ site_profile.name }}</tspan></textPath>
+                    <textPath href="#intro-wordmark-arc" startOffset="50%" text-anchor="middle"><tspan class="start-wordmark-letter start-wordmark-dax">d</tspan><tspan class="start-wordmark-letter start-wordmark-dax">a</tspan><tspan class="start-wordmark-letter start-wordmark-dax">x</tspan><tspan class="start-wordmark-letter start-wordmark-snack">s</tspan><tspan class="start-wordmark-letter start-wordmark-snack">n</tspan><tspan class="start-wordmark-letter start-wordmark-snack">a</tspan><tspan class="start-wordmark-letter start-wordmark-snack">c</tspan><tspan class="start-wordmark-letter start-wordmark-snack">k</tspan></textPath>
                   </text>
                 </svg>
               </h1>
@@ -70,10 +71,10 @@
                 <div class="guide-step-panel is-active" id="guide-panel-1" data-step="1" role="tabpanel">
                   <div class="start-psych">
                     <p id="about-1">
-                      <strong>{{ site_profile.name }}</strong> runs the market universe and strategies configured by its operator.
+                      <strong>daxsnack</strong> scans 349 instruments with 8 strategies every trading day.
                     </p>
                     <p id="about-2">
-                      the operator is responsible for independently validating every strategy before connecting it.
+                      candidates are checked for risk, holdout performance, drawdown, monte carlo resilience and stability.
                     </p>
                     <p id="about-3">
                       the daily result is one setup with entry and stop, or no setup.
@@ -85,7 +86,7 @@
                   <div class="start-psych">
                     <h2 class="start-guide-title" id="start-guide-title">follow the setup</h2>
                     <p id="start-psych-1">check the direction, entry and stop before placing the order.</p>
-                    <p id="start-psych-2">review the published market and apply the risk limits you configured.</p>
+                    <p id="start-psych-2">use the published market and size the position for 1% initial risk.</p>
                     <p id="start-psych-3">follow the stop and exit updates shown with the open trade.</p>
                   </div>
                 </div>
@@ -93,8 +94,8 @@
                 <div class="guide-step-panel" id="guide-panel-3" data-step="3" role="tabpanel" hidden>
                   <div class="start-psych">
                     <h2 class="start-guide-title" id="account-title">execution</h2>
-                    <p id="account-1">connect the market-data and execution provider you choose.</p>
-                    <p id="account-3">test the complete integration in a non-production environment first.</p>
+                    <p id="account-1">daxsnack uses capital.com prices and order handling. use the same market to reduce differences between displayed and executed prices.</p>
+                    <p id="account-3">a free capital.com account is sufficient.</p>
                   </div>
                 </div>
 
@@ -158,9 +159,9 @@
                 <div class="guide-step-panel" id="guide-panel-5" data-step="5" role="tabpanel" hidden>
                   <div class="start-psych">
                     <h2 class="start-guide-title" id="risk-title">risk limits</h2>
-                    <p id="risk-1">define an initial-risk limit appropriate for your system.</p>
-                    <p id="risk-2">define how many positions may be open at the same time.</p>
-                    <p id="risk-3">define a portfolio exposure limit before enabling execution.</p>
+                    <p id="risk-1">initial risk is limited to 1% of account equity per trade.</p>
+                    <p id="risk-2">a maximum of 4 positions can be open at the same time.</p>
+                    <p id="risk-3">position value is limited to 20% of account equity.</p>
                   </div>
                 </div>
               </div>
@@ -262,7 +263,7 @@
                   <div class="acc-left">
                     {% if show_account_total_performance and account_total_delta_pct %}
                       <div class="account-subline">
-                        <span id="acc-since-right">performance since configured start</span> <span class="acc-value">{{ account_total_delta_pct|floatformat:2 }}%</span>
+                        <span id="acc-since-right">performance since sept. 2025</span> <span class="acc-value">{{ account_total_delta_pct|floatformat:2 }}%</span>
                       </div>
                     {% endif %}
                     {% if show_est_annual_return %}
@@ -283,7 +284,7 @@
                 <div class="acc-left">
                   {% if show_account_total_performance and account_total_delta_pct %}
                     <div class="account-subline">
-                      <span id="acc-since-only">performance since configured start</span> <span class="acc-value">{{ account_total_delta_pct|floatformat:2 }}%</span>
+                      <span id="acc-since-only">performance since sept. 2025</span> <span class="acc-value">{{ account_total_delta_pct|floatformat:2 }}%</span>
                     </div>
                   {% endif %}
                   {% if show_est_annual_return %}
@@ -303,21 +304,21 @@
 
       <section id="how-it-works" class="section section-how">
         <div class="how-inner">
-          <h2 id="how-title" class="how-title">your universe. your strategy. your setup.</h2>
+          <h2 id="how-title" class="how-title">349 instruments. 8 strategies. one daily setup.</h2>
           <p id="how-1" class="how-copy">
             scan. daily prices are refreshed and every active strategy is run.
           </p>
           <p id="how-2" class="how-copy">
-            check. only connect strategies you have independently validated.
+            check. candidates pass holdout, drawdown, monte carlo and stability checks.
           </p>
           <p id="how-3" class="how-copy">
             select. portfolio and account limits determine the setup published for the day.
           </p>
 
           <div class="stats-grid">
-            <div class="stat money-flash-box"><span class="stat-num">—</span><span id="stat-instruments-label" class="stat-label">configured instruments</span></div>
-            <div class="stat money-flash-box"><span class="stat-num">—</span><span id="stat-strategies-label" class="stat-label">operator strategies</span></div>
-            <div class="stat money-flash-box"><span class="stat-num" id="stat-daily-num">—</span><span id="stat-daily-label" class="stat-label">candidate combinations</span></div>
+            <div class="stat money-flash-box"><span class="stat-num">349</span><span id="stat-instruments-label" class="stat-label">instruments scanned</span></div>
+            <div class="stat money-flash-box"><span class="stat-num">8</span><span id="stat-strategies-label" class="stat-label">active strategies</span></div>
+            <div class="stat money-flash-box"><span class="stat-num" id="stat-daily-num">2,792</span><span id="stat-daily-label" class="stat-label">combinations checked daily</span></div>
           </div>
         </div>
       </section>
@@ -335,7 +336,7 @@
               <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" hidden>
                 <div id="faq-a2e-1">
                   <p>
-                    this public application displays the output of your configured provider. strategy design, validation and portfolio rules remain your responsibility.
+                    daxsnack refreshes market data and runs the active strategies across 349 instruments. candidates pass risk, holdout, drawdown, monte carlo and stability checks. portfolio limits determine the setup published for the day.
                   </p>
                 </div>
               </div>
@@ -350,7 +351,7 @@
               <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden>
                 <div id="faq-a2e-2">
                   <p>
-                    your provider may return no candidate. in that case the daily result is “no setup today.”
+                    every candidate must pass the required strategy, risk and portfolio checks. if none qualifies, the daily result is “no setup today.”
                   </p>
                 </div>
               </div>
@@ -365,7 +366,7 @@
               <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" hidden>
                 <div id="faq-a2e-3">
                   <p>
-                    the public repository does not include a strategy or validation rules. create and validate your own before connecting it.
+                    strategies are evaluated on historical and holdout data. drawdown limits, recent performance, monte carlo simulations and stability tests determine whether a strategy remains active.
                   </p>
                 </div>
               </div>
@@ -380,7 +381,7 @@
               <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden>
                 <div id="faq-a2e-4">
                   <p>
-                    choose your own execution provider, position sizing and protective controls. start with simulated execution.
+                    place the order, choose the position size and keep the published stop active. use the same capital.com market to reduce price differences.
                   </p>
                 </div>
               </div>
@@ -430,13 +431,14 @@
       </small>
       <span class="footer-meta footer-meta-right">
         <span class="version-line">
-          <span class="footer-copy">©&nbsp;{{ site_profile.owner.name }}&nbsp;|&nbsp;{{ site_profile.url }}</span>
+          <span class="footer-copy">©&nbsp;daxsnack.com&nbsp;2025&nbsp;-&nbsp;2026</span>
           {% if version_display %}
             <span class="footer-sep">|</span>
             <span class="footer-copy">ver.</span>&nbsp;<span class="acc-value">{{ version_display }}</span>
           {% endif %}
         </span>
       </span>
+      <!-- Playful toast watermark, derived from the browser icon -->
       <img class="page-watermark" src="{% static 'images/toast_watermark_v3_320.webp' %}" srcset="{% static 'images/toast_watermark_v3_320.webp' %} 320w, {% static 'images/toast_watermark_v3_512.webp' %} 512w" sizes="(max-width: 600px) 34vw, 18vw" width="512" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true" />
     </footer>
 
@@ -458,7 +460,7 @@
     </div>
 
     {{ frontend_data|json_script:"ds-data" }}
-    <script defer src="{% static 'js/app.js' %}"></script>
+    <script defer src="{% static 'js/app_main.js' %}"></script>
 
   </body>
 </html>

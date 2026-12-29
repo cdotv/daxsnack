@@ -33,7 +33,14 @@ def req_with_retries(
 ) -> Optional[requests.Response]:
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            r = requests.request(method, url, headers=headers, timeout=30, **kwargs)
+            r = requests.request(
+                method,
+                url,
+                headers=headers,
+                timeout=30,
+                allow_redirects=False,
+                **kwargs,
+            )
             if r.status_code in (429, 500, 502, 503, 504):
                 _sleep_jitter(RETRY_BASE_DELAY * attempt)
                 continue
@@ -57,9 +64,7 @@ def login() -> Optional[Dict[str, str]]:
     }
     r = req_with_retries("POST", login_url, headers=headers, json=payload)
     if not r or r.status_code != 200:
-        raise RuntimeError(
-            f"Login failed: {getattr(r,'status_code','NO_RESP')} - {getattr(r,'text','')}"
-        )
+        raise RuntimeError(f"Login failed: {getattr(r,'status_code','NO_RESP')}")
     security_token = r.headers.get("X-SECURITY-TOKEN")
     cst_token = r.headers.get("CST")
     if not (security_token and cst_token):

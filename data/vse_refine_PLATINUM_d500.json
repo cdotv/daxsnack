@@ -1,0 +1,639 @@
+{
+  "epic": "PLATINUM",
+  "target_dd": 5.0,
+  "top": [
+    {
+      "params": {
+        "skip_weekends": true,
+        "collect_equity_metrics": true,
+        "enforce_color_swings": false,
+        "wma_period": 25,
+        "max_hold_days": 4,
+        "vol_exit_mode": "entry",
+        "vol_exit_factor": 1.0,
+        "disable_min_first_swing": true,
+        "require_break_pullback_extreme": false,
+        "require_positive_for_exits": true,
+        "trailing_stop_extreme": true,
+        "exit_on_color_reversal": true,
+        "entry_requires_small_body": false,
+        "entry_small_body_lookback": 20,
+        "entry_small_body_frac_of_avg_range": 0.35,
+        "trailing_start_delay_bars": 0,
+        "trailing_update_requires_full_body_and_entry_color": true,
+        "trailing_update_anchor_body": true,
+        "require_exit_same_color": true,
+        "vol_exit_delay_days": 0,
+        "adx_period": 14,
+        "min_adx": 10.0,
+        "wma_slope_lookback": 0,
+        "min_wma_slope_bps_per_bar": 0.0,
+        "stop_atr_period": 14,
+        "stop_atr_mult": 0.5,
+        "entry_volume_filter_mode": "none",
+        "entry_volume_lookback": 20,
+        "entry_volume_multiplier": 1.0,
+        "entry_min_pullback_retrace_pct": 0.25,
+        "impulse_atr_mult": 2.5,
+        "impulse_tail_frac": 0.2,
+        "impulse_cooldown_bars": 1,
+        "entry_requires_wick_bias": false,
+        "entry_on_touch": true
+      },
+      "summary": {
+        "windows": 12,
+        "median_sharpe": 2.6108092331253276,
+        "pos_sharpe_frac": 1.0,
+        "median_trades": 36.5,
+        "worst_dd": -4.515444753543241,
+        "beat_frac": 1.0,
+        "beat_count": 12,
+        "base_median_sharpe": 0.0,
+        "base_median_trades": 0.0,
+        "base_worst_dd": -5.894729478326899,
+        "per": [
+          [
+            "last_252",
+            3.271900600144345,
+            -3.5821075395015667,
+            36,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "last_504",
+            3.3584633543249374,
+            -4.51544475354323,
+            87,
+            2.4418011527455037,
+            -3.373223369185674,
+            22
+          ],
+          [
+            "last_756",
+            2.9655971161372197,
+            -4.515444753543241,
+            132,
+            1.4223282206188528,
+            -5.894729478326899,
+            34
+          ],
+          [
+            "roll_174_426",
+            2.060261700158469,
+            -3.00573573941757,
+            34,
+            -1.4354749368120856,
+            -2.3335907407282863,
+            2
+          ],
+          [
+            "roll_237_489",
+            1.653069592818424,
+            -3.3753979612573204,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_300_552",
+            1.0515046500610077,
+            -3.005735739417603,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_363_615",
+            2.7074245954519403,
+            -2.6153390019096,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_426_678",
+            2.6295105780645875,
+            -2.173474398615527,
+            29,
+            -1.4521606645314569,
+            -1.0000000000000009,
+            1
+          ],
+          [
+            "roll_489_741",
+            1.8941134716062606,
+            -2.9700999999999866,
+            30,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_552_804",
+            2.1409324584346163,
+            -3.578040107256697,
+            35,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_615_867",
+            2.5921078881860677,
+            -3.582107539501578,
+            37,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_678_930",
+            3.271900600144345,
+            -3.5821075395015667,
+            36,
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "metrics": {
+        "trades": 156,
+        "winrate_pct": 66.66666666666666,
+        "sharpe": 2.9864460841412135,
+        "max_dd_pct": -4.51544475354323,
+        "annual_pct": 37.13461664469146,
+        "latest_trades": [
+          {
+            "entry_date": "2026-01-27",
+            "exit_date": "2026-01-29",
+            "side": "LONG",
+            "entry_fill": 2645.75,
+            "exit_fill": 2734.95,
+            "pnl": 218.53
+          },
+          {
+            "entry_date": "2026-01-22",
+            "exit_date": "2026-01-23",
+            "side": "LONG",
+            "entry_fill": 2434.45,
+            "exit_fill": 2772.3,
+            "pnl": 1269.56
+          },
+          {
+            "entry_date": "2026-01-19",
+            "exit_date": "2026-01-20",
+            "side": "LONG",
+            "entry_fill": 2359.4,
+            "exit_fill": 2337.75,
+            "pnl": -92.16
+          },
+          {
+            "entry_date": "2026-01-09",
+            "exit_date": "2026-01-12",
+            "side": "LONG",
+            "entry_fill": 2259.78,
+            "exit_fill": 2335.6,
+            "pnl": 248.55
+          },
+          {
+            "entry_date": "2026-01-01",
+            "exit_date": "2026-01-02",
+            "side": "LONG",
+            "entry_fill": 2082.41,
+            "exit_fill": 2127.65,
+            "pnl": 174.19
+          }
+        ]
+      },
+      "score": 0.954594
+    },
+    {
+      "params": {
+        "skip_weekends": true,
+        "collect_equity_metrics": true,
+        "enforce_color_swings": false,
+        "wma_period": 25,
+        "max_hold_days": 4,
+        "vol_exit_mode": "entry",
+        "vol_exit_factor": 1.0,
+        "disable_min_first_swing": true,
+        "require_break_pullback_extreme": false,
+        "require_positive_for_exits": true,
+        "trailing_stop_extreme": false,
+        "exit_on_color_reversal": true,
+        "entry_requires_small_body": false,
+        "entry_small_body_lookback": 20,
+        "entry_small_body_frac_of_avg_range": 0.35,
+        "trailing_start_delay_bars": 0,
+        "trailing_update_requires_full_body_and_entry_color": true,
+        "trailing_update_anchor_body": true,
+        "require_exit_same_color": true,
+        "vol_exit_delay_days": 0,
+        "adx_period": 14,
+        "min_adx": 10.0,
+        "wma_slope_lookback": 20,
+        "min_wma_slope_bps_per_bar": 0.0,
+        "stop_atr_period": 14,
+        "stop_atr_mult": 0.5,
+        "entry_volume_filter_mode": "none",
+        "entry_volume_lookback": 20,
+        "entry_volume_multiplier": 1.0,
+        "entry_min_pullback_retrace_pct": 0.382,
+        "impulse_atr_mult": 2.5,
+        "impulse_tail_frac": 0.2,
+        "impulse_cooldown_bars": 1,
+        "entry_requires_wick_bias": false,
+        "entry_on_touch": true
+      },
+      "summary": {
+        "windows": 12,
+        "median_sharpe": 2.5217774850933274,
+        "pos_sharpe_frac": 1.0,
+        "median_trades": 33.0,
+        "worst_dd": -4.538653243242985,
+        "beat_frac": 1.0,
+        "beat_count": 12,
+        "base_median_sharpe": 0.0,
+        "base_median_trades": 2.0,
+        "base_worst_dd": -5.894729478326899,
+        "per": [
+          [
+            "last_252",
+            3.3038534736003284,
+            -3.4730733029413763,
+            31,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "last_504",
+            3.2529212140253194,
+            -4.407465981980129,
+            77,
+            2.4418011527455037,
+            -3.373223369185674,
+            22
+          ],
+          [
+            "last_756",
+            2.5801957928822024,
+            -4.538653243242985,
+            116,
+            1.4223282206188528,
+            -5.894729478326899,
+            34
+          ],
+          [
+            "roll_174_426",
+            1.0648883723372007,
+            -3.573383551377629,
+            32,
+            -0.7600799379658976,
+            -1.0000000000000009,
+            2
+          ],
+          [
+            "roll_237_489",
+            1.3282929316512886,
+            -3.440150902537531,
+            34,
+            -1.4199962835818514,
+            -2.190599676979199,
+            2
+          ],
+          [
+            "roll_300_552",
+            1.3867983622843365,
+            -3.3231072027000264,
+            33,
+            -1.058717271197188,
+            -1.9900000000000029,
+            2
+          ],
+          [
+            "roll_363_615",
+            2.463359177304452,
+            -2.697494713942017,
+            33,
+            -0.5484841646476707,
+            -1.9474167206449344,
+            1
+          ],
+          [
+            "roll_426_678",
+            1.4659211794909257,
+            -3.0982710879026487,
+            25,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_489_741",
+            2.8477181682596373,
+            -2.276890310151325,
+            34,
+            -1.077212434265343,
+            -1.9900000000000029,
+            2
+          ],
+          [
+            "roll_552_804",
+            2.415902816537395,
+            -2.345862372240881,
+            27,
+            2.2096717905067127,
+            -0.5286569005699127,
+            4
+          ],
+          [
+            "roll_615_867",
+            3.0135882970467827,
+            -3.473073302941365,
+            28,
+            1.1806983731218792,
+            -1.21633685414837,
+            4
+          ],
+          [
+            "roll_678_930",
+            3.1948055349345283,
+            -3.473073302941354,
+            35,
+            2.1505979225694336,
+            -0.6986843822307631,
+            4
+          ]
+        ]
+      },
+      "metrics": {
+        "trades": 136,
+        "winrate_pct": 68.38235294117648,
+        "sharpe": 2.66121006272398,
+        "max_dd_pct": -4.538653243243019,
+        "annual_pct": 29.458154409836546,
+        "latest_trades": [
+          {
+            "entry_date": "2026-01-27",
+            "exit_date": "2026-01-29",
+            "side": "LONG",
+            "entry_fill": 2645.75,
+            "exit_fill": 2734.95,
+            "pnl": 176.72
+          },
+          {
+            "entry_date": "2026-01-22",
+            "exit_date": "2026-01-23",
+            "side": "LONG",
+            "entry_fill": 2434.45,
+            "exit_fill": 2772.3,
+            "pnl": 1026.66
+          },
+          {
+            "entry_date": "2026-01-19",
+            "exit_date": "2026-01-20",
+            "side": "LONG",
+            "entry_fill": 2359.4,
+            "exit_fill": 2465.9,
+            "pnl": 360.17
+          },
+          {
+            "entry_date": "2026-01-09",
+            "exit_date": "2026-01-12",
+            "side": "LONG",
+            "entry_fill": 2259.78,
+            "exit_fill": 2335.6,
+            "pnl": 197.47
+          },
+          {
+            "entry_date": "2026-01-01",
+            "exit_date": "2026-01-02",
+            "side": "LONG",
+            "entry_fill": 2082.41,
+            "exit_fill": 2127.65,
+            "pnl": 138.39
+          }
+        ]
+      },
+      "score": 0.944207
+    },
+    {
+      "params": {
+        "skip_weekends": true,
+        "collect_equity_metrics": true,
+        "enforce_color_swings": false,
+        "wma_period": 25,
+        "max_hold_days": 4,
+        "vol_exit_mode": "entry",
+        "vol_exit_factor": 1.0,
+        "disable_min_first_swing": true,
+        "require_break_pullback_extreme": false,
+        "require_positive_for_exits": true,
+        "trailing_stop_extreme": true,
+        "exit_on_color_reversal": true,
+        "entry_requires_small_body": false,
+        "entry_small_body_lookback": 20,
+        "entry_small_body_frac_of_avg_range": 0.35,
+        "trailing_start_delay_bars": 0,
+        "trailing_update_requires_full_body_and_entry_color": true,
+        "trailing_update_anchor_body": true,
+        "require_exit_same_color": true,
+        "vol_exit_delay_days": 0,
+        "adx_period": 14,
+        "min_adx": 10.0,
+        "wma_slope_lookback": 0,
+        "min_wma_slope_bps_per_bar": 0.25,
+        "stop_atr_period": 14,
+        "stop_atr_mult": 0.5,
+        "entry_volume_filter_mode": "none",
+        "entry_volume_lookback": 20,
+        "entry_volume_multiplier": 1.0,
+        "entry_min_pullback_retrace_pct": 0.25,
+        "impulse_atr_mult": 2.5,
+        "impulse_tail_frac": 0.2,
+        "impulse_cooldown_bars": 1,
+        "entry_requires_wick_bias": false,
+        "entry_on_touch": true
+      },
+      "summary": {
+        "windows": 12,
+        "median_sharpe": 2.4845968580773903,
+        "pos_sharpe_frac": 1.0,
+        "median_trades": 38.5,
+        "worst_dd": -4.515444753543241,
+        "beat_frac": 1.0,
+        "beat_count": 12,
+        "base_median_sharpe": 0.0,
+        "base_median_trades": 0.0,
+        "base_worst_dd": -5.894729478326899,
+        "per": [
+          [
+            "last_252",
+            3.141793374929617,
+            -4.515444753543241,
+            40,
+            2.1505979225694336,
+            -0.6986843822307631,
+            4
+          ],
+          [
+            "last_504",
+            3.3584633543249374,
+            -4.51544475354323,
+            87,
+            2.4418011527455037,
+            -3.373223369185674,
+            22
+          ],
+          [
+            "last_756",
+            2.9655971161372197,
+            -4.515444753543241,
+            132,
+            1.4223282206188528,
+            -5.894729478326899,
+            34
+          ],
+          [
+            "roll_174_426",
+            2.060261700158469,
+            -3.00573573941757,
+            34,
+            -1.4354749368120856,
+            -2.3335907407282863,
+            2
+          ],
+          [
+            "roll_237_489",
+            1.653069592818424,
+            -3.3753979612573204,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_300_552",
+            1.200290850909302,
+            -3.1191644634475324,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_363_615",
+            2.7074245954519403,
+            -2.6153390019096,
+            40,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_426_678",
+            2.377085827968713,
+            -2.276890310151314,
+            31,
+            -1.4521606645314569,
+            -1.0000000000000009,
+            1
+          ],
+          [
+            "roll_489_741",
+            1.610984250926888,
+            -3.300455111812195,
+            31,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_552_804",
+            1.6178715077072605,
+            -3.563667014598315,
+            30,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_615_867",
+            2.5921078881860677,
+            -3.582107539501578,
+            37,
+            0.0,
+            0.0,
+            0
+          ],
+          [
+            "roll_678_930",
+            3.023727456327755,
+            -3.9030191265998826,
+            31,
+            0.0,
+            0.0,
+            0
+          ]
+        ]
+      },
+      "metrics": {
+        "trades": 156,
+        "winrate_pct": 66.66666666666666,
+        "sharpe": 2.9864460841412135,
+        "max_dd_pct": -4.51544475354323,
+        "annual_pct": 37.13461664469146,
+        "latest_trades": [
+          {
+            "entry_date": "2026-01-27",
+            "exit_date": "2026-01-29",
+            "side": "LONG",
+            "entry_fill": 2645.75,
+            "exit_fill": 2734.95,
+            "pnl": 218.53
+          },
+          {
+            "entry_date": "2026-01-22",
+            "exit_date": "2026-01-23",
+            "side": "LONG",
+            "entry_fill": 2434.45,
+            "exit_fill": 2772.3,
+            "pnl": 1269.56
+          },
+          {
+            "entry_date": "2026-01-19",
+            "exit_date": "2026-01-20",
+            "side": "LONG",
+            "entry_fill": 2359.4,
+            "exit_fill": 2337.75,
+            "pnl": -92.16
+          },
+          {
+            "entry_date": "2026-01-09",
+            "exit_date": "2026-01-12",
+            "side": "LONG",
+            "entry_fill": 2259.78,
+            "exit_fill": 2335.6,
+            "pnl": 248.55
+          },
+          {
+            "entry_date": "2026-01-01",
+            "exit_date": "2026-01-02",
+            "side": "LONG",
+            "entry_fill": 2082.41,
+            "exit_fill": 2127.65,
+            "pnl": 174.19
+          }
+        ]
+      },
+      "score": 0.93987
+    }
+  ]
+}

@@ -18,22 +18,24 @@ if not DEBUG and (
     or len(set(SECRET_KEY)) < 5
     or SECRET_KEY.startswith("django-insecure-")
 ):
-    raise ImproperlyConfigured("Configure a strong, unique production SECRET_KEY.")
+    raise ImproperlyConfigured(
+        "Production SECRET_KEY must be at least 50 characters with sufficient diversity."
+    )
 
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="127.0.0.1,localhost", cast=Csv())
 CSRF_TRUSTED_ORIGINS = config("CSRF_TRUSTED_ORIGINS", default="", cast=Csv())
 
-SITE_NAME = config("SITE_NAME", default="open trading system").strip()
-SITE_TITLE = config("SITE_TITLE", default="Open Trading System").strip()
+SITE_NAME = config("SITE_NAME", default="daxsnack").strip()
+SITE_TITLE = config("SITE_TITLE", default="Daxsnack").strip()
 SITE_DESCRIPTION = config(
     "SITE_DESCRIPTION",
-    default="A self-hostable dashboard for operator-provided trading setups.",
+    default="A self-hostable dashboard for strategy research and execution.",
 ).strip()
 SITE_URL = config("SITE_URL", default="https://example.com").rstrip("/")
 SITE_OWNER_NAME = config("SITE_OWNER_NAME", default="Example Operator").strip()
 SITE_OWNER_ADDRESS = config("SITE_OWNER_ADDRESS", default="")
 CONTACT_EMAIL = config("CONTACT_EMAIL", default="contact@example.com")
-SYSTEM_BENCHMARK_KEY = config("SYSTEM_BENCHMARK_KEY", default="system").strip()
+SYSTEM_BENCHMARK_KEY = config("SYSTEM_BENCHMARK_KEY", default="daxsnack").strip()
 TRADING_SYSTEM_HOME_PAYLOAD_PROVIDER = config(
     "TRADING_SYSTEM_HOME_PAYLOAD_PROVIDER", default=""
 ).strip()
@@ -161,12 +163,12 @@ EMAIL_USE_TLS = config("EMAIL_USE_TLS", default=True, cast=bool)
 EMAIL_HOST_USER = config("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD", default="")
 DEFAULT_FROM_EMAIL = config(
-    "DEFAULT_FROM_EMAIL", default="Open Trading System <contact@example.com>"
+    "DEFAULT_FROM_EMAIL", default="Daxsnack <contact@example.com>"
 )
-EMAIL_FROM_NAME = config("EMAIL_FROM_NAME", default="Open Trading System")
+EMAIL_FROM_NAME = config("EMAIL_FROM_NAME", default="Daxsnack")
 SUBSCRIBER_LIST_ID = config(
     "SUBSCRIBER_LIST_ID",
-    default="open trading system subscriber alerts <alerts.example.com>",
+    default="daxsnack subscriber alerts <alerts.example.com>",
 )
 NOTIFY_EMAIL = config("NOTIFY_EMAIL", default="")
 EMAIL_TIMEOUT = config("EMAIL_TIMEOUT", default=20, cast=int)
@@ -210,3 +212,33 @@ CAPITAL_API_KEY = config("CAPITAL_API_KEY", default="")
 CAPITAL_LIVE_NEW_TRADES_ENABLED = config(
     "CAPITAL_LIVE_NEW_TRADES_ENABLED", default=False, cast=bool
 )
+
+SHOW_DAXSNACK_BENCHMARK = config("SHOW_DAXSNACK_BENCHMARK", default=True, cast=bool)
+EXECUTION_MIN_RISK_UTILIZATION = config(
+    "EXECUTION_MIN_RISK_UTILIZATION", default=0.5, cast=float
+)
+SUBSCRIPTION_TOKEN_SALTS = {
+    "confirm": "daxsnack.subscription.confirm.v1",
+    "unsubscribe": "daxsnack.subscription.unsubscribe.v1",
+}
+LIVE_REPO_BARE_PATH = config("LIVE_REPO_BARE_PATH", default=str(BASE_DIR))
+LIVE_REPO_CHECKOUT_PATH = config("LIVE_REPO_CHECKOUT_PATH", default=str(BASE_DIR))
+if database_engine not in {"sqlite", "postgres", "postgresql"}:
+    raise ImproperlyConfigured("Unknown DB_ENGINE.")
+cache_backend = config("CACHE_BACKEND", default="locmem")
+if cache_backend == "db":
+    CACHES["default"] = {
+        "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+        "LOCATION": "ratelimit_cache",
+    }
+elif cache_backend == "file":
+    CACHES["default"] = {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": str(BASE_DIR / "data" / "cache"),
+    }
+
+SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", default=0, cast=int)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = config(
+    "SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False, cast=bool
+)
+SECURE_HSTS_PRELOAD = config("SECURE_HSTS_PRELOAD", default=False, cast=bool)

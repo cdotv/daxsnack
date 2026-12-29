@@ -1,0 +1,155 @@
+{
+  "base": {
+    "wma_period": 20,
+    "max_hold_days": 3,
+    "disable_min_first_swing": true,
+    "require_break_pullback_extreme": true,
+    "vol_exit_mode": "entry",
+    "vol_exit_factor": 1.0,
+    "vol_exit_delay_days": 0,
+    "require_positive_for_exits": true,
+    "trailing_stop_extreme": false,
+    "trailing_start_delay_bars": 0,
+    "enforce_color_swings": true,
+    "min_adx": 0.0,
+    "wma_slope_lookback": 0,
+    "min_wma_slope_bps_per_bar": 0.0,
+    "stop_atr_mult": 0.0,
+    "stop_atr_period": 14,
+    "entry_volume_filter_mode": "none",
+    "entry_volume_lookback": 20,
+    "entry_volume_multiplier": 1.0,
+    "exit_on_color_reversal": true,
+    "require_exit_same_color": false,
+    "skip_weekends": true,
+    "collect_equity_metrics": true,
+    "entry_requires_small_body": false,
+    "entry_small_body_lookback": 20,
+    "entry_small_body_frac_of_avg_range": 0.35,
+    "trailing_update_requires_full_body_and_entry_color": false,
+    "trailing_update_anchor_body": false,
+    "adx_period": 14
+  },
+  "summary": {
+    "windows": 12,
+    "median_sharpe": -0.4696698417665134,
+    "pos_sharpe_frac": 0.16666666666666666,
+    "median_trades": 19.0,
+    "worst_dd": -13.946437867177808,
+    "beat_frac": 0.25,
+    "beat_count": 3,
+    "base_median_sharpe": -0.508124120242251,
+    "base_median_trades": 40.5,
+    "base_worst_dd": -18.860995329320495,
+    "per": [
+      [
+        "last_252",
+        -0.33319612791145986,
+        -8.028618671480114,
+        47,
+        1.8573054914352678,
+        -5.038518416101501,
+        41
+      ],
+      [
+        "last_504",
+        -0.606143555621567,
+        -13.793323852437577,
+        89,
+        1.873296546962259,
+        -5.8519850599000005,
+        82
+      ],
+      [
+        "last_756",
+        -0.18834005915672639,
+        -13.946437867177808,
+        129,
+        1.6974426725965819,
+        -6.815935642968474,
+        128
+      ],
+      [
+        "roll_93_345",
+        0.1585280211213439,
+        -3.5271137169060274,
+        18,
+        0.19285938617897302,
+        -4.802871104384543,
+        40
+      ],
+      [
+        "roll_156_408",
+        0.31194182990177705,
+        -2.583562543369411,
+        19,
+        -0.5234982805960516,
+        -13.283082736492934,
+        43
+      ],
+      [
+        "roll_219_471",
+        -0.10618411005237534,
+        -3.008700837844247,
+        19,
+        -2.577246015204023,
+        -18.42058851535895,
+        42
+      ],
+      [
+        "roll_282_534",
+        -0.6532292696514422,
+        -4.682573324701322,
+        17,
+        -1.9405476219037805,
+        -17.744650974166376,
+        39
+      ],
+      [
+        "roll_345_597",
+        -2.06637520029553,
+        -6.654924169960141,
+        18,
+        -1.2549645503068563,
+        -13.03312967396807,
+        37
+      ],
+      [
+        "roll_408_660",
+        -2.399900931663202,
+        -5.825552342280171,
+        18,
+        -0.49274995988845033,
+        -13.141755749474726,
+        38
+      ],
+      [
+        "roll_471_723",
+        -2.340811256700594,
+        -5.907400795777573,
+        17,
+        -1.77173539678019,
+        -16.222205367507993,
+        40
+      ],
+      [
+        "roll_534_786",
+        -3.0062321296669463,
+        -10.842191803716217,
+        30,
+        -2.3834056641210672,
+        -18.860995329320495,
+        36
+      ],
+      [
+        "roll_597_849",
+        -0.33319612791145986,
+        -8.028618671480114,
+        47,
+        1.8573054914352678,
+        -5.038518416101501,
+        41
+      ]
+    ]
+  }
+}

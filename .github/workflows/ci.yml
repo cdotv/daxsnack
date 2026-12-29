@@ -20,6 +20,8 @@ concurrency:
 env:
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   PIP_NO_INPUT: "1"
+  BLACK_NUM_WORKERS: "1"
+  OPENBLAS_NUM_THREADS: "1"
   PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
@@ -51,6 +53,11 @@ jobs:
           --only-binary=:all:
           --requirement requirements-ci.txt
 
+      - name: Build the hash-locked source-only indicator with pinned tools
+        run: >-
+          python -m pip install --no-deps --no-build-isolation
+          --require-hashes --requirement requirements-ta.txt
+
       - name: Verify installed dependencies
         run: python -m pip check
 
@@ -58,4 +65,4 @@ jobs:
         run: python -m black --check .
 
       - name: Run tests
-        run: python -m unittest discover -s tests -v
+        run: python tools/run_tests.py

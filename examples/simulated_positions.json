@@ -1,0 +1,50 @@
+[
+  {
+    "id": "simulation-1",
+    "source": "daxsnack.setup_of_the_day",
+    "strategy": "Volume Second Entry",
+    "epic": "J225",
+    "instrument": {
+      "epic": "J225",
+      "symbol": "J225",
+      "name": "Japan 225",
+      "tv_symbol": null
+    },
+    "direction": "BUY",
+    "side": "long",
+    "size": 1.0,
+    "risk_pct": 0.009999278409886143,
+    "entry_time_utc": "2025-10-16T18:29:06.861157+00:00",
+    "entry_candle_ts_utc": "2025-10-16T00:00:00+00:00",
+    "entry_price_est": 47826.1,
+    "entry_volume": 86017.0,
+    "stop": 46918.0,
+    "check_minute_utc": 1109,
+    "dry_run": true,
+    "equity_at_entry": 10000
+  },
+  {
+    "id": "simulation-2",
+    "source": "daxsnack.setup_of_the_day",
+    "strategy": "Volume Second Entry",
+    "epic": "J225",
+    "instrument": {
+      "epic": "J225",
+      "symbol": "J225",
+      "name": "Japan 225",
+      "tv_symbol": null
+    },
+    "direction": "BUY",
+    "side": "long",
+    "size": 1.0,
+    "risk_pct": 0.00999999824085548,
+    "entry_time_utc": "2025-10-16T18:30:27.174863+00:00",
+    "entry_candle_ts_utc": "2025-10-16T00:00:00+00:00",
+    "entry_price_est": 47826.1,
+    "entry_volume": 86017.0,
+    "stop": 46918.0,
+    "check_minute_utc": 1110,
+    "dry_run": true,
+    "equity_at_entry": 10000
+  }
+]

@@ -1,0 +1,1602 @@
+{
+  "version": "v1",
+  "generated_at": "2026-12-26T07:28:27.003742+00:00",
+  "records": {
+    "GOLD": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "de957f1620ffb65e",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 502,
+        "holdout_bars": 91,
+        "train_start": "2024-08-13T00:00:00",
+        "train_end": "2026-07-17T00:00:00",
+        "holdout_start": "2026-07-29T00:00:00",
+        "holdout_end": "2026-12-02T00:00:00"
+      },
+      "train": {
+        "trades": 37,
+        "daily_obs": 502,
+        "effective_n": 502.0,
+        "sharpe_hac_period": 0.18734685389827582,
+        "sharpe_hac_annual": 2.9740391059511375,
+        "skew": 3.9667490336663582,
+        "kurtosis": 42.55912072693631,
+        "dsr": 0.9999999999084683,
+        "dsr_benchmark": -0.03718611240479588
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 7,
+        "daily_obs": 91,
+        "effective_n": 88.25743577897654,
+        "sharpe_hac_period": 0.03750831408518724,
+        "sharpe_hac_annual": 0.5954260270002396,
+        "psr": 0.64149112117169,
+        "total_return_pct": 0.8157981158209537,
+        "skew": 1.9197258132155584,
+        "kurtosis": 19.42562703039695
+      },
+      "search": {
+        "effective_trials": 1.001540503202857,
+        "pbo": 0.5,
+        "pbo_combos": 252,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 37,
+        "mc_median_total_return_pct": 18.180568558861975,
+        "mc_p05_total_return_pct": 12.865133729436662,
+        "mc_p95_total_return_pct": 23.47839111735772,
+        "mc_median_annual_return_pct": 211.95905207915683,
+        "mc_p05_annual_return_pct": 128.02140259277266,
+        "mc_p95_max_dd_pct": 1.2557579152564502,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 37,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.7142857142857143,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.6900104273393248,
+        "components": {
+          "policy_score": 0.6531600330799561,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.3537278029292251,
+          "mc_quality": 0.8980733389919524,
+          "pbo_quality": 0.48,
+          "simplicity": 0.7142857142857143
+        }
+      },
+      "epic": "GOLD"
+    },
+    "BTCUSD": {
+      "stats_policy_version": "v3",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "5add740db16dbd07",
+      "passed": false,
+      "reasons": [
+        "holdout_psr 0.449 < 0.600",
+        "holdout_total_return_pct -0.37 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 608,
+        "holdout_bars": 85,
+        "train_start": "2024-10-17T00:00:00",
+        "train_end": "2026-06-16T00:00:00",
+        "holdout_start": "2026-06-24T00:00:00",
+        "holdout_end": "2026-09-16T00:00:00"
+      },
+      "train": {
+        "trades": 37,
+        "daily_obs": 608,
+        "effective_n": 608.0,
+        "sharpe_hac_period": 0.1247926670085721,
+        "sharpe_hac_annual": 1.981022174095059,
+        "skew": 6.665143067330364,
+        "kurtosis": 88.63939049173895,
+        "dsr": 0.9999917478943106,
+        "dsr_benchmark": 0.0
+      },
+      "holdout": {
+        "trades": 5,
+        "daily_obs": 85,
+        "effective_n": 85.0,
+        "sharpe_hac_period": -0.014442603017006304,
+        "sharpe_hac_annual": -0.22926921520457905,
+        "psr": 0.4488039583155138,
+        "total_return_pct": -0.36865102012526574,
+        "skew": 3.903131308011551,
+        "kurtosis": 33.97584262501617
+      },
+      "search": {
+        "effective_trials": 1.0,
+        "pbo": null,
+        "pbo_combos": 0,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 37,
+        "mc_median_total_return_pct": 19.867407079580403,
+        "mc_p05_total_return_pct": 11.87113621257895,
+        "mc_p95_total_return_pct": 29.771690329602613,
+        "mc_median_annual_return_pct": 243.57248679354194,
+        "mc_p05_annual_return_pct": 114.68881625334797,
+        "mc_p95_max_dd_pct": 1.990000000000014,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 37,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.8214285714285714,
+      "evaluation_error": null,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_psr 0.449 < 0.600",
+          "holdout_total_return_pct -0.37 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.45177909065013544,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.8838733744654136,
+          "pbo_quality": 0.5,
+          "simplicity": 0.8214285714285714
+        }
+      },
+      "epic": "BTCUSD"
+    },
+    "COFFEEARABICA": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "7fd611d7317edd87",
+      "passed": false,
+      "reasons": [
+        "holdout_trades 2 < 3",
+        "train_dsr 0.527 < 0.750"
+      ],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 903,
+        "holdout_bars": 89,
+        "train_start": "2022-10-21T00:00:00",
+        "train_end": "2026-05-29T00:00:00",
+        "holdout_start": "2026-06-11T00:00:00",
+        "holdout_end": "2026-10-15T00:00:00"
+      },
+      "train": {
+        "trades": 37,
+        "daily_obs": 903,
+        "effective_n": 903.0,
+        "sharpe_hac_period": 0.005642096761791744,
+        "sharpe_hac_annual": 0.08956550942798273,
+        "skew": 1.9982310951127416,
+        "kurtosis": 34.076769972710544,
+        "dsr": 0.5265470180947092,
+        "dsr_benchmark": 0.0034370437343503274
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 911,
+        "warmup_required": 260,
+        "trades": 2,
+        "daily_obs": 89,
+        "effective_n": 89.0,
+        "sharpe_hac_period": 0.13087900817005957,
+        "sharpe_hac_annual": 2.0776398447406104,
+        "psr": 0.9972307045457613,
+        "total_return_pct": 1.6059705884861275,
+        "skew": 8.733647556456438,
+        "kurtosis": 80.15128103493696
+      },
+      "search": {
+        "effective_trials": 1.3763760785821473,
+        "pbo": 0.5555555555555556,
+        "pbo_combos": 252,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 37,
+        "mc_median_total_return_pct": 0.9489636079233366,
+        "mc_p05_total_return_pct": -6.150851532521848,
+        "mc_p95_total_return_pct": 8.362382105679838,
+        "mc_median_annual_return_pct": 6.64414682660861,
+        "mc_p05_annual_return_pct": -35.10243871411464,
+        "mc_p95_max_dd_pct": 7.949733263230733,
+        "mc_prob_dd_gt_10": 0.008333333333333333,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.065,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 37,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.5714285714285714,
+      "evaluation_error": null,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_trades 2 < 3",
+          "train_dsr 0.527 < 0.750"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.34986309924053177,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 0.0,
+          "holdout_psr": 1.0,
+          "mc_quality": 0.5280919645705682,
+          "pbo_quality": 0.4077777777777777,
+          "simplicity": 0.5714285714285714
+        }
+      },
+      "epic": "COFFEEARABICA"
+    },
+    "COPPER": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "f84ed84755059344",
+      "passed": false,
+      "reasons": [
+        "holdout_psr 0.223 < 0.550",
+        "holdout_total_return_pct -2.00 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 901,
+        "holdout_bars": 91,
+        "train_start": "2023-02-13T00:00:00",
+        "train_end": "2026-08-03T00:00:00",
+        "holdout_start": "2026-08-14T00:00:00",
+        "holdout_end": "2026-12-18T00:00:00"
+      },
+      "train": {
+        "trades": 48,
+        "daily_obs": 901,
+        "effective_n": 755.0067210483496,
+        "sharpe_hac_period": 0.06359704962929388,
+        "sharpe_hac_annual": 1.0095718646192648,
+        "skew": 1.3289937174113782,
+        "kurtosis": 17.63076329120219,
+        "dsr": 0.9168486562699869,
+        "dsr_benchmark": 0.014924672340228288
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 909,
+        "warmup_required": 260,
+        "trades": 8,
+        "daily_obs": 91,
+        "effective_n": 83.15025521268878,
+        "sharpe_hac_period": -0.08267608693595181,
+        "sharpe_hac_annual": -1.3124421924269076,
+        "psr": 0.22330253155162244,
+        "total_return_pct": -1.9970614072590487,
+        "skew": -0.5321165557413912,
+        "kurtosis": 8.83382743553698
+      },
+      "search": {
+        "effective_trials": 1.81196654962137,
+        "pbo": 0.9761904761904762,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 48,
+        "mc_median_total_return_pct": 15.417265730649188,
+        "mc_p05_total_return_pct": 1.6271531205083856,
+        "mc_p95_total_return_pct": 29.676333677031653,
+        "mc_median_annual_return_pct": 112.28612674156868,
+        "mc_p05_annual_return_pct": 8.84319037752318,
+        "mc_p95_max_dd_pct": 7.055808132356338,
+        "mc_prob_dd_gt_10": 0.01,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.25333333333333335,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 48,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.5714285714285714,
+      "evaluation_error": null,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_psr 0.223 < 0.550",
+          "holdout_total_return_pct -2.00 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.37193272160383156,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 0.9171216406749674,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.6690038211191942,
+          "pbo_quality": 0.35,
+          "simplicity": 0.5714285714285714
+        }
+      },
+      "epic": "COPPER"
+    },
+    "DOGEUSD": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "f846589360668a7f",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 608,
+        "holdout_bars": 85,
+        "train_start": "2025-01-20T00:00:00",
+        "train_end": "2026-09-19T00:00:00",
+        "holdout_start": "2026-09-27T00:00:00",
+        "holdout_end": "2026-12-20T00:00:00"
+      },
+      "train": {
+        "trades": 34,
+        "daily_obs": 608,
+        "effective_n": 482.9164465074855,
+        "sharpe_hac_period": 0.07109855169935518,
+        "sharpe_hac_annual": 1.1286545182401753,
+        "skew": 3.593104296694416,
+        "kurtosis": 51.253996990259886,
+        "dsr": 0.9587461352126434,
+        "dsr_benchmark": 0.0
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 615,
+        "warmup_required": 260,
+        "trades": 7,
+        "daily_obs": 85,
+        "effective_n": 66.79751837480522,
+        "sharpe_hac_period": 0.09955161494145734,
+        "sharpe_hac_annual": 1.5803328944997483,
+        "psr": 0.8242873005363606,
+        "total_return_pct": 0.6764080491296065,
+        "skew": 2.9772753855224043,
+        "kurtosis": 20.12444122588268
+      },
+      "search": {
+        "effective_trials": 1.0,
+        "pbo": 1.0,
+        "pbo_combos": 70,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 34,
+        "mc_median_total_return_pct": 8.079804464885676,
+        "mc_p05_total_return_pct": 0.5772846190259281,
+        "mc_p95_total_return_pct": 14.285670575388753,
+        "mc_median_annual_return_pct": 77.87163990858627,
+        "mc_p05_annual_return_pct": 4.359484065832445,
+        "mc_p95_max_dd_pct": 4.763434755220184,
+        "mc_prob_dd_gt_10": 0.0016666666666666668,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.085,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 34,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.9285714285714286,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7393668150510201,
+        "components": {
+          "policy_score": 0.5601242000272838,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.8107182513409014,
+          "mc_quality": 0.7225326374146561,
+          "pbo_quality": 0.35,
+          "simplicity": 0.9285714285714286
+        }
+      },
+      "epic": "DOGEUSD"
+    },
+    "DXY": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "bab7a8696e9cff86",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 901,
+        "holdout_bars": 91,
+        "train_start": "2022-12-02T00:00:00",
+        "train_end": "2026-06-01T00:00:00",
+        "holdout_start": "2026-06-12T00:00:00",
+        "holdout_end": "2026-10-16T00:00:00"
+      },
+      "train": {
+        "trades": 30,
+        "daily_obs": 901,
+        "effective_n": 575.8465601419285,
+        "sharpe_hac_period": 0.05557304173570224,
+        "sharpe_hac_annual": 0.8821946881924885,
+        "skew": 9.452161902325612,
+        "kurtosis": 151.0284643853447,
+        "dsr": 0.9234287169244759,
+        "dsr_benchmark": 0.009786438595684411
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 909,
+        "warmup_required": 260,
+        "trades": 4,
+        "daily_obs": 91,
+        "effective_n": 85.18156836557996,
+        "sharpe_hac_period": 0.05453819365495342,
+        "sharpe_hac_annual": 0.8657669841941252,
+        "psr": 0.6886626301634231,
+        "total_return_pct": 0.3150376740993721,
+        "skew": -0.4877612204849218,
+        "kurtosis": 11.12990563216647
+      },
+      "search": {
+        "effective_trials": 1.6191878399928177,
+        "pbo": 0.1984126984126984,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 30,
+        "mc_median_total_return_pct": 7.025563771251953,
+        "mc_p05_total_return_pct": 1.7681562450172783,
+        "mc_p95_total_return_pct": 15.530037699164122,
+        "mc_median_annual_return_pct": 76.88670962010556,
+        "mc_p05_annual_return_pct": 15.86175026855593,
+        "mc_p95_max_dd_pct": 2.525790220971306,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 30,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.6428571428571429,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7011232894869969,
+        "components": {
+          "policy_score": 0.609963447529804,
+          "train_dsr": 0.9335717923111899,
+          "holdout_psr": 0.47165657540855777,
+          "mc_quality": 0.7395450892145325,
+          "pbo_quality": 0.8720634920634921,
+          "simplicity": 0.6428571428571429
+        }
+      },
+      "epic": "DXY"
+    },
+    "ETHUSD": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "6b1d408121cce704",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 408,
+        "holdout_bars": 85,
+        "train_start": "2025-08-10T00:00:00",
+        "train_end": "2026-09-21T00:00:00",
+        "holdout_start": "2026-09-29T00:00:00",
+        "holdout_end": "2026-12-22T00:00:00"
+      },
+      "train": {
+        "trades": 35,
+        "daily_obs": 408,
+        "effective_n": 294.2320844420314,
+        "sharpe_hac_period": 0.10157840429367755,
+        "sharpe_hac_annual": 1.6125071780150786,
+        "skew": 6.2471978117510245,
+        "kurtosis": 76.11401574155643,
+        "dsr": 0.9986186852968402,
+        "dsr_benchmark": -0.02912125658074367
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 415,
+        "warmup_required": 260,
+        "trades": 9,
+        "daily_obs": 85,
+        "effective_n": 85.0,
+        "sharpe_hac_period": 0.07259693635365824,
+        "sharpe_hac_annual": 1.1524406372217837,
+        "psr": 0.7563272326242221,
+        "total_return_pct": 0.5142911998226252,
+        "skew": 1.2867010066804072,
+        "kurtosis": 9.471726216366351
+      },
+      "search": {
+        "effective_trials": 1.019889769805689,
+        "pbo": 0.6428571428571429,
+        "pbo_combos": 70,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 35,
+        "mc_median_total_return_pct": 8.750122862852706,
+        "mc_p05_total_return_pct": 3.534586938497929,
+        "mc_p95_total_return_pct": 14.624575969317775,
+        "mc_median_annual_return_pct": 82.9339271733795,
+        "mc_p05_annual_return_pct": 28.41487811448859,
+        "mc_p95_max_dd_pct": 2.1859309766785406,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 35,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.7142857142857143,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.73380892101313,
+        "components": {
+          "policy_score": 0.7101069257381779,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.6408180815605552,
+          "mc_quality": 0.7647798134071133,
+          "pbo_quality": 0.35,
+          "simplicity": 0.7142857142857143
+        }
+      },
+      "epic": "ETHUSD"
+    },
+    "J225": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "d0c6e49693668807",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 901,
+        "holdout_bars": 91,
+        "train_start": "2023-02-10T00:00:00",
+        "train_end": "2026-07-24T00:00:00",
+        "holdout_start": "2026-08-06T00:00:00",
+        "holdout_end": "2026-12-10T00:00:00"
+      },
+      "train": {
+        "trades": 46,
+        "daily_obs": 901,
+        "effective_n": 594.9146748767679,
+        "sharpe_hac_period": 0.07667853683059316,
+        "sharpe_hac_annual": 1.217234036100338,
+        "skew": 3.5265129687784857,
+        "kurtosis": 39.948156410704904,
+        "dsr": 0.9883634233590688,
+        "dsr_benchmark": -0.005906439251389407
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 909,
+        "warmup_required": 260,
+        "trades": 6,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.06831630551474994,
+        "sharpe_hac_annual": 1.0844877292964328,
+        "psr": 0.7525481591030381,
+        "total_return_pct": 1.5058946137692653,
+        "skew": 1.7111576531691248,
+        "kurtosis": 16.915123773644133
+      },
+      "search": {
+        "effective_trials": 1.1731139326603286,
+        "pbo": 0.8214285714285714,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 46,
+        "mc_median_total_return_pct": 22.397980436315724,
+        "mc_p05_total_return_pct": 6.155168127190498,
+        "mc_p95_total_return_pct": 42.38072234804771,
+        "mc_median_annual_return_pct": 202.58703541961984,
+        "mc_p05_annual_return_pct": 38.71391490720182,
+        "mc_p95_max_dd_pct": 6.38415766544949,
+        "mc_prob_dd_gt_10": 0.0016666666666666668,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.21666666666666667,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 46,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.9285714285714286,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7089069287721267,
+        "components": {
+          "policy_score": 0.5652509744182816,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.6313703977575952,
+          "mc_quality": 0.7560780986829765,
+          "pbo_quality": 0.35,
+          "simplicity": 0.9285714285714286
+        }
+      },
+      "epic": "J225"
+    },
+    "NATURALGAS": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "8696674b54f88d31",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 501,
+        "holdout_bars": 91,
+        "train_start": "2024-07-18T00:00:00",
+        "train_end": "2026-06-22T00:00:00",
+        "holdout_start": "2026-07-03T00:00:00",
+        "holdout_end": "2026-11-06T00:00:00"
+      },
+      "train": {
+        "trades": 26,
+        "daily_obs": 501,
+        "effective_n": 501.0,
+        "sharpe_hac_period": 0.10709895195556819,
+        "sharpe_hac_annual": 1.7001431553005288,
+        "skew": 2.538505855170896,
+        "kurtosis": 26.20323180318153,
+        "dsr": 0.9962836002343355,
+        "dsr_benchmark": 0.0
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 4,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.17713857546209597,
+        "sharpe_hac_annual": 2.8119877096137262,
+        "psr": 0.9816254252131698,
+        "total_return_pct": 0.9673518283970894,
+        "skew": 2.696053019137962,
+        "kurtosis": 16.93350213655538
+      },
+      "search": {
+        "effective_trials": 1.0,
+        "pbo": null,
+        "pbo_combos": 0,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 26,
+        "mc_median_total_return_pct": 5.339792994475379,
+        "mc_p05_total_return_pct": 2.4642410704887876,
+        "mc_p95_total_return_pct": 8.161338900608486,
+        "mc_median_annual_return_pct": 65.56677249262616,
+        "mc_p05_annual_return_pct": 26.610654370543926,
+        "mc_p95_max_dd_pct": 1.4480761069199604,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 26,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.8214285714285714,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.812267593862292,
+        "components": {
+          "policy_score": 0.6541281821112045,
+          "train_dsr": 1.0,
+          "holdout_psr": 1.0,
+          "mc_quality": 0.7494891581498399,
+          "pbo_quality": 0.5,
+          "simplicity": 0.8214285714285714
+        }
+      },
+      "epic": "NATURALGAS"
+    },
+    "PLATINUM": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "bc3798e6f7e2e49b",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 501,
+        "holdout_bars": 91,
+        "train_start": "2024-09-03T00:00:00",
+        "train_end": "2026-08-07T00:00:00",
+        "holdout_start": "2026-08-20T00:00:00",
+        "holdout_end": "2026-12-24T00:00:00"
+      },
+      "train": {
+        "trades": 28,
+        "daily_obs": 501,
+        "effective_n": 382.1889488062992,
+        "sharpe_hac_period": 0.05271547104608168,
+        "sharpe_hac_annual": 0.8368321598013485,
+        "skew": 2.793361190709992,
+        "kurtosis": 28.049354627615525,
+        "dsr": 0.8952546755692938,
+        "dsr_benchmark": -0.0072920337487664575
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 3,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.06396939165305131,
+        "sharpe_hac_annual": 1.0154826110043886,
+        "psr": 0.751839144883643,
+        "total_return_pct": 0.5893259499174519,
+        "skew": 3.5962101540384563,
+        "kurtosis": 26.259588965464843
+      },
+      "search": {
+        "effective_trials": 1.178705265339255,
+        "pbo": 1.0,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 28,
+        "mc_median_total_return_pct": 7.002488828708097,
+        "mc_p05_total_return_pct": -2.0109748807750667,
+        "mc_p95_total_return_pct": 17.126059909261905,
+        "mc_median_annual_return_pct": 83.88447613923148,
+        "mc_p05_annual_return_pct": -16.709218733154884,
+        "mc_p95_max_dd_pct": 5.8224012346075895,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.041666666666666664,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 28,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.7142857142857143,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.5850275531441496,
+        "components": {
+          "policy_score": 0.33135699941174646,
+          "train_dsr": 0.8631366889232347,
+          "holdout_psr": 0.6295978622091075,
+          "mc_quality": 0.6581441272162937,
+          "pbo_quality": 0.35,
+          "simplicity": 0.7142857142857143
+        }
+      },
+      "epic": "PLATINUM"
+    },
+    "SILVER": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "d3db8a42dd8294bf",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 501,
+        "holdout_bars": 91,
+        "train_start": "2024-07-03T00:00:00",
+        "train_end": "2026-06-05T00:00:00",
+        "holdout_start": "2026-06-18T00:00:00",
+        "holdout_end": "2026-10-22T00:00:00"
+      },
+      "train": {
+        "trades": 25,
+        "daily_obs": 501,
+        "effective_n": 501.0,
+        "sharpe_hac_period": 0.11056702911647681,
+        "sharpe_hac_annual": 1.7551971734726117,
+        "skew": 2.6251005761398374,
+        "kurtosis": 25.026315473384653,
+        "dsr": 0.9995478388001116,
+        "dsr_benchmark": -0.020778797016492104
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 5,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.08459726057928507,
+        "sharpe_hac_annual": 1.3429398785406979,
+        "psr": 0.8085156934297051,
+        "total_return_pct": 1.0096617734352664,
+        "skew": 2.1726874477305054,
+        "kurtosis": 17.78179134584917
+      },
+      "search": {
+        "effective_trials": 1.041204069764854,
+        "pbo": 0.5,
+        "pbo_combos": 252,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 25,
+        "mc_median_total_return_pct": 6.42201592994417,
+        "mc_p05_total_return_pct": 2.166710879411077,
+        "mc_p95_total_return_pct": 10.471160134862238,
+        "mc_median_annual_return_pct": 87.27403788201582,
+        "mc_p05_annual_return_pct": 24.119816849691993,
+        "mc_p95_max_dd_pct": 2.970100000000009,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.013333333333333334,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 25,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.8571428571428571,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7685120244268409,
+        "components": {
+          "policy_score": 0.660200377476711,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.7712892335742627,
+          "mc_quality": 0.7452387268487297,
+          "pbo_quality": 0.48,
+          "simplicity": 0.8571428571428571
+        }
+      },
+      "epic": "SILVER"
+    },
+    "SOLUSD": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "be999240a9860e39",
+      "passed": false,
+      "reasons": [
+        "holdout_psr 0.295 < 0.600",
+        "holdout_total_return_pct -0.94 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 608,
+        "holdout_bars": 85,
+        "train_start": "2024-12-25T00:00:00",
+        "train_end": "2026-08-24T00:00:00",
+        "holdout_start": "2026-09-01T00:00:00",
+        "holdout_end": "2026-11-24T00:00:00"
+      },
+      "train": {
+        "trades": 29,
+        "daily_obs": 608,
+        "effective_n": 375.5413546967748,
+        "sharpe_hac_period": 0.07544435965280302,
+        "sharpe_hac_annual": 1.1976420807829926,
+        "skew": 5.991484436941922,
+        "kurtosis": 61.10972684900349,
+        "dsr": 0.9741569121713372,
+        "dsr_benchmark": -0.004578001226625426
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 615,
+        "warmup_required": 260,
+        "trades": 4,
+        "daily_obs": 85,
+        "effective_n": 77.64971120623551,
+        "sharpe_hac_period": -0.05937395996315067,
+        "sharpe_hac_annual": -0.9425323944936144,
+        "psr": 0.2954225448057881,
+        "total_return_pct": -0.9398184596279169,
+        "skew": -1.3909299584630197,
+        "kurtosis": 20.83922996531599
+      },
+      "search": {
+        "effective_trials": 1.2036929164463135,
+        "pbo": 0.9285714285714286,
+        "pbo_combos": 70,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 29,
+        "mc_median_total_return_pct": 18.56268102379478,
+        "mc_p05_total_return_pct": 5.411174579705427,
+        "mc_p95_total_return_pct": 34.44938028423521,
+        "mc_median_annual_return_pct": 339.1195309218833,
+        "mc_p05_annual_return_pct": 58.08012026454276,
+        "mc_p95_max_dd_pct": 4.843847284344041,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.03166666666666667,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 29,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.9285714285714286,
+      "evaluation_error": null,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_psr 0.295 < 0.600",
+          "holdout_total_return_pct -0.94 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.43427629927949507,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.7915882082815061,
+          "pbo_quality": 0.35,
+          "simplicity": 0.9285714285714286
+        }
+      },
+      "epic": "SOLUSD"
+    },
+    "SOXL": {
+      "stats_policy_version": "v3",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "929c6d61d9091abc",
+      "passed": false,
+      "reasons": [
+        "holdout_trades 1 < 3",
+        "holdout_psr 0.020 < 0.550",
+        "holdout_total_return_pct -1.00 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 904,
+        "holdout_bars": 88,
+        "train_start": "2022-09-12T00:00:00",
+        "train_end": "2026-04-10T00:00:00",
+        "holdout_start": "2026-04-23T00:00:00",
+        "holdout_end": "2026-08-27T00:00:00"
+      },
+      "train": {
+        "trades": 46,
+        "daily_obs": 904,
+        "effective_n": 904.0,
+        "sharpe_hac_period": 0.11266771313876714,
+        "sharpe_hac_annual": 1.7885444985092542,
+        "skew": 5.054640044076303,
+        "kurtosis": 54.75574749570075,
+        "dsr": 0.9999936980082568,
+        "dsr_benchmark": 0.0
+      },
+      "holdout": {
+        "trades": 1,
+        "daily_obs": 88,
+        "effective_n": 88.0,
+        "sharpe_hac_period": -0.10914586487174052,
+        "sharpe_hac_annual": -1.7326368904901168,
+        "psr": 0.020226781937372706,
+        "total_return_pct": -1.0000000000000009,
+        "skew": -9.220167799605038,
+        "kurtosis": 86.01149425287356
+      },
+      "search": {
+        "effective_trials": 1.0,
+        "pbo": 1.0,
+        "pbo_combos": 252,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 46,
+        "mc_median_total_return_pct": 26.46673654758255,
+        "mc_p05_total_return_pct": 15.388386995999303,
+        "mc_p95_total_return_pct": 39.24121781546339,
+        "mc_median_annual_return_pct": 261.95381180227434,
+        "mc_p05_annual_return_pct": 119.04846502794071,
+        "mc_p95_max_dd_pct": 2.2706752243912276,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 46,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.7857142857142857,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_trades 1 < 3",
+          "holdout_psr 0.020 < 0.550",
+          "holdout_total_return_pct -1.00 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.43995152056457026,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.9341198142285615,
+          "pbo_quality": 0.35,
+          "simplicity": 0.7857142857142857
+        }
+      },
+      "epic": "SOXL"
+    },
+    "SW20": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "25a9b28dab1feae8",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 501,
+        "holdout_bars": 91,
+        "train_start": "2024-07-23T00:00:00",
+        "train_end": "2026-07-27T00:00:00",
+        "holdout_start": "2026-08-07T00:00:00",
+        "holdout_end": "2026-12-11T00:00:00"
+      },
+      "train": {
+        "trades": 39,
+        "daily_obs": 501,
+        "effective_n": 501.0,
+        "sharpe_hac_period": 0.17349585541990956,
+        "sharpe_hac_annual": 2.7541613216489904,
+        "skew": 2.948592586688851,
+        "kurtosis": 21.12670726592298,
+        "dsr": 0.9999983655236204,
+        "dsr_benchmark": 0.007033984422946671
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 8,
+        "daily_obs": 91,
+        "effective_n": 80.04906066962974,
+        "sharpe_hac_period": 0.12838117794807963,
+        "sharpe_hac_annual": 2.037988019232889,
+        "psr": 0.9072414394554854,
+        "total_return_pct": 2.475140191901737,
+        "skew": 2.3959529508719686,
+        "kurtosis": 13.346578162831536
+      },
+      "search": {
+        "effective_trials": 1.4768372448894722,
+        "pbo": 0.9523809523809523,
+        "pbo_combos": 252,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 39,
+        "mc_median_total_return_pct": 11.92113421336437,
+        "mc_p05_total_return_pct": 7.919198753376147,
+        "mc_p95_total_return_pct": 16.156048036374585,
+        "mc_median_annual_return_pct": 107.03674604232458,
+        "mc_p05_annual_return_pct": 63.632155186763924,
+        "mc_p95_max_dd_pct": 1.4685426791230087,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 39,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.9285714285714286,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.8569658124125904,
+        "components": {
+          "policy_score": 0.8088520115595857,
+          "train_dsr": 1.0,
+          "holdout_psr": 1.0,
+          "mc_quality": 0.8274171250482307,
+          "pbo_quality": 0.35,
+          "simplicity": 0.9285714285714286
+        }
+      },
+      "epic": "SW20"
+    },
+    "UNIUSD": {
+      "stats_policy_version": "v3",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "0b310944ea10ac74",
+      "passed": false,
+      "reasons": [
+        "holdout_psr 0.099 < 0.600",
+        "holdout_total_return_pct -2.57 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 608,
+        "holdout_bars": 85,
+        "train_start": "2024-09-04T00:00:00",
+        "train_end": "2026-05-04T00:00:00",
+        "holdout_start": "2026-05-12T00:00:00",
+        "holdout_end": "2026-08-04T00:00:00"
+      },
+      "train": {
+        "trades": 47,
+        "daily_obs": 608,
+        "effective_n": 574.4236617550253,
+        "sharpe_hac_period": 0.09793508298691436,
+        "sharpe_hac_annual": 1.554671245271089,
+        "skew": 3.179321900122417,
+        "kurtosis": 23.84629590096042,
+        "dsr": 0.9923349684218482,
+        "dsr_benchmark": 0.010638481598127025
+      },
+      "holdout": {
+        "trades": 6,
+        "daily_obs": 85,
+        "effective_n": 74.65363731029099,
+        "sharpe_hac_period": -0.12968496426095608,
+        "sharpe_hac_annual": -2.058684985312735,
+        "psr": 0.09896699183305846,
+        "total_return_pct": -2.5741155670053972,
+        "skew": -2.38561699098708,
+        "kurtosis": 14.484800527393528
+      },
+      "search": {
+        "effective_trials": 1.6050407025043152,
+        "pbo": 0.6,
+        "pbo_combos": 70,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 47,
+        "mc_median_total_return_pct": 23.050375798952217,
+        "mc_p05_total_return_pct": 8.077830872747297,
+        "mc_p95_total_return_pct": 40.25033688505084,
+        "mc_median_annual_return_pct": 204.08709899571647,
+        "mc_p05_annual_return_pct": 51.66513192292546,
+        "mc_p95_max_dd_pct": 6.423804909075786,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.4633333333333333,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 47,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 1.0,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_psr 0.099 < 0.600",
+          "holdout_total_return_pct -2.57 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.4388667761455494,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.7822231345462447,
+          "pbo_quality": 0.35,
+          "simplicity": 1.0
+        }
+      },
+      "epic": "UNIUSD"
+    },
+    "USCOCOA": {
+      "stats_policy_version": "v3",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "47f4c3b5d7ab5f67",
+      "passed": false,
+      "reasons": [
+        "holdout_psr 0.135 < 0.550",
+        "holdout_total_return_pct -1.89 <= 0.00"
+      ],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 904,
+        "holdout_bars": 88,
+        "train_start": "2022-06-10T00:00:00",
+        "train_end": "2026-01-16T00:00:00",
+        "holdout_start": "2026-01-30T00:00:00",
+        "holdout_end": "2026-06-05T00:00:00"
+      },
+      "train": {
+        "trades": 70,
+        "daily_obs": 904,
+        "effective_n": 615.6159384259661,
+        "sharpe_hac_period": 0.09798731017025201,
+        "sharpe_hac_annual": 1.5555003261038218,
+        "skew": 3.7150565955848416,
+        "kurtosis": 29.605461657045776,
+        "dsr": 0.9992066563079636,
+        "dsr_benchmark": -0.00895256037485835
+      },
+      "holdout": {
+        "trades": 3,
+        "daily_obs": 88,
+        "effective_n": 88.0,
+        "sharpe_hac_period": -0.12725081025938995,
+        "sharpe_hac_annual": -2.0200439884668744,
+        "psr": 0.1349523382446972,
+        "total_return_pct": -1.8913046153846036,
+        "skew": 0.4666673991369074,
+        "kurtosis": 25.201634227769716
+      },
+      "search": {
+        "effective_trials": 1.1218678264149757,
+        "pbo": 1.0,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 70,
+        "mc_median_total_return_pct": 56.220866202069864,
+        "mc_p05_total_return_pct": 23.625204466694058,
+        "mc_p95_total_return_pct": 102.96288301293556,
+        "mc_median_annual_return_pct": 398.26532082498363,
+        "mc_p05_annual_return_pct": 114.57808024065184,
+        "mc_p95_max_dd_pct": 8.167896150552156,
+        "mc_prob_dd_gt_10": 0.011666666666666667,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.6383333333333333,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 70,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.9285714285714286,
+      "validation_failure": {
+        "kind": "statistical_acceptance",
+        "reasons": [
+          "holdout_psr 0.135 < 0.550",
+          "holdout_total_return_pct -1.89 <= 0.00"
+        ]
+      },
+      "acceptance_score": {
+        "score": 0.44661412968350567,
+        "components": {
+          "policy_score": 0.0,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.0,
+          "mc_quality": 0.8944034616482615,
+          "pbo_quality": 0.35,
+          "simplicity": 0.9285714285714286
+        }
+      },
+      "epic": "USCOCOA"
+    },
+    "US100": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "8c2655273a9a85c5",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 902,
+        "holdout_bars": 91,
+        "train_start": "2023-01-03T00:00:00",
+        "train_end": "2026-06-19T00:00:00",
+        "holdout_start": "2026-07-01T00:00:00",
+        "holdout_end": "2026-11-04T00:00:00"
+      },
+      "train": {
+        "trades": 67,
+        "daily_obs": 902,
+        "effective_n": 823.1956144578244,
+        "sharpe_hac_period": 0.1322834616205023,
+        "sharpe_hac_annual": 2.099934852087639,
+        "skew": 2.291019613090409,
+        "kurtosis": 30.704778870235728,
+        "dsr": 0.9998459224571892,
+        "dsr_benchmark": 0.017852504171064383
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 909,
+        "warmup_required": 260,
+        "trades": 8,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.08080762658492671,
+        "sharpe_hac_annual": 1.2827813038865263,
+        "psr": 0.7823816536971693,
+        "total_return_pct": 1.1578413193098047,
+        "skew": 0.617565150834529,
+        "kurtosis": 10.318970168403766
+      },
+      "search": {
+        "effective_trials": 2.096821255094839,
+        "pbo": 0.5158730158730159,
+        "pbo_combos": 252,
+        "family_count": 3,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 67,
+        "mc_median_total_return_pct": 17.432956541278365,
+        "mc_p05_total_return_pct": 11.835563720430256,
+        "mc_p95_total_return_pct": 22.56167618023844,
+        "mc_median_annual_return_pct": 83.01797203762712,
+        "mc_p05_annual_return_pct": 52.30653979342563,
+        "mc_p95_max_dd_pct": 1.9900000000000033,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 67,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.5714285714285714,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7735955852924071,
+        "components": {
+          "policy_score": 0.7583338565640412,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.7059541342429232,
+          "mc_quality": 0.8833651960061466,
+          "pbo_quality": 0.45936507936507925,
+          "simplicity": 0.5714285714285714
+        }
+      },
+      "epic": "US100"
+    },
+    "USDJPY": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "noncrypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "17fbe9b204a45054",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 126,
+        "embargo_days": 10,
+        "train_bars": 501,
+        "holdout_bars": 91,
+        "train_start": "2024-09-06T00:00:00",
+        "train_end": "2026-08-07T00:00:00",
+        "holdout_start": "2026-08-20T00:00:00",
+        "holdout_end": "2026-12-24T00:00:00"
+      },
+      "train": {
+        "trades": 28,
+        "daily_obs": 501,
+        "effective_n": 482.26160895712127,
+        "sharpe_hac_period": 0.07764767487839636,
+        "sharpe_hac_annual": 1.2326186256638054,
+        "skew": 3.680921533092226,
+        "kurtosis": 58.48798376307214,
+        "dsr": 0.9762873445343271,
+        "dsr_benchmark": -0.0032228902879540087
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 509,
+        "warmup_required": 260,
+        "trades": 4,
+        "daily_obs": 91,
+        "effective_n": 91.0,
+        "sharpe_hac_period": 0.10765354417056909,
+        "sharpe_hac_annual": 1.708947033780198,
+        "psr": 0.8748208983452136,
+        "total_return_pct": 0.26884224377998756,
+        "skew": 2.7362335942333837,
+        "kurtosis": 29.97991518715603
+      },
+      "search": {
+        "effective_trials": 1.224956243405244,
+        "pbo": 0.6904761904761905,
+        "pbo_combos": 252,
+        "family_count": 2,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 28,
+        "mc_median_total_return_pct": 3.924386077935149,
+        "mc_p05_total_return_pct": 0.2950170898575433,
+        "mc_p95_total_return_pct": 7.5400490807801255,
+        "mc_median_annual_return_pct": 41.402540907014895,
+        "mc_p05_annual_return_pct": 2.6867047943652502,
+        "mc_p95_max_dd_pct": 2.1755185457794433,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 28,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.42857142857142855,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.750870793111364,
+        "components": {
+          "policy_score": 0.6590911124301633,
+          "train_dsr": 1.0,
+          "holdout_psr": 0.9370522458630339,
+          "mc_quality": 0.718500244140822,
+          "pbo_quality": 0.35,
+          "simplicity": 0.42857142857142855
+        }
+      },
+      "epic": "USDJPY"
+    },
+    "XRPUSD": {
+      "stats_policy_version": "v4",
+      "acceptance_class": "crypto",
+      "days_window": null,
+      "proxy_mode": false,
+      "params_hash": "9ac0e3ff698ee85a",
+      "passed": true,
+      "reasons": [],
+      "split": {
+        "holdout_days": 84,
+        "embargo_days": 7,
+        "train_bars": 408,
+        "holdout_bars": 85,
+        "train_start": "2025-08-14T00:00:00",
+        "train_end": "2026-09-25T00:00:00",
+        "holdout_start": "2026-10-03T00:00:00",
+        "holdout_end": "2026-12-26T00:00:00"
+      },
+      "train": {
+        "trades": 31,
+        "daily_obs": 408,
+        "effective_n": 407.07092806721835,
+        "sharpe_hac_period": 0.06787430804148589,
+        "sharpe_hac_annual": 1.077471236930179,
+        "skew": 5.685913331079851,
+        "kurtosis": 72.79453369065033,
+        "dsr": 0.9493484200611615,
+        "dsr_benchmark": 0.0
+      },
+      "holdout": {
+        "evaluation_mode": "daily_warmup_scored_holdout_v1",
+        "warmup_bars": 415,
+        "warmup_required": 260,
+        "trades": 9,
+        "daily_obs": 85,
+        "effective_n": 85.0,
+        "sharpe_hac_period": 0.09231409912053923,
+        "sharpe_hac_annual": 1.4654408926674796,
+        "psr": 0.8261924432957022,
+        "total_return_pct": 0.6728022113105414,
+        "skew": 2.2978538445189183,
+        "kurtosis": 12.07764388509573
+      },
+      "search": {
+        "effective_trials": 1.0,
+        "pbo": 1.0,
+        "pbo_combos": 70,
+        "family_count": 1,
+        "pbo_enforced": false
+      },
+      "mc": {
+        "mc_paths": 600,
+        "mc_periods": 31,
+        "mc_median_total_return_pct": 3.9655841008400805,
+        "mc_p05_total_return_pct": -0.21239096331742632,
+        "mc_p95_total_return_pct": 8.822851043434563,
+        "mc_median_annual_return_pct": 37.18168090061417,
+        "mc_p05_annual_return_pct": -1.7134900413403231,
+        "mc_p95_max_dd_pct": 2.434858059542341,
+        "mc_prob_dd_gt_10": 0.0,
+        "mc_prob_dd_gt_15": 0.0,
+        "mc_prob_loss_streak_ge_4": 0.0,
+        "mc_source": "trade_return_pcts",
+        "mc_input_count": 31,
+        "mc_block_len": 3
+      },
+      "simplicity_score": 0.8571428571428571,
+      "evaluation_error": null,
+      "acceptance_score": {
+        "score": 0.7602968061555719,
+        "components": {
+          "policy_score": 0.6616801017818403,
+          "train_dsr": 0.9983710501529038,
+          "holdout_psr": 0.8154811082392555,
+          "mc_quality": 0.7112515576668939,
+          "pbo_quality": 0.35,
+          "simplicity": 0.8571428571428571
+        }
+      },
+      "epic": "XRPUSD"
+    }
+  }
+}

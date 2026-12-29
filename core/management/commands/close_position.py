@@ -34,6 +34,22 @@ class Command(BaseCommand):
         parser.add_argument("--debug", action="store_true")
 
     def handle(self, *args, **opts):
+        # Coordinate manual closes with mirror submissions and stop monitoring.
+        # Never let a queued live entry race a successfully closed demo leg.
+        import fcntl
+        from django.core.management.base import CommandError
+
+        base_dir = getattr(settings, "BASE_DIR", None) or os.getcwd()
+        with open(os.path.join(str(base_dir), ".lock_vse_monitor"), "a+") as guard:
+            try:
+                fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise CommandError(
+                    "Trade monitor is busy; retry close_position shortly."
+                ) from exc
+            return self._handle_locked(*args, **opts)
+
+    def _handle_locked(self, *args, **opts):
         epic = str(opts.get("epic") or "").strip()
         dry = bool(opts.get("dry_run"))
         debug = bool(opts.get("debug"))
@@ -238,6 +254,14 @@ class Command(BaseCommand):
             self.stderr.write(f"Failed to write {path}: {e}")
 
     def _get_live_account_meta(self, rec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        from core.live_mirror_state import journal_live_metadata
+
+        journal = journal_live_metadata(
+            rec, getattr(settings, "BASE_DIR", None) or os.getcwd()
+        )
+        if journal is not None:
+            rec.setdefault("broker_accounts", {})["live"] = journal
+            return journal if journal.get("enabled") else None
         try:
             targets = get_trade_write_targets()
             live_enabled = any((t or {}).get("name") == "live" for t in (targets or []))
@@ -660,6 +684,9 @@ class Command(BaseCommand):
         debug: bool,
         preferred_deal_id: Optional[str] = None,
     ) -> tuple[bool, Optional[str], Optional[float], str, Optional[Dict[str, str]]]:
+        meta = self._get_live_account_meta(rec)
+        if isinstance(meta, dict) and meta.get("open_outcome_unknown"):
+            return False, None, None, "live_open_outcome_unresolved", None
         epic = str((rec or {}).get("epic") or "").strip().upper()
         if not epic:
             return False, None, None, "missing_live_epic", None

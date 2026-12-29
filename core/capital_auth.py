@@ -3,14 +3,15 @@
 # =========================
 from __future__ import annotations
 
-import random
-import time
-
 import requests
+import time
+import random
+from datetime import datetime, timezone
 from decouple import config
 
 DEMO_CAPITAL_BASE = "https://demo-api-capital.backend-capital.com"
 LIVE_CAPITAL_BASE = "https://api-capital.backend-capital.com"
+DUAL_TRADE_WRITE_START_UTC = datetime(2026, 3, 1, 0, 0, 0, tzinfo=timezone.utc)
 CAPITAL_LOGIN_JITTER_MIN_SECONDS = float(
     config("CAPITAL_LOGIN_JITTER_MIN_SECONDS", default=1.0)
 )
@@ -25,12 +26,29 @@ def _truthy(val: str | None) -> bool:
     return val.strip().lower() in ("1", "true", "yes", "on")
 
 
+def live_access_enabled() -> bool:
+    return _truthy(config("CAPITAL_LIVE_ACCESS_ENABLED", default="false"))
+
+
+def checked_base(base: str) -> str:
+    base = base.rstrip("/")
+    if base == DEMO_CAPITAL_BASE:
+        return base
+    if base == LIVE_CAPITAL_BASE and live_access_enabled():
+        return base
+    raise ValueError("Unapproved or disabled broker endpoint")
+
+
 def get_api_base() -> str:
+    return checked_base(_configured_base())
+
+
+def _configured_base() -> str:
     """
     Resolve Capital.com API base URL with the following precedence:
       1) CAPITAL_API_BASE (full URL)
       2) CAPITAL_ENV = 'demo' or CAPITAL_USE_DEMO=true
-      3) default live URL
+      3) default demo URL
     """
     # 1) explicit full base URL
     explicit = config("CAPITAL_API_BASE", default=None)
@@ -57,19 +75,33 @@ CAPITAL_BASE = get_api_base()
 API_SESSION = f"{CAPITAL_BASE}/api/v1/session"
 
 
+def dual_trade_write_enabled(now_utc: datetime | None = None) -> bool:
+    """Enable dual trade writes from March 1, 2026 00:00 UTC onward."""
+    now = now_utc
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    else:
+        now = now.astimezone(timezone.utc)
+    return live_access_enabled() and now >= DUAL_TRADE_WRITE_START_UTC
+
+
 def live_new_trades_enabled() -> bool:
-    """Return whether the operator explicitly enabled live writes."""
-    return _truthy(config("CAPITAL_LIVE_NEW_TRADES_ENABLED", default="false"))
+    """Return whether new demo trades should also be opened on LIVE."""
+    return live_access_enabled() and _truthy(
+        config("CAPITAL_LIVE_NEW_TRADES_ENABLED", default="false")
+    )
 
 
-def get_trade_write_targets(now_utc=None) -> list[dict]:
+def get_trade_write_targets(now_utc: datetime | None = None) -> list[dict]:
     """
     Return account targets for trade write actions.
 
-    Always includes demo. Includes live only after an explicit opt-in.
+    Always includes demo. Includes live only from the dual-write start date.
     """
     targets = [{"name": "demo", "base_url": DEMO_CAPITAL_BASE}]
-    if live_new_trades_enabled():
+    if dual_trade_write_enabled(now_utc=now_utc):
         targets.append({"name": "live", "base_url": LIVE_CAPITAL_BASE})
     return targets
 
@@ -113,6 +145,7 @@ def get_token_headers(debug: bool = False) -> dict:
       CAPITAL_PASSWORD
     """
     api_key = config("CAPITAL_API_KEY")
+    checked_base(CAPITAL_BASE)
     ident = config("CAPITAL_ID")
     passwd = config("CAPITAL_PASSWORD")
 
@@ -130,7 +163,9 @@ def get_token_headers(debug: bool = False) -> dict:
             "[DBG] POST /session for token (capital_auth.get_token_headers) ...",
             flush=True,
         )
-    resp = requests.post(API_SESSION, headers=headers, json=payload, timeout=30)
+    resp = requests.post(
+        API_SESSION, headers=headers, json=payload, allow_redirects=False, timeout=30
+    )
     if resp.status_code != 200:
         raise RuntimeError(f"Capital login HTTP {resp.status_code} {resp.reason}")
 
@@ -152,6 +187,7 @@ def get_token_headers_for_base(api_base: str, debug: bool = False) -> dict:
     Log in to a specific Capital.com API base URL and return session headers.
     """
     api_key = config("CAPITAL_API_KEY")
+    checked_base(api_base)
     ident = config("CAPITAL_ID")
     passwd = config("CAPITAL_PASSWORD")
 
@@ -170,7 +206,9 @@ def get_token_headers_for_base(api_base: str, debug: bool = False) -> dict:
             f"[DBG] POST {session_url} for token (capital_auth.get_token_headers_for_base) ...",
             flush=True,
         )
-    resp = requests.post(session_url, headers=headers, json=payload, timeout=30)
+    resp = requests.post(
+        session_url, headers=headers, json=payload, allow_redirects=False, timeout=30
+    )
     if resp.status_code != 200:
         raise RuntimeError(f"Capital login HTTP {resp.status_code} {resp.reason}")
 

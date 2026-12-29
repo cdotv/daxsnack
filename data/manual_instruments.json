@@ -1,0 +1,1872 @@
+[
+  {
+    "symbol": "0x/USD",
+    "name": "0x / USD",
+    "epic": "0XUSD"
+  },
+  {
+    "symbol": "1INCH/USD",
+    "name": "1INCH/USD",
+    "epic": "1INCHUSD"
+  },
+  {
+    "symbol": "3IN",
+    "name": "3i Infrastructure",
+    "epic": "3IN"
+  },
+  {
+    "symbol": "6501",
+    "name": "Hitachi, Ltd.",
+    "epic": "6501"
+  },
+  {
+    "symbol": "6758",
+    "name": "Sony Corporation",
+    "epic": "6758"
+  },
+  {
+    "symbol": "7011",
+    "name": "Mitsubishi Heavy Industries, Ltd.",
+    "epic": "7011"
+  },
+  {
+    "symbol": "7203",
+    "name": "Toyota Motor Corporation",
+    "epic": "7203"
+  },
+  {
+    "symbol": "7974",
+    "name": "Nintendo Co., Ltd.",
+    "epic": "7974"
+  },
+  {
+    "symbol": "8306",
+    "name": "Mitsubishi UFJ Financial Group, Inc.",
+    "epic": "8306"
+  },
+  {
+    "symbol": "8802",
+    "name": "Mitsubishi Estate Co., Ltd.",
+    "epic": "8802"
+  },
+  {
+    "symbol": "8TRA",
+    "name": "Traton SE",
+    "epic": "8TRA"
+  },
+  {
+    "symbol": "9064",
+    "name": "Yamato Holdings Co., Ltd.",
+    "epic": "9064"
+  },
+  {
+    "symbol": "9984",
+    "name": "SoftBank Group Corp.",
+    "epic": "9984"
+  },
+  {
+    "symbol": "9992",
+    "name": "Pop Mart International Group Limited",
+    "epic": "9992"
+  },
+  {
+    "symbol": "A/USD",
+    "name": "A/USD",
+    "epic": "AUSD"
+  },
+  {
+    "symbol": "A2A",
+    "name": "A2A",
+    "epic": "A2A"
+  },
+  {
+    "symbol": "A2Mau",
+    "name": "The A2 Milk Company",
+    "epic": "A2MAU"
+  },
+  {
+    "symbol": "AAL",
+    "name": "American Airlines Group Inc",
+    "epic": "AAL"
+  },
+  {
+    "symbol": "AAPL",
+    "name": "Apple Inc",
+    "epic": "AAPL"
+  },
+  {
+    "symbol": "ABRus",
+    "name": "Arbor Realty Trust (ABR)",
+    "epic": "ABRUS"
+  },
+  {
+    "symbol": "ACHR",
+    "name": "Archer Aviation Inc.",
+    "epic": "ACHR"
+  },
+  {
+    "symbol": "ACWI",
+    "name": "iShares MSCI ACWI ETF",
+    "epic": "ACWI"
+  },
+  {
+    "symbol": "ACWX",
+    "name": "iShares MSCI ACWI ex U.S. ETF",
+    "epic": "ACWX"
+  },
+  {
+    "symbol": "AD8au",
+    "name": "Audinate Group Limited",
+    "epic": "AD8AU"
+  },
+  {
+    "symbol": "AG1",
+    "name": "AUTO1 Group SE",
+    "epic": "AG1"
+  },
+  {
+    "symbol": "ALUMINUM",
+    "name": "Aluminum",
+    "epic": "ALUMINUM"
+  },
+  {
+    "symbol": "AMC",
+    "name": "AMC Entertainment Holdings Inc",
+    "epic": "AMC"
+  },
+  {
+    "symbol": "AMD",
+    "name": "Advanced Micro Devices Inc",
+    "epic": "AMD"
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon.com Inc",
+    "epic": "AMZN"
+  },
+  {
+    "symbol": "AU200",
+    "name": "Australia 200",
+    "epic": "AU200"
+  },
+  {
+    "symbol": "AUD/CAD",
+    "name": "AUD/CAD",
+    "epic": "AUDCAD"
+  },
+  {
+    "symbol": "AUD/CHF",
+    "name": "AUD/CHF",
+    "epic": "AUDCHF"
+  },
+  {
+    "symbol": "AUD/JPY",
+    "name": "AUD/JPY",
+    "epic": "AUDJPY"
+  },
+  {
+    "symbol": "AUD/NZD",
+    "name": "AUD/NZD",
+    "epic": "AUDNZD"
+  },
+  {
+    "symbol": "AUD/USD",
+    "name": "AUD/USD",
+    "epic": "AUDUSD"
+  },
+  {
+    "symbol": "B2I",
+    "name": "B2Holding",
+    "epic": "B2I"
+  },
+  {
+    "symbol": "B3/USD",
+    "name": "B3/USD",
+    "epic": "B3USD"
+  },
+  {
+    "symbol": "BBY",
+    "name": "Best Buy",
+    "epic": "BBY"
+  },
+  {
+    "symbol": "BCH/BTC",
+    "name": "Bitcoin Cash / Bitcoin",
+    "epic": "BCHBTC"
+  },
+  {
+    "symbol": "BLDG",
+    "name": "Cambria Global Real Estate ETF",
+    "epic": "BLDG"
+  },
+  {
+    "symbol": "BME",
+    "name": "B&M Europealue Retail",
+    "epic": "BME"
+  },
+  {
+    "symbol": "BMW",
+    "name": "BMW",
+    "epic": "BMW"
+  },
+  {
+    "symbol": "BRBR",
+    "name": "BellRing Brands",
+    "epic": "BRBR"
+  },
+  {
+    "symbol": "BRKb",
+    "name": "Berkshire Hathaway Inc - B",
+    "epic": "BRKB"
+  },
+  {
+    "symbol": "BTC/EUR",
+    "name": "Bitcoin / EUR",
+    "epic": "BTCEUR"
+  },
+  {
+    "symbol": "BTC/GBP",
+    "name": "Bitcoin / GBP",
+    "epic": "BTCGBP"
+  },
+  {
+    "symbol": "BTC/USD",
+    "name": "Bitcoin",
+    "epic": "BTCUSD"
+  },
+  {
+    "symbol": "BTCO",
+    "name": "Invesco Galaxy Bitcoin Etf",
+    "epic": "BTCO"
+  },
+  {
+    "symbol": "C10X",
+    "name": "Crypto 10 Index",
+    "epic": "C10X"
+  },
+  {
+    "symbol": "C5H",
+    "name": "Cairn Homes PLC (Euronext Dublin)",
+    "epic": "C5H"
+  },
+  {
+    "symbol": "C6Lsg",
+    "name": "Singapore Airlines Limited",
+    "epic": "C6LSG"
+  },
+  {
+    "symbol": "C98/USD",
+    "name": "C98/USD",
+    "epic": "C98USD"
+  },
+  {
+    "symbol": "CAKE/BTC",
+    "name": "CAKE/BTC",
+    "epic": "CAKEBTC"
+  },
+  {
+    "symbol": "CHRW",
+    "name": "C.H. Robinson",
+    "epic": "CHRW"
+  },
+  {
+    "symbol": "CN50",
+    "name": "China A50",
+    "epic": "CN50"
+  },
+  {
+    "symbol": "Coffee Arabica",
+    "name": "Coffee US",
+    "epic": "COFFEEARABICA"
+  },
+  {
+    "symbol": "COIN",
+    "name": "Coinbase Global Inc",
+    "epic": "COIN"
+  },
+  {
+    "symbol": "Copper",
+    "name": "Copper",
+    "epic": "COPPER"
+  },
+  {
+    "symbol": "Corn",
+    "name": "Corn",
+    "epic": "CORN"
+  },
+  {
+    "symbol": "CVNA",
+    "name": "Carvana Co.",
+    "epic": "CVNA"
+  },
+  {
+    "symbol": "D05sg",
+    "name": "DBS",
+    "epic": "D05SG"
+  },
+  {
+    "symbol": "DDOG",
+    "name": "Datadog Inc",
+    "epic": "DDOG"
+  },
+  {
+    "symbol": "DDRau",
+    "name": "Dicker Data Limited",
+    "epic": "DDRAU"
+  },
+  {
+    "symbol": "DE40",
+    "name": "Germany 40",
+    "epic": "DE40"
+  },
+  {
+    "symbol": "DGI9",
+    "name": "Digital 9 Infrastructure PLC",
+    "epic": "DGI9"
+  },
+  {
+    "symbol": "DHI",
+    "name": "DR Horton",
+    "epic": "DHI"
+  },
+  {
+    "symbol": "DIS",
+    "name": "Walt Disney Co",
+    "epic": "DIS"
+  },
+  {
+    "symbol": "DOGE/USD",
+    "name": "DogeCoin",
+    "epic": "DOGEUSD"
+  },
+  {
+    "symbol": "DOT/USD",
+    "name": "Polkadot/USD",
+    "epic": "DOTUSD"
+  },
+  {
+    "symbol": "DUOL",
+    "name": "Duolingo, Inc.",
+    "epic": "DUOL"
+  },
+  {
+    "symbol": "DXY",
+    "name": "US Dollar Index",
+    "epic": "DXY"
+  },
+  {
+    "symbol": "EBAY",
+    "name": "eBay",
+    "epic": "EBAY"
+  },
+  {
+    "symbol": "EEM",
+    "name": "iShares MSCI Emerging Markets ETF",
+    "epic": "EEM"
+  },
+  {
+    "symbol": "EGHT",
+    "name": "8X8 ORD",
+    "epic": "EGHT"
+  },
+  {
+    "symbol": "EIDO",
+    "name": "iShares MSCI Indonesia ETF",
+    "epic": "EIDO"
+  },
+  {
+    "symbol": "ELF",
+    "name": "e.l.f Beauty Inc.",
+    "epic": "ELF"
+  },
+  {
+    "symbol": "EMR",
+    "name": "Emerson Electric Co",
+    "epic": "EMR"
+  },
+  {
+    "symbol": "ENPH",
+    "name": "Enphase Energy, Inc.",
+    "epic": "ENPH"
+  },
+  {
+    "symbol": "EOAN",
+    "name": "E.ON",
+    "epic": "EOAN"
+  },
+  {
+    "symbol": "EOSE",
+    "name": "Eos Energy Enterprises Inc",
+    "epic": "EOSE"
+  },
+  {
+    "symbol": "ESU2025",
+    "name": "US 500 - Sep 2025",
+    "epic": "ESU2025"
+  },
+  {
+    "symbol": "ETC/BTC",
+    "name": "ETC/BTC",
+    "epic": "ETCBTC"
+  },
+  {
+    "symbol": "ETH/BTC",
+    "name": "Ethereum / Bitcoin",
+    "epic": "ETHBTC"
+  },
+  {
+    "symbol": "ETH/EUR",
+    "name": "Ethereum / EUR",
+    "epic": "ETHEUR"
+  },
+  {
+    "symbol": "ETH/USD",
+    "name": "Ethereum",
+    "epic": "ETHUSD"
+  },
+  {
+    "symbol": "EU50",
+    "name": "EU Stocks 50",
+    "epic": "EU50"
+  },
+  {
+    "symbol": "EUR/AUD",
+    "name": "EUR/AUD",
+    "epic": "EURAUD"
+  },
+  {
+    "symbol": "EUR/CAD",
+    "name": "EUR/CAD",
+    "epic": "EURCAD"
+  },
+  {
+    "symbol": "EUR/CHF",
+    "name": "EUR/CHF",
+    "epic": "EURCHF"
+  },
+  {
+    "symbol": "EUR/GBP",
+    "name": "EUR/GBP",
+    "epic": "EURGBP"
+  },
+  {
+    "symbol": "EUR/JPY",
+    "name": "EUR/JPY",
+    "epic": "EURJPY"
+  },
+  {
+    "symbol": "EUR/MXN",
+    "name": "EUR/MXN",
+    "epic": "EURMXN"
+  },
+  {
+    "symbol": "EUR/NOK",
+    "name": "EUR/NOK",
+    "epic": "EURNOK"
+  },
+  {
+    "symbol": "EUR/NZD",
+    "name": "EUR/NZD",
+    "epic": "EURNZD"
+  },
+  {
+    "symbol": "EUR/TRY",
+    "name": "EUR/TRY",
+    "epic": "EURTRY"
+  },
+  {
+    "symbol": "EUR/USD",
+    "name": "EUR/USD",
+    "epic": "EURUSD"
+  },
+  {
+    "symbol": "EWC",
+    "name": "iShares MSCI Canada ETF",
+    "epic": "EWC"
+  },
+  {
+    "symbol": "EWT",
+    "name": "iShares MSCI Taiwan ETF",
+    "epic": "EWT"
+  },
+  {
+    "symbol": "EWW",
+    "name": "iShares MSCI Mexico ETF",
+    "epic": "EWW"
+  },
+  {
+    "symbol": "EWY",
+    "name": "iShares MSCI South Korea ETF",
+    "epic": "EWY"
+  },
+  {
+    "symbol": "EWZ",
+    "name": "iShares MSCI Brazil Capped ETF",
+    "epic": "EWZ"
+  },
+  {
+    "symbol": "EZA",
+    "name": "iShares MSCI South Africa ETF",
+    "epic": "EZA"
+  },
+  {
+    "symbol": "FAE",
+    "name": "Faes Farma",
+    "epic": "FAE"
+  },
+  {
+    "symbol": "FCIT",
+    "name": "F&C Investment Trust",
+    "epic": "FCIT"
+  },
+  {
+    "symbol": "FDEV",
+    "name": "FRONTIER DEVELOPMENTS PLC ORD 0",
+    "epic": "FDEV"
+  },
+  {
+    "symbol": "FDMT",
+    "name": "4D Molecular Therapeutics Inc",
+    "epic": "FDMT"
+  },
+  {
+    "symbol": "FDXU2025",
+    "name": "Germany 40 - Sep 2025",
+    "epic": "FDXU2025"
+  },
+  {
+    "symbol": "FFBC",
+    "name": "First Financial Bancorp",
+    "epic": "FFBC"
+  },
+  {
+    "symbol": "FFIC",
+    "name": "Flushing Financial Corp",
+    "epic": "FFIC"
+  },
+  {
+    "symbol": "FFIV",
+    "name": "F5 Networks",
+    "epic": "FFIV"
+  },
+  {
+    "symbol": "FIG",
+    "name": "Figma Inc.",
+    "epic": "FIG"
+  },
+  {
+    "symbol": "FIVN",
+    "name": "Five9 Inc",
+    "epic": "FIVN"
+  },
+  {
+    "symbol": "FLR",
+    "name": "Fluor",
+    "epic": "FLR"
+  },
+  {
+    "symbol": "FLWS",
+    "name": "1-800 FLOWERS.COM",
+    "epic": "FLWS"
+  },
+  {
+    "symbol": "FOURgb",
+    "name": "4imprint Group plc",
+    "epic": "FOURGB"
+  },
+  {
+    "symbol": "FR40",
+    "name": "France 40",
+    "epic": "FR40"
+  },
+  {
+    "symbol": "FULT",
+    "name": "Fulton Financial Corp",
+    "epic": "FULT"
+  },
+  {
+    "symbol": "FV",
+    "name": "US 5Y T-Note",
+    "epic": "FV"
+  },
+  {
+    "symbol": "FXXPU2025",
+    "name": "EU Stocks 600 - Sep 2025",
+    "epic": "FXXPU2025"
+  },
+  {
+    "symbol": "G1A",
+    "name": "Gea Group",
+    "epic": "G1A"
+  },
+  {
+    "symbol": "G4M",
+    "name": "Gear4Music Holdings PLC",
+    "epic": "G4M"
+  },
+  {
+    "symbol": "Gasoil",
+    "name": "London Gas Oil",
+    "epic": "GASOIL"
+  },
+  {
+    "symbol": "Gasoline",
+    "name": "Gasoline",
+    "epic": "GASOLINE"
+  },
+  {
+    "symbol": "GBP/AUD",
+    "name": "GBP/AUD",
+    "epic": "GBPAUD"
+  },
+  {
+    "symbol": "GBP/CAD",
+    "name": "GBP/CAD",
+    "epic": "GBPCAD"
+  },
+  {
+    "symbol": "GBP/CHF",
+    "name": "GBP/CHF",
+    "epic": "GBPCHF"
+  },
+  {
+    "symbol": "GBP/JPY",
+    "name": "GBP/JPY",
+    "epic": "GBPJPY"
+  },
+  {
+    "symbol": "GBP/MXN",
+    "name": "GBP/MXN",
+    "epic": "GBPMXN"
+  },
+  {
+    "symbol": "GBP/NZD",
+    "name": "GBP/NZD",
+    "epic": "GBPNZD"
+  },
+  {
+    "symbol": "GBP/PLN",
+    "name": "GBP/PLN",
+    "epic": "GBPPLN"
+  },
+  {
+    "symbol": "GBP/USD",
+    "name": "GBP/USD",
+    "epic": "GBPUSD"
+  },
+  {
+    "symbol": "GBPUSDU2025",
+    "name": "GBP/USD - Sep 2025",
+    "epic": "GBPUSDU2025"
+  },
+  {
+    "symbol": "GBPUSDZ2025",
+    "name": "GBP/USD - Dec 2025",
+    "epic": "GBPUSDZ2025"
+  },
+  {
+    "symbol": "GEMau",
+    "name": "G8 Education",
+    "epic": "GEMAU"
+  },
+  {
+    "symbol": "GIII",
+    "name": "G-III Apparel Group Ltd",
+    "epic": "GIII"
+  },
+  {
+    "symbol": "GME",
+    "name": "GameStop Corp",
+    "epic": "GME"
+  },
+  {
+    "symbol": "GMGau",
+    "name": "Goodman Group",
+    "epic": "GMGAU"
+  },
+  {
+    "symbol": "Gold",
+    "name": "Gold",
+    "epic": "GOLD"
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet Inc.",
+    "epic": "GOOGL"
+  },
+  {
+    "symbol": "GRP",
+    "name": "Greencoat Renewables PLC (Euronext Dublin)",
+    "epic": "GRP"
+  },
+  {
+    "symbol": "GRT/BTC",
+    "name": "GRT/BTC",
+    "epic": "GRTBTC"
+  },
+  {
+    "symbol": "GVR",
+    "name": "Glenveagh Properties PLC (Euronext Dublin)",
+    "epic": "GVR"
+  },
+  {
+    "symbol": "Heating Oil",
+    "name": "Heating Oil",
+    "epic": "HEATINGOIL"
+  },
+  {
+    "symbol": "HHH",
+    "name": "Howard Hughes Holdings Inc",
+    "epic": "HHH"
+  },
+  {
+    "symbol": "HIMS",
+    "name": "Hims & Hers Health, Inc.",
+    "epic": "HIMS"
+  },
+  {
+    "symbol": "HK50",
+    "name": "Hong Kong 50",
+    "epic": "HK50"
+  },
+  {
+    "symbol": "HNDL",
+    "name": "Strategy Shares Nasdaq 7 Handl Index ETF",
+    "epic": "HNDL"
+  },
+  {
+    "symbol": "HNGE",
+    "name": "Hinge Health Inc",
+    "epic": "HNGE"
+  },
+  {
+    "symbol": "HRB",
+    "name": "Block H&R",
+    "epic": "HRB"
+  },
+  {
+    "symbol": "HSCE",
+    "name": "China H-Shares",
+    "epic": "HSCE"
+  },
+  {
+    "symbol": "HSIQ2025",
+    "name": "Hong Kong 50 - Aug 2025",
+    "epic": "HSIQ2025"
+  },
+  {
+    "symbol": "HSTECH",
+    "name": "Hong Kong Tech Index",
+    "epic": "HSTECH"
+  },
+  {
+    "symbol": "HTGR",
+    "name": "H&T Group PLC",
+    "epic": "HTGR"
+  },
+  {
+    "symbol": "HUT",
+    "name": "Hut 8 Corp.",
+    "epic": "HUT"
+  },
+  {
+    "symbol": "IBRX",
+    "name": "ImmunityBio, Inc.",
+    "epic": "IBRX"
+  },
+  {
+    "symbol": "ICFI",
+    "name": "ICF International Inc",
+    "epic": "ICFI"
+  },
+  {
+    "symbol": "IEF",
+    "name": "iShares 7-10 Year Treasury Bond ETF",
+    "epic": "IEF"
+  },
+  {
+    "symbol": "IEI",
+    "name": "iShares 3-7 Year Treasury Bond ETF",
+    "epic": "IEI"
+  },
+  {
+    "symbol": "IGF",
+    "name": "iShares Global Infrastructure ETF",
+    "epic": "IGF"
+  },
+  {
+    "symbol": "IGIB",
+    "name": "iShares 5-10 Year Investment Grade Corporate Bond ETF",
+    "epic": "IGIB"
+  },
+  {
+    "symbol": "IHRT",
+    "name": "iHeartMedia Inc",
+    "epic": "IHRT"
+  },
+  {
+    "symbol": "INDY",
+    "name": "iShares India 50 ETF",
+    "epic": "INDY"
+  },
+  {
+    "symbol": "INOD",
+    "name": "Innodata Inc",
+    "epic": "INOD"
+  },
+  {
+    "symbol": "INTC",
+    "name": "Intel Corp",
+    "epic": "INTC"
+  },
+  {
+    "symbol": "IONQ",
+    "name": "IonQ, Inc.",
+    "epic": "IONQ"
+  },
+  {
+    "symbol": "IRES",
+    "name": "Irish Residential Properties REIT PLC (Euronext Dublin)",
+    "epic": "IRES"
+  },
+  {
+    "symbol": "IRTC",
+    "name": "iRhythm Technologies Inc",
+    "epic": "IRTC"
+  },
+  {
+    "symbol": "IT40",
+    "name": "Italy 40",
+    "epic": "IT40"
+  },
+  {
+    "symbol": "IWMY",
+    "name": "Defiance R2000 Enhanced Options & 0DTE Income ETF",
+    "epic": "IWMY"
+  },
+  {
+    "symbol": "J/USD",
+    "name": "J/USD",
+    "epic": "JUSD"
+  },
+  {
+    "symbol": "J225",
+    "name": "Japan 225",
+    "epic": "J225"
+  },
+  {
+    "symbol": "JBHT",
+    "name": "J.B. Hunt",
+    "epic": "JBHT"
+  },
+  {
+    "symbol": "JBLU",
+    "name": "JetBlue",
+    "epic": "JBLU"
+  },
+  {
+    "symbol": "JFJ",
+    "name": "JPMorgan Japanese Investment",
+    "epic": "JFJ"
+  },
+  {
+    "symbol": "JJSF",
+    "name": "J & J Snack Foods Corp",
+    "epic": "JJSF"
+  },
+  {
+    "symbol": "JNJ",
+    "name": "Johnson & Johnson",
+    "epic": "JNJ"
+  },
+  {
+    "symbol": "JNMU2025",
+    "name": "Japan 225 - Sep 2025",
+    "epic": "JNMU2025"
+  },
+  {
+    "symbol": "JOBY",
+    "name": "Joby Aviation Inc.",
+    "epic": "JOBY"
+  },
+  {
+    "symbol": "JP225",
+    "name": "Japan 225",
+    "epic": "JP225"
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase & Co",
+    "epic": "JPM"
+  },
+  {
+    "symbol": "K",
+    "name": "Kellanova",
+    "epic": "K"
+  },
+  {
+    "symbol": "KER",
+    "name": "Kering",
+    "epic": "KER"
+  },
+  {
+    "symbol": "KGX",
+    "name": "KION",
+    "epic": "KGX"
+  },
+  {
+    "symbol": "KMI",
+    "name": "Kinder Morgan",
+    "epic": "KMI"
+  },
+  {
+    "symbol": "KMPR",
+    "name": "Kemper Corporation",
+    "epic": "KMPR"
+  },
+  {
+    "symbol": "KOG",
+    "name": "KOG",
+    "epic": "KOG"
+  },
+  {
+    "symbol": "KP3R/USD",
+    "name": "KP3R/USD",
+    "epic": "KP3RUSD"
+  },
+  {
+    "symbol": "KPN",
+    "name": "Koninklijke KPN",
+    "epic": "KPN"
+  },
+  {
+    "symbol": "KSA",
+    "name": "iShares MSCI Saudi Arabia ETF",
+    "epic": "KSA"
+  },
+  {
+    "symbol": "KSPI",
+    "name": "Kaspi.KZ JSC - ADR",
+    "epic": "KSPI"
+  },
+  {
+    "symbol": "KSS",
+    "name": "Kohl's",
+    "epic": "KSS"
+  },
+  {
+    "symbol": "KVYO",
+    "name": "Klaviyo Inc",
+    "epic": "KVYO"
+  },
+  {
+    "symbol": "L3/USD",
+    "name": "L3/USD",
+    "epic": "L3USD"
+  },
+  {
+    "symbol": "Lead",
+    "name": "Lead",
+    "epic": "LEAD"
+  },
+  {
+    "symbol": "LFMD",
+    "name": "LifeMD Inc",
+    "epic": "LFMD"
+  },
+  {
+    "symbol": "LILAus",
+    "name": "Liberty Latin America Ltd",
+    "epic": "LILAUS"
+  },
+  {
+    "symbol": "LLY",
+    "name": "Eli Lilly & Co",
+    "epic": "LLY"
+  },
+  {
+    "symbol": "LONN",
+    "name": "Lonza Group Ltd",
+    "epic": "LONN"
+  },
+  {
+    "symbol": "LTC/BTC",
+    "name": "Litecoin / Bitcoin",
+    "epic": "LTCBTC"
+  },
+  {
+    "symbol": "LU",
+    "name": "Lufax Holding Ltd",
+    "epic": "LU"
+  },
+  {
+    "symbol": "LUNA2/USD",
+    "name": "LUNA2.0 to USD",
+    "epic": "LUNA2USD"
+  },
+  {
+    "symbol": "LWLG",
+    "name": "Lightwave Logic, Inc.",
+    "epic": "LWLG"
+  },
+  {
+    "symbol": "LYCau",
+    "name": "Lynas Rare Earths Limited",
+    "epic": "LYCAU"
+  },
+  {
+    "symbol": "M/USD",
+    "name": "M/USD",
+    "epic": "MUSD"
+  },
+  {
+    "symbol": "MASS",
+    "name": "908 Devices Inc",
+    "epic": "MASS"
+  },
+  {
+    "symbol": "MBGn",
+    "name": "Mercedes Benz Group",
+    "epic": "MBGN"
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms Inc",
+    "epic": "META"
+  },
+  {
+    "symbol": "MLM",
+    "name": "Martin Marietta Materials",
+    "epic": "MLM"
+  },
+  {
+    "symbol": "MNG",
+    "name": "M&G plc",
+    "epic": "MNG"
+  },
+  {
+    "symbol": "MNMD",
+    "name": "Mind Medicine (MindMed)",
+    "epic": "MNMD"
+  },
+  {
+    "symbol": "MP",
+    "name": "MP Materials Corp.",
+    "epic": "MP"
+  },
+  {
+    "symbol": "MRNA",
+    "name": "Moderna Inc",
+    "epic": "MRNA"
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft Corp",
+    "epic": "MSFT"
+  },
+  {
+    "symbol": "MSTX",
+    "name": "Defiance Daily Target 1.75X Long MSTR ETF",
+    "epic": "MSTX"
+  },
+  {
+    "symbol": "MU",
+    "name": "Micron Technology Inc",
+    "epic": "MU"
+  },
+  {
+    "symbol": "MZN3",
+    "name": "Zinc",
+    "epic": "MZN3"
+  },
+  {
+    "symbol": "Natural Gas",
+    "name": "Natural Gas",
+    "epic": "NATURALGAS"
+  },
+  {
+    "symbol": "NBIS",
+    "name": "Nebius Group NV",
+    "epic": "NBIS"
+  },
+  {
+    "symbol": "NCTY",
+    "name": "The9 Limited",
+    "epic": "NCTY"
+  },
+  {
+    "symbol": "NFLX",
+    "name": "Netflix Inc",
+    "epic": "NFLX"
+  },
+  {
+    "symbol": "NL25",
+    "name": "Netherlands 25",
+    "epic": "NL25"
+  },
+  {
+    "symbol": "NNE",
+    "name": "Nano Nuclear Energy Inc.",
+    "epic": "NNE"
+  },
+  {
+    "symbol": "NONG",
+    "name": "Sparebank 1 N-Norge",
+    "epic": "NONG"
+  },
+  {
+    "symbol": "NVDA",
+    "name": "NVIDIA Corp",
+    "epic": "NVDA"
+  },
+  {
+    "symbol": "NVO",
+    "name": "Novo Nisk Adr Repsg 1",
+    "epic": "NVO"
+  },
+  {
+    "symbol": "NXPI",
+    "name": "NXP",
+    "epic": "NXPI"
+  },
+  {
+    "symbol": "NYFANG",
+    "name": "US Fang",
+    "epic": "NYFANG"
+  },
+  {
+    "symbol": "OERL",
+    "name": "OC Oerlikon",
+    "epic": "OERL"
+  },
+  {
+    "symbol": "Oil - Brent",
+    "name": "Brent Oil",
+    "epic": "OIL_BRENT"
+  },
+  {
+    "symbol": "Oil - Crude",
+    "name": "Crude Oil",
+    "epic": "OIL_CRUDE"
+  },
+  {
+    "symbol": "OIZ",
+    "name": "Origin Enterprises PLC (Euronext Dublin)",
+    "epic": "OIZ"
+  },
+  {
+    "symbol": "OLLI",
+    "name": "Ollie's Bargain Outlet Holdings Inc",
+    "epic": "OLLI"
+  },
+  {
+    "symbol": "OPEN",
+    "name": "Opendoor Technologies Inc",
+    "epic": "OPEN"
+  },
+  {
+    "symbol": "ORCL",
+    "name": "Oracle",
+    "epic": "ORCL"
+  },
+  {
+    "symbol": "ORLY",
+    "name": "O'Reilly",
+    "epic": "ORLY"
+  },
+  {
+    "symbol": "OSCR",
+    "name": "Oscar Health, Inc.",
+    "epic": "OSCR"
+  },
+  {
+    "symbol": "P911",
+    "name": "Porsche AG Vz",
+    "epic": "P911"
+  },
+  {
+    "symbol": "Palladium",
+    "name": "Palladium",
+    "epic": "PALLADIUM"
+  },
+  {
+    "symbol": "PFE",
+    "name": "Pfizer Inc",
+    "epic": "PFE"
+  },
+  {
+    "symbol": "Platinum",
+    "name": "Platinum",
+    "epic": "PLATINUM"
+  },
+  {
+    "symbol": "PLTR",
+    "name": "Palantir Technologies Inc",
+    "epic": "PLTR"
+  },
+  {
+    "symbol": "PLUG",
+    "name": "Plug Power Inc",
+    "epic": "PLUG"
+  },
+  {
+    "symbol": "PTSB",
+    "name": "Permanent TSB Group Holdings PLC (Euronext Dublin)",
+    "epic": "PTSB"
+  },
+  {
+    "symbol": "PYPL",
+    "name": "PayPal Holdings Inc",
+    "epic": "PYPL"
+  },
+  {
+    "symbol": "QANau",
+    "name": "Qantas Airways",
+    "epic": "QANAU"
+  },
+  {
+    "symbol": "QCOM",
+    "name": "QUALCOMM Inc",
+    "epic": "QCOM"
+  },
+  {
+    "symbol": "QDEL",
+    "name": "Quidel Corporation",
+    "epic": "QDEL"
+  },
+  {
+    "symbol": "QLYS",
+    "name": "Qualys",
+    "epic": "QLYS"
+  },
+  {
+    "symbol": "QNST",
+    "name": "QuinStreet Inc",
+    "epic": "QNST"
+  },
+  {
+    "symbol": "QQQ",
+    "name": "Invesco QQQ Trust",
+    "epic": "QQQ"
+  },
+  {
+    "symbol": "QQQY",
+    "name": "Defiance Nasdaq 100 Enhanced Options & 0DTE Income ETF",
+    "epic": "QQQY"
+  },
+  {
+    "symbol": "QRVO",
+    "name": "Qorvo",
+    "epic": "QRVO"
+  },
+  {
+    "symbol": "QS",
+    "name": "QuantumScape Corporation",
+    "epic": "QS"
+  },
+  {
+    "symbol": "QTRX",
+    "name": "Quanterix Corp",
+    "epic": "QTRX"
+  },
+  {
+    "symbol": "QUBT",
+    "name": "Quantum Computing, Inc.",
+    "epic": "QUBT"
+  },
+  {
+    "symbol": "RHM",
+    "name": "Rheinmetall",
+    "epic": "RHM"
+  },
+  {
+    "symbol": "RMSau",
+    "name": "Ramelius Resources Limited",
+    "epic": "RMSAU"
+  },
+  {
+    "symbol": "RPD",
+    "name": "Rapid7",
+    "epic": "RPD"
+  },
+  {
+    "symbol": "RR.",
+    "name": "Rolls-royce",
+    "epic": "RR."
+  },
+  {
+    "symbol": "RRC",
+    "name": "Range Resources",
+    "epic": "RRC"
+  },
+  {
+    "symbol": "RRLau",
+    "name": "Regis Resources",
+    "epic": "RRLAU"
+  },
+  {
+    "symbol": "RRR",
+    "name": "Red Rock Resorts",
+    "epic": "RRR"
+  },
+  {
+    "symbol": "RRX",
+    "name": "Regal Rexnord Corp",
+    "epic": "RRX"
+  },
+  {
+    "symbol": "RTY",
+    "name": "US Russel 2000",
+    "epic": "RTY"
+  },
+  {
+    "symbol": "SAA",
+    "name": "ProShares Ultra SmallCap600",
+    "epic": "SAA"
+  },
+  {
+    "symbol": "SB",
+    "name": "Sugar US",
+    "epic": "SB"
+  },
+  {
+    "symbol": "SFOR",
+    "name": "S4 Capital PLC",
+    "epic": "SFOR"
+  },
+  {
+    "symbol": "SG25",
+    "name": "Singapore 25",
+    "epic": "SG25"
+  },
+  {
+    "symbol": "SGOV",
+    "name": "iShares 0-3 Month Treasury Bond ETF",
+    "epic": "SGOV"
+  },
+  {
+    "symbol": "SHYG",
+    "name": "iShares 0-5 Year High Yield Corporate Bond ETF",
+    "epic": "SHYG"
+  },
+  {
+    "symbol": "Silver",
+    "name": "Silver",
+    "epic": "SILVER"
+  },
+  {
+    "symbol": "SLQD",
+    "name": "iShares 0-5 Year Investment Grade Corporate Bond ETF",
+    "epic": "SLQD"
+  },
+  {
+    "symbol": "SMCI",
+    "name": "Super Micro Computer, Inc.",
+    "epic": "SMCI"
+  },
+  {
+    "symbol": "SOL/USD",
+    "name": "Solana",
+    "epic": "SOLUSD"
+  },
+  {
+    "symbol": "SON3H2026",
+    "name": "3-month SONIA - Mar 2026",
+    "epic": "SON3H2026"
+  },
+  {
+    "symbol": "SON3M2025",
+    "name": "3-month SONIA - Jun 2025",
+    "epic": "SON3M2025"
+  },
+  {
+    "symbol": "SON3U2025",
+    "name": "3-month SONIA - Sep 2025",
+    "epic": "SON3U2025"
+  },
+  {
+    "symbol": "SON3Z2025",
+    "name": "3-month SONIA - Dec 2025",
+    "epic": "SON3Z2025"
+  },
+  {
+    "symbol": "SOXL",
+    "name": "Semiconductor Industry",
+    "epic": "SOXL"
+  },
+  {
+    "symbol": "SP35",
+    "name": "Spain 35",
+    "epic": "SP35"
+  },
+  {
+    "symbol": "SPA",
+    "name": "1Spatial Plc",
+    "epic": "SPA"
+  },
+  {
+    "symbol": "SPOT",
+    "name": "Spotify Technology SA",
+    "epic": "SPOT"
+  },
+  {
+    "symbol": "SPSM",
+    "name": "SPDR Portfolio S&P 600 Small Cap ETF",
+    "epic": "SPSM"
+  },
+  {
+    "symbol": "SPXL",
+    "name": "Direxion Daily S&P500 Bull 3X Shares",
+    "epic": "SPXL"
+  },
+  {
+    "symbol": "SPY",
+    "name": "SPDR S&P 500 ETF",
+    "epic": "SPY"
+  },
+  {
+    "symbol": "SW20",
+    "name": "Switzerland 20",
+    "epic": "SW20"
+  },
+  {
+    "symbol": "SYS1",
+    "name": "System1 Group PLC",
+    "epic": "SYS1"
+  },
+  {
+    "symbol": "TDTF",
+    "name": "FlexShares iBoxx 5-Year Target Duration TIPS Index Fund",
+    "epic": "TDTF"
+  },
+  {
+    "symbol": "TEL2b",
+    "name": "Tele2",
+    "epic": "TEL2B"
+  },
+  {
+    "symbol": "TIPX",
+    "name": "SPDR Bloomberg 1-10 Year TIPS ETF",
+    "epic": "TIPX"
+  },
+  {
+    "symbol": "TLRY",
+    "name": "Tilray Inc",
+    "epic": "TLRY"
+  },
+  {
+    "symbol": "TMUS",
+    "name": "T-Mobile",
+    "epic": "TMUS"
+  },
+  {
+    "symbol": "TPEIR",
+    "name": "PIRAEUS BANK S.A",
+    "epic": "TPEIR"
+  },
+  {
+    "symbol": "TSLA",
+    "name": "Tesla Inc",
+    "epic": "TSLA"
+  },
+  {
+    "symbol": "TTD",
+    "name": "The Trade Desk, Inc.",
+    "epic": "TTD"
+  },
+  {
+    "symbol": "TTMI",
+    "name": "TTM Technologies Inc",
+    "epic": "TTMI"
+  },
+  {
+    "symbol": "TTWO",
+    "name": "Take-Two",
+    "epic": "TTWO"
+  },
+  {
+    "symbol": "UK Sugar",
+    "name": "Sugar UK",
+    "epic": "UKSUGAR"
+  },
+  {
+    "symbol": "UK100",
+    "name": "UK 100",
+    "epic": "UK100"
+  },
+  {
+    "symbol": "UNH",
+    "name": "UnitedHealth Group",
+    "epic": "UNH"
+  },
+  {
+    "symbol": "UNI/USD",
+    "name": "Uniswap",
+    "epic": "UNIUSD"
+  },
+  {
+    "symbol": "UPR",
+    "name": "Uniphar PLC (Euronext Dublin)",
+    "epic": "UPR"
+  },
+  {
+    "symbol": "US Cocoa",
+    "name": "Cocoa US",
+    "epic": "USCOCOA"
+  },
+  {
+    "symbol": "US100",
+    "name": "US Tech 100",
+    "epic": "US100"
+  },
+  {
+    "symbol": "US30",
+    "name": "US Wall Street 30",
+    "epic": "US30"
+  },
+  {
+    "symbol": "US500",
+    "name": "US 500",
+    "epic": "US500"
+  },
+  {
+    "symbol": "USCOTTON",
+    "name": "US Cotton",
+    "epic": "USCOTTON"
+  },
+  {
+    "symbol": "USD/BRL",
+    "name": "USD/BRL",
+    "epic": "USDBRL"
+  },
+  {
+    "symbol": "USD/INR",
+    "name": "USD/INR",
+    "epic": "USDINR"
+  },
+  {
+    "symbol": "USD/JPY",
+    "name": "USD / JPY",
+    "epic": "USDJPY"
+  },
+  {
+    "symbol": "USD/KRW",
+    "name": "USD/KRW",
+    "epic": "USDKRW"
+  },
+  {
+    "symbol": "USD/TWD",
+    "name": "USD/TWD",
+    "epic": "USDTWD"
+  },
+  {
+    "symbol": "USDCADU2025",
+    "name": "USD/CAD - Sep 2025",
+    "epic": "USDCADU2025"
+  },
+  {
+    "symbol": "USDCADZ2025",
+    "name": "USD/CAD - Dec 2025",
+    "epic": "USDCADZ2025"
+  },
+  {
+    "symbol": "USDCHFU2025",
+    "name": "USD/CHF - Sep 2025",
+    "epic": "USDCHFU2025"
+  },
+  {
+    "symbol": "USDCHFZ2025",
+    "name": "USD/CHF - Dec 2025",
+    "epic": "USDCHFZ2025"
+  },
+  {
+    "symbol": "V",
+    "name": "Visa Inc",
+    "epic": "V"
+  },
+  {
+    "symbol": "VAGU",
+    "name": "Vanguard Global Aggregate Bond UCITS ETF USD Hedged Acc",
+    "epic": "VAGU"
+  },
+  {
+    "symbol": "VIE",
+    "name": "Veolia",
+    "epic": "VIE"
+  },
+  {
+    "symbol": "VIOV",
+    "name": "Vanguard S&P Small-Cap 600 Value ETF",
+    "epic": "VIOV"
+  },
+  {
+    "symbol": "VIX",
+    "name": "Volatility Index",
+    "epic": "VIX"
+  },
+  {
+    "symbol": "VK",
+    "name": "Vallourec",
+    "epic": "VK"
+  },
+  {
+    "symbol": "VLO",
+    "name": "Valero",
+    "epic": "VLO"
+  },
+  {
+    "symbol": "VMEO",
+    "name": "Vimeo, Inc.",
+    "epic": "VMEO"
+  },
+  {
+    "symbol": "VOF",
+    "name": "VinaCapital Vietnam Opportunity Fund",
+    "epic": "VOF"
+  },
+  {
+    "symbol": "VOPA",
+    "name": "Koninklijke Vopak",
+    "epic": "VOPA"
+  },
+  {
+    "symbol": "VRTX",
+    "name": "Vertex",
+    "epic": "VRTX"
+  },
+  {
+    "symbol": "VSAT",
+    "name": "Viasat Inc",
+    "epic": "VSAT"
+  },
+  {
+    "symbol": "W",
+    "name": "Wayfair Inc",
+    "epic": "W"
+  },
+  {
+    "symbol": "W/USD",
+    "name": "W/USD",
+    "epic": "WUSD"
+  },
+  {
+    "symbol": "W05sg",
+    "name": "Wing Tai",
+    "epic": "W05SG"
+  },
+  {
+    "symbol": "WA1",
+    "name": "WA1 RESOURCES ORD",
+    "epic": "WA1"
+  },
+  {
+    "symbol": "WDFC",
+    "name": "WD-40 Co",
+    "epic": "WDFC"
+  },
+  {
+    "symbol": "WDTE",
+    "name": "Defiance S&P 500 Enhanced Options & 0DTE Income ETF",
+    "epic": "WDTE"
+  },
+  {
+    "symbol": "Wheat",
+    "name": "Wheat US",
+    "epic": "WHEAT"
+  },
+  {
+    "symbol": "WMB",
+    "name": "Williams",
+    "epic": "WMB"
+  },
+  {
+    "symbol": "WPC",
+    "name": "W.P. Carey Inc. REIT",
+    "epic": "WPC"
+  },
+  {
+    "symbol": "WTS",
+    "name": "Watts Water Technologies Inc",
+    "epic": "WTS"
+  },
+  {
+    "symbol": "WTW",
+    "name": "Willis Towers Watson PLC",
+    "epic": "WTW"
+  },
+  {
+    "symbol": "WWW",
+    "name": "Wolverine World Wide Inc",
+    "epic": "WWW"
+  },
+  {
+    "symbol": "X/USD",
+    "name": "X/USD",
+    "epic": "XUSD"
+  },
+  {
+    "symbol": "XAR",
+    "name": "Xaar PLC",
+    "epic": "XAR"
+  },
+  {
+    "symbol": "XAUT/USD",
+    "name": "XAUT/USD",
+    "epic": "XAUTUSD"
+  },
+  {
+    "symbol": "XEL",
+    "name": "Xcel Energy",
+    "epic": "XEL"
+  },
+  {
+    "symbol": "XMTR",
+    "name": "Xometry Inc",
+    "epic": "XMTR"
+  },
+  {
+    "symbol": "XOM",
+    "name": "Exxon Mobil",
+    "epic": "XOM"
+  },
+  {
+    "symbol": "XP",
+    "name": "XP",
+    "epic": "XP"
+  },
+  {
+    "symbol": "XPEL",
+    "name": "XPEL Inc",
+    "epic": "XPEL"
+  },
+  {
+    "symbol": "XPER",
+    "name": "Xperi Inc",
+    "epic": "XPER"
+  },
+  {
+    "symbol": "XROau",
+    "name": "Xero Limited",
+    "epic": "XROAU"
+  },
+  {
+    "symbol": "XRP/USD",
+    "name": "Ripple",
+    "epic": "XRPUSD"
+  },
+  {
+    "symbol": "XRX",
+    "name": "Xerox",
+    "epic": "XRX"
+  },
+  {
+    "symbol": "XYL",
+    "name": "Xylem",
+    "epic": "XYL"
+  },
+  {
+    "symbol": "YALA",
+    "name": "Yalla Group Limited",
+    "epic": "YALA"
+  },
+  {
+    "symbol": "YALau",
+    "name": "Yancoal Australia",
+    "epic": "YALAU"
+  },
+  {
+    "symbol": "YAR",
+    "name": "Yara",
+    "epic": "YAR"
+  },
+  {
+    "symbol": "YELP",
+    "name": "Yelp",
+    "epic": "YELP"
+  },
+  {
+    "symbol": "YETI",
+    "name": "YETI Holdings, Inc.",
+    "epic": "YETI"
+  },
+  {
+    "symbol": "YMAG",
+    "name": "YieldMax Magnificent 7 Fund of Option Income ETF",
+    "epic": "YMAG"
+  },
+  {
+    "symbol": "YPF",
+    "name": "YPF Sociedad Anonima",
+    "epic": "YPF"
+  },
+  {
+    "symbol": "YPSN",
+    "name": "Ypsomed",
+    "epic": "YPSN"
+  },
+  {
+    "symbol": "YRD",
+    "name": "Yirendai",
+    "epic": "YRD"
+  },
+  {
+    "symbol": "YUM",
+    "name": "Yum",
+    "epic": "YUM"
+  },
+  {
+    "symbol": "YUMC",
+    "name": "Yum China",
+    "epic": "YUMC"
+  },
+  {
+    "symbol": "Z",
+    "name": "Zillow",
+    "epic": "Z"
+  },
+  {
+    "symbol": "Z1Pau",
+    "name": "Zip Co Limited",
+    "epic": "Z1PAU"
+  },
+  {
+    "symbol": "ZAL",
+    "name": "Zalando",
+    "epic": "ZAL"
+  },
+  {
+    "symbol": "ZBH",
+    "name": "Zimmer",
+    "epic": "ZBH"
+  },
+  {
+    "symbol": "ZETA",
+    "name": "Zeta Global Holdings Corp.",
+    "epic": "ZETA"
+  },
+  {
+    "symbol": "ZIP",
+    "name": "ZIPRECRUITER",
+    "epic": "ZIP"
+  },
+  {
+    "symbol": "ZS",
+    "name": "Zscaler",
+    "epic": "ZS"
+  },
+  {
+    "symbol": "ZTS",
+    "name": "Zoetis",
+    "epic": "ZTS"
+  },
+  {
+    "symbol": "ZUMZ",
+    "name": "Zumiez Inc",
+    "epic": "ZUMZ"
+  },
+  {
+    "symbol": "ZURN",
+    "name": "Zurich Insurance",
+    "epic": "ZURN"
+  }
+]

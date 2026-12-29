@@ -20,14 +20,9 @@
   const benchmarkSnapshotUrl = (data.benchmarkSnapshotUrl !== undefined) ? data.benchmarkSnapshotUrl : null;
   const openTradesSnapshotUrl = (data.openTradesSnapshotUrl !== undefined) ? data.openTradesSnapshotUrl : null;
   const accountTotalDeltaPct = (data.accountTotalDeltaPct !== undefined) ? data.accountTotalDeltaPct : null;
-  const siteProfile = (data.siteProfile && typeof data.siteProfile === 'object') ? data.siteProfile : {};
-  const siteOwner = (siteProfile.owner && typeof siteProfile.owner === 'object') ? siteProfile.owner : {};
-  const systemName = String(siteProfile.name || 'open trading system');
-  const systemTitle = String(siteProfile.title || 'Open Trading System');
-  const systemBenchmarkKey = String(siteProfile.benchmarkKey || 'system').toLowerCase();
-  const BENCHMARK_LABELS = {};
-  BENCHMARK_LABELS[systemBenchmarkKey.toUpperCase()] = systemName;
+  const BENCHMARK_LABELS = Object.assign({ DAXSNACK: 'daxsnack' }, data.benchmarkLabels || {});
   let benchPollStarted = false;
+  const benchmarkRenderedValues = Object.create(null);
   let openTradesPollStarted = false;
   let openTradesRenderPending = false;
   let runningPanelLoaded = false;
@@ -106,17 +101,17 @@
             disclaimer_close: 'close',
             disclaimer_more: 'more',
             disclaimer_less: 'less',
-            about_1: systemName + ' runs the market universe and strategies configured by its operator.',
-            about_1_html: '<strong>' + escapeHtml(systemName) + '</strong> runs the market universe and strategies configured by its operator.',
-            about_2: 'the operator is responsible for independently validating every connected strategy.',
+            about_1: 'daxsnack scans 349 instruments with 8 strategies every trading day.',
+            about_1_html: '<strong>daxsnack</strong> scans 349 instruments with 8 strategies every trading day.',
+            about_2: 'candidates are checked for risk, holdout performance, drawdown, monte carlo resilience and stability.',
             about_3: 'the daily result is one setup with entry and stop, or no setup.',
-            how_title: 'your universe. your strategy. your setup.',
+            how_title: '349 instruments. 8 strategies. one daily setup.',
             how_1: 'scan. daily prices are refreshed and every active strategy is run.',
-            how_2: 'check. only connect strategies you have independently validated.',
+            how_2: 'check. candidates pass holdout, drawdown, monte carlo and stability checks.',
             how_3: 'select. portfolio and account limits determine the setup published for the day.',
-            stat_instruments: 'configured instruments',
-            stat_strategies: 'operator strategies',
-            stat_daily: 'candidate combinations',
+            stat_instruments: 'instruments scanned',
+            stat_strategies: 'active strategies',
+            stat_daily: 'combinations checked daily',
             label_close: 'close',
             no_setup_found: 'no setup today',
             intro_right_title: 'start here',
@@ -129,49 +124,50 @@
             basics_2: 'entry is the trigger price. stop is the price that invalidates the setup.',
             basics_3: 'volume and follow-through support trade management after entry.',
             risk_title: 'risk limits',
-            risk_1: 'define an initial-risk limit appropriate for your system.',
-            risk_2: 'define how many positions may be open at the same time.',
-            risk_3: 'define a portfolio exposure limit before enabling execution.',
+            risk_1: 'initial risk is limited to 1% of account equity per trade.',
+            risk_2: 'a maximum of 4 positions can be open at the same time.',
+            risk_3: 'position value is limited to 20% of account equity.',
             benchmark_title: 'performance comparison',
-            benchmark_since: 'performance since configured start',
+            benchmark_since: 'performance since sept. 2025',
             activity_title: 'activity',
             activity_setup_published: 'setup published',
             activity_no_setup: 'no setup published',
             activity_trade_opened: 'trade opened',
             activity_trade_closed: 'trade closed',
-            activity_override_applied: 'strategy update applied',
-            activity_override_disabled: 'strategy update disabled',
-            activity_universe_updated: 'market universe refreshed',
+            activity_override_applied: 'strategy updated',
+            activity_override_disabled: 'strategy disabled',
+            activity_gate_updated: 'watchlist refreshed',
             activity_git_commit: 'latest git commit',
-            activity_enabled_epics: 'epics enabled',
+            activity_enabled_epics: 'active instruments',
             activity_outcome_stopped: 'stopped out',
             activity_outcome_win: 'winner',
             activity_outcome_loss: 'loser',
             activity_outcome_closed: 'closed',
             metrics_heading: 'strategy metrics',
-            metrics_overall: systemName,
+            metrics_overall: 'daxsnack',
+            metrics_trades: 'trades',
             metrics_weight: 'weight',
             metrics_sharpe_ratio: 'sharpe ratio',
             metrics_volatility: 'volatility',
             metrics_win_rate: 'win rate',
-            metrics_side_mix: 'side',
-            metrics_best: 'best',
-            metrics_worst: 'worst',
+            metrics_side_mix: 'direction',
+            metrics_best: 'best trade',
+            metrics_worst: 'worst trade',
             metrics_avg_win: 'avg win',
             metrics_avg_loss: 'avg loss',
             basics_lbl_open: 'Open', basics_lbl_high: 'High', basics_lbl_low: 'Low', basics_lbl_close: 'Close',
 
             // Start Guide
             start_psych_1: 'check the direction, entry and stop before placing the order.',
-            start_psych_2: 'review the published market and apply the risk limits you configured.',
+            start_psych_2: 'use the published market and size the position for 1% initial risk.',
             start_psych_3: 'follow the stop and exit updates shown with the open trade.',
             // Account setup
             account_title: 'execution',
-            account_1: 'connect the market-data and execution provider you choose.',
-            account_3: 'test the complete integration in a non-production environment first.',
+            account_1: 'daxsnack uses capital.com prices and order handling. use the same market to reduce differences between displayed and executed prices.',
+            account_3: 'a free capital.com account is sufficient.',
             // Account bar
             acc_label: 'bal.',
-            acc_since: 'performance since configured start',
+            acc_since: 'performance since sept. 2025',
             acc_est_ann: 'est. annual return',
             sub_placeholder: 'you@example.com',
             sub_btn: 'get daily setup',
@@ -184,7 +180,9 @@
             running_main_chart_tip: 'show this instrument in top chart',
             running_stopped: 'stopped out',
             running_stopped_tip: 'stop was hit',
-            label_pnl: 'profit',
+            label_pnl: 'daxsnack',
+            label_opened_at: 'opened',
+            label_closed_at: 'closed',
             label_entry: 'entry',
             label_stop: 'stop',
             label_initial_stop: 'initial\u00a0stop',
@@ -196,25 +194,25 @@
             faq_q_price_action: 'how is a setup selected?',
             faq_a_price_action_html: `
               <p>
-                this public application displays the output of your configured provider. strategy design, validation and portfolio rules remain your responsibility.
+                daxsnack refreshes market data and runs the active strategies across 349 instruments. candidates pass risk, holdout, drawdown, monte carlo and stability checks. portfolio limits determine the setup published for the day.
               </p>
             `,
             faq_q_second_entry: 'why is there no setup today?',
             faq_a_second_entry_html: `
               <p>
-                your provider may return no candidate. in that case the daily result is “no setup today.”
+                every candidate must pass the required strategy, risk and portfolio checks. if none qualifies, the daily result is “no setup today.”
               </p>
             `,
             faq_q_acceptance: 'how are strategies validated?',
             faq_a_acceptance_html: `
               <p>
-                the public repository does not include a strategy or validation rules. create and validate your own before connecting it.
+                strategies are evaluated on historical and holdout data. drawdown limits, recent performance, monte carlo simulations and stability tests determine whether a strategy remains active.
               </p>
             `,
             faq_q_execution: 'what do i execute?',
             faq_a_execution_html: `
               <p>
-                choose your own execution provider, position sizing and protective controls. start with simulated execution.
+                place the order, choose the position size and keep the published stop active. use the same capital.com market to reduce price differences.
               </p>
             `,
           },
@@ -263,17 +261,17 @@
             disclaimer_close: 'schließen',
             disclaimer_more: 'mehr',
             disclaimer_less: 'weniger',
-            about_1: systemName + ' nutzt das marktuniversum und die strategien des betreibers.',
-            about_1_html: '<strong>' + escapeHtml(systemName) + '</strong> nutzt das marktuniversum und die strategien des betreibers.',
-            about_2: 'der betreiber muss jede angebundene strategie unabhängig validieren.',
+            about_1: 'daxsnack prüft an jedem handelstag 349 instrumente mit 8 strategien.',
+            about_1_html: '<strong>daxsnack</strong> prüft an jedem handelstag 349 instrumente mit 8 strategien.',
+            about_2: 'kandidaten werden auf risiko, out‑of‑sample‑performance, maximalen drawdown, monte‑carlo‑robustheit und stabilität geprüft.',
             about_3: 'das tagesergebnis ist ein setup mit einstieg und stop‑loss oder kein setup.',
-            how_title: 'dein universum. deine strategie. dein setup.',
+            how_title: '349 instrumente. 8 strategien. ein tägliches setup.',
             how_1: 'scannen. tägliche kurse werden aktualisiert und alle aktiven strategien berechnet.',
-            how_2: 'prüfen. binde nur unabhängig validierte strategien an.',
+            how_2: 'prüfen. kandidaten müssen tests zu out‑of‑sample‑performance, maximalem drawdown, monte‑carlo‑robustheit und stabilität bestehen.',
             how_3: 'auswählen. portfolio‑ und kontolimits bestimmen, welches setup für den tag veröffentlicht wird.',
-            stat_instruments: 'konfigurierte instrumente',
-            stat_strategies: 'eigene strategien',
-            stat_daily: 'kandidatenkombinationen',
+            stat_instruments: 'gescannte instrumente',
+            stat_strategies: 'aktive strategien',
+            stat_daily: 'geprüfte kombinationen pro tag',
             label_close: 'schlusskurs',
             no_setup_found: 'heute kein setup',
             intro_right_title: 'hier starten',
@@ -286,32 +284,33 @@
             basics_2: 'der einstiegskurs löst die order aus. der stop‑loss markiert den kurs, an dem das setup ungültig wird.',
             basics_3: 'volumen und kursfortsetzung unterstützen das positionsmanagement nach dem einstieg.',
             risk_title: 'risikogrenzen',
-            risk_1: 'definiere ein angemessenes anfängliches risiko für dein system.',
-            risk_2: 'definiere, wie viele positionen gleichzeitig offen sein dürfen.',
-            risk_3: 'definiere vor der ausführung eine obergrenze für das portfolioengagement.',
+            risk_1: 'das anfängliche risiko ist auf 1 % des kontoeigenkapitals je position begrenzt.',
+            risk_2: 'es können höchstens 4 positionen gleichzeitig offen sein.',
+            risk_3: 'der positionswert ist auf 20 % des kontoeigenkapitals begrenzt.',
             benchmark_title: 'benchmarkvergleich',
-            benchmark_since: 'wertentwicklung seit dem konfigurierten start',
+            benchmark_since: 'wertentwicklung seit sept. 2025',
             activity_title: 'aktivität',
             activity_setup_published: 'setup veröffentlicht',
             activity_no_setup: 'kein setup veröffentlicht',
             activity_trade_opened: 'position eröffnet',
             activity_trade_closed: 'position geschlossen',
-            activity_override_applied: 'strategieanpassung angewendet',
-            activity_override_disabled: 'strategieanpassung deaktiviert',
-            activity_universe_updated: 'marktuniversum aktualisiert',
+            activity_override_applied: 'strategie aktualisiert',
+            activity_override_disabled: 'strategie deaktiviert',
+            activity_gate_updated: 'watchlist aktualisiert',
             activity_git_commit: 'letzter git-commit',
-            activity_enabled_epics: 'EPICs aktiv',
+            activity_enabled_epics: 'aktive instrumente',
             activity_outcome_stopped: 'ausgestoppt',
             activity_outcome_win: 'gewinn',
             activity_outcome_loss: 'verlust',
             activity_outcome_closed: 'geschlossen',
             metrics_heading: 'strategiekennzahlen',
-            metrics_overall: systemName,
+            metrics_overall: 'daxsnack',
+            metrics_trades: 'trades',
             metrics_weight: 'anteil',
             metrics_sharpe_ratio: 'sharpe-ratio',
             metrics_volatility: 'volatilität',
             metrics_win_rate: 'trefferquote',
-            metrics_side_mix: 'long-/short-anteil',
+            metrics_side_mix: 'richtung',
             metrics_best: 'bester trade',
             metrics_worst: 'schlechtester trade',
             metrics_avg_win: 'Ø gewinntrade',
@@ -319,19 +318,19 @@
 
             // Start Guide
             start_psych_1: 'prüfe handelsrichtung, einstiegskurs und stop‑loss, bevor du die order platzierst.',
-            start_psych_2: 'prüfe den veröffentlichten markt und nutze deine konfigurierten risikogrenzen.',
+            start_psych_2: 'nutze den angegebenen markt und berechne die positionsgröße für 1 % anfängliches risiko.',
             start_psych_3: 'folge den stop‑loss- und ausstiegshinweisen für die offene position.',
             // Konto einrichten
             account_title: 'orderausführung',
-            account_1: 'verbinde den markt‑ und orderausführungsanbieter deiner wahl.',
-            account_3: 'teste die vollständige integration zuerst in einer nichtproduktiven umgebung.',
+            account_1: 'daxsnack verwendet kurse und orderausführung von capital.com. nutze denselben markt, um abweichungen zwischen angezeigtem und ausgeführtem kurs zu minimieren.',
+            account_3: 'ein kostenloses capital.com-konto reicht aus.',
             // Kontozeile
             acc_label: 'kontostand',
-            acc_since: 'wertentwicklung seit dem konfigurierten start',
+            acc_since: 'wertentwicklung seit sept. 2025',
             acc_est_ann: 'geschätzte jahresrendite',
             last_check: 'aktualisiert',
             setup_found: 'setup bereit',
-            sub_placeholder: 'subscriber@example.com',
+            sub_placeholder: 'du@example.org',
             sub_btn: 'setup erhalten',
             email_label: 'E‑Mail-Adresse',
             sub_ok: 'Prüfe deinen Posteingang und bestätige deine E‑Mail-Adresse.',
@@ -345,7 +344,9 @@
             running_main_chart_tip: 'dieses instrument im oberen chart anzeigen',
             running_stopped: 'ausgestoppt',
             running_stopped_tip: 'stopp wurde ausgelöst',
-            label_pnl: 'Gewinn',
+            label_pnl: 'daxsnack',
+            label_opened_at: 'eröffnet',
+            label_closed_at: 'geschlossen',
             label_entry: 'einstieg',
             label_stop: 'stopp',
             label_initial_stop: 'anfänglicher\u00a0stopp',
@@ -358,25 +359,25 @@
             faq_q_price_action: 'wie wird ein setup ausgewählt?',
             faq_a_price_action_html: `
               <p>
-                diese öffentliche anwendung zeigt die ausgabe deines konfigurierten datenanbieters. strategiedesign, validierung und portfolioregeln bleiben deine verantwortung.
+                daxsnack aktualisiert die marktdaten und berechnet die aktiven strategien für 349 instrumente. kandidaten müssen prüfungen zu risiko, out‑of‑sample‑performance, maximalem drawdown, monte‑carlo‑robustheit und stabilität bestehen. portfoliolimits bestimmen, welches setup veröffentlicht wird.
               </p>
             `,
             faq_q_second_entry: 'warum gibt es heute kein setup?',
             faq_a_second_entry_html: `
               <p>
-                dein datenanbieter kann keinen kandidaten liefern. dann lautet das tagesergebnis „heute kein setup“.
+                jeder kandidat muss die erforderlichen prüfungen zu strategiequalität und risiko bestehen sowie die portfoliovorgaben erfüllen. qualifiziert sich keiner, lautet das tagesergebnis „heute kein setup“.
               </p>
             `,
             faq_q_acceptance: 'wie werden strategien validiert?',
             faq_a_acceptance_html: `
               <p>
-                das öffentliche repository enthält weder strategien noch validierungsregeln. entwickle und validiere deine eigenen strategien vor der anbindung.
+                strategien werden anhand historischer trainings- und out‑of‑sample‑daten bewertet. grenzen für den maximalen drawdown, die jüngste wertentwicklung, monte‑carlo‑simulationen und stabilitätstests bestimmen, ob eine strategie aktiv bleibt.
               </p>
             `,
             faq_q_execution: 'was führe ich selbst aus?',
             faq_a_execution_html: `
               <p>
-                wähle deinen ausführungsanbieter, die positionsgröße und schutzmaßnahmen selbst. beginne mit einer simulation.
+                platziere die order, wähle die positionsgröße und halte den veröffentlichten stop‑loss aktiv. nutze denselben capital.com-markt, um kursabweichungen zu minimieren.
               </p>
             `,
           }
@@ -439,7 +440,7 @@
           set('stat-instruments-label', t.stat_instruments);
           set('stat-strategies-label', t.stat_strategies);
           set('stat-daily-label', t.stat_daily);
-          set('stat-daily-num', '—');
+          set('stat-daily-num', currentLang === 'de' ? '2.792' : '2,792');
           // OHLC legend labels
           try {
             const f = (id, txt) => { const el = document.getElementById(id); if (el && txt) el.textContent = txt; };
@@ -590,10 +591,15 @@
           try { if (typeof window._placeIntroArrow === 'function') window._placeIntroArrow(); } catch (_) {}
         }
 
+        function getDefaultTheme() {
+          if (!isMobile()) return 'dark';
+          return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+
         function resolveTheme() {
           const t = document.documentElement.dataset.theme;
           if (t === 'light' || t === 'dark') return t;
-          return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+          return getStoredThemePreference() || getDefaultTheme();
         }
 
         function getStoredThemePreference() {
@@ -611,10 +617,10 @@
         }
 
         function syncThemeToSystem() {
-          if (getStoredThemePreference()) return;
-          const systemTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-          document.documentElement.dataset.theme = systemTheme;
-          setToggleIcon(systemTheme);
+          // Only mobile follows the system; desktop honors a saved choice or defaults to dark.
+          const theme = getStoredThemePreference() || getDefaultTheme();
+          document.documentElement.dataset.theme = theme;
+          setToggleIcon(theme);
         }
 
         function isMobile() {
@@ -623,11 +629,12 @@
 
         const BULB_SVG = '<svg class="icon-bulb" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M18 9a6 6 0 10-12 0c0 2.485 1.5 3.5 2.25 4.5.48.64.75 1 .75 2.5h6c0-1.5.27-1.86.75-2.5.75-1 2.25-2.015 2.25-4.5z"/></svg>';
 
-        // Operator details are supplied by the Django settings, never hard-coded here.
+        // Owner details used in Impressum
+        const owner = (data.siteProfile || {}).owner || {};
         const OWNER = {
-          name: String(siteOwner.name || 'Site operator'),
-          address: String(siteOwner.address || 'Configure SITE_OWNER_ADDRESS'),
-          email: String(siteOwner.email || 'contact@example.com')
+          name: escapeHtml(String(owner.name || '')),
+          address: escapeHtml(String(owner.address || '')),
+          email: escapeHtml(String(owner.email || ''))
         };
         const IBM_PLEX_LICENSE_URL = '/static/fonts/IBMPlexMono/LICENSE.txt';
         const HUBOT_SANS_LICENSE_URL = '/static/fonts/HubotSans/OFL.txt';
@@ -741,14 +748,14 @@
             <h4>IBM Plex Mono</h4>
             <p>Die Website-Schrift wird unter der SIL Open Font License 1.1 verwendet. <a href="${IBM_PLEX_LICENSE_URL}" target="_blank" rel="noopener">Vollständigen Lizenztext öffnen</a>.</p>
             <h4>Hubot Sans</h4>
-            <p>Die Wortmarke verwendet Hubot Sans Light unter der SIL Open Font License 1.1. <a href="${HUBOT_SANS_LICENSE_URL}" target="_blank" rel="noopener">Vollständigen Lizenztext öffnen</a>.</p>
+            <p>Die Wortmarke „daxsnack“ verwendet Hubot Sans Light unter der SIL Open Font License 1.1. <a href="${HUBOT_SANS_LICENSE_URL}" target="_blank" rel="noopener">Vollständigen Lizenztext öffnen</a>.</p>
             <h4>Tux / Linux</h4>
             <p>Das Tux-Bild stammt von Larry Ewing. Die Verwendung und Bearbeitung ist gestattet, sofern Larry Ewing und The GIMP genannt werden.</p>
             <p>Linux® ist die eingetragene Marke von Linus Torvalds in den USA und anderen Ländern.</p>
             <p><a href="${TUX_SOURCE_URL}" target="_blank" rel="noopener">Originale Tux-Quelle</a> · <a href="${LINUX_MARK_URL}" target="_blank" rel="noopener">Linux-Mark-Richtlinien</a></p>
             <h4>Python-Logo</h4>
             <p>Es wird das offizielle, unveränderte Python-Logo verwendet, um auf die Programmiersprache Python hinzuweisen.</p>
-            <p>„Python“ und die Python-Logos sind Marken oder eingetragene Marken der Python Software Foundation und werden von diesem Website-Betreiber mit Genehmigung der Foundation verwendet.</p>
+            <p>„Python“ und die Python-Logos sind Marken oder eingetragene Marken der Python Software Foundation und werden von daxsnack.com mit Genehmigung der Foundation verwendet.</p>
             <p><a href="${PYTHON_POLICY_URL}" target="_blank" rel="noopener">PSF Trademark Policy</a> · <a href="${PYTHON_LOGO_URL}" target="_blank" rel="noopener">Offizielle Logo-Assets</a></p>
             <h4>HTML5-Logo</h4>
             <p>Es wird das offizielle HTML5-Badge gemäß den W3C-HTML5-Logo-Bedingungen verwendet.</p>
@@ -765,14 +772,14 @@
             <h4>IBM Plex Mono</h4>
             <p>The website font is used under the SIL Open Font License 1.1. <a href="${IBM_PLEX_LICENSE_URL}" target="_blank" rel="noopener">Open full license text</a>.</p>
             <h4>Hubot Sans</h4>
-            <p>The wordmark uses Hubot Sans Light under the SIL Open Font License 1.1. <a href="${HUBOT_SANS_LICENSE_URL}" target="_blank" rel="noopener">Open full license text</a>.</p>
+            <p>The “daxsnack” wordmark uses Hubot Sans Light under the SIL Open Font License 1.1. <a href="${HUBOT_SANS_LICENSE_URL}" target="_blank" rel="noopener">Open full license text</a>.</p>
             <h4>Tux / Linux</h4>
             <p>The Tux image is by Larry Ewing. Permission to use and modify it is granted provided Larry Ewing and The GIMP are acknowledged.</p>
             <p>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries.</p>
             <p><a href="${TUX_SOURCE_URL}" target="_blank" rel="noopener">Original Tux source</a> · <a href="${LINUX_MARK_URL}" target="_blank" rel="noopener">Linux mark guidelines</a></p>
             <h4>Python logo</h4>
             <p>The official unaltered Python logo is used to refer to the Python programming language.</p>
-            <p>“Python” and the Python logos are trademarks or registered trademarks of the Python Software Foundation and are used by this site operator with permission from the Foundation.</p>
+            <p>“Python” and the Python logos are trademarks or registered trademarks of the Python Software Foundation and are used by daxsnack.com with permission from the Foundation.</p>
             <p><a href="${PYTHON_POLICY_URL}" target="_blank" rel="noopener">PSF trademark policy</a> · <a href="${PYTHON_LOGO_URL}" target="_blank" rel="noopener">Official logo assets</a></p>
             <h4>HTML5 logo</h4>
             <p>The official HTML5 badge is used under the W3C HTML5 logo terms.</p>
@@ -908,7 +915,7 @@
         function requestTopChartLoad() {
           if (topChartLoadRequested) return;
           topChartLoadRequested = true;
-          const topSymbol = toCapitalTvSymbol(window._dax_tv_symbol || null) || 'CAPITALCOM:US500';
+          const topSymbol = toCapitalTvSymbol(window._dax_tv_symbol || null) || 'CAPITALCOM:COFFEEARABICA';
           tvReady(function () { createTVWidget(topSymbol); });
         }
 
@@ -1290,7 +1297,7 @@
             subheading = '';
           }
           if (!subheading && isOverallOnly) {
-            subheading = dict.metrics_overall || systemName;
+            subheading = dict.metrics_overall || 'daxsnack';
           }
           // For multiple setups of the day, avoid a single subheading that
           // concatenates all instruments. Instead, each setup will get its own
@@ -1324,6 +1331,12 @@
             const shWidth = shOk ? (shAbs > 0 ? Math.max(3, (shAbs / 3) * 100) : 0) : 0;
             const shCls = shOk ? (c.sharpe < 0 ? 'neg' : 'pos') : '';
             const shTxt = shOk ? c.sharpe.toFixed(2) : '—';
+            const tradesOk = c.trades != null && isFinite(c.trades) && c.trades >= 0;
+            const tradesValue = tradesOk ? Math.floor(c.trades) : null;
+            const tradesWidth = tradesOk && overallTrades != null
+              ? Math.max(0, Math.min(100, (tradesValue / overallTrades) * 100))
+              : (tradesOk ? 100 : 0);
+            const tradesTxt = tradesOk ? String(tradesValue) : '—';
             const wtOk = (
               overallTrades != null &&
               c.trades != null &&
@@ -1333,13 +1346,14 @@
             const wtPct = wtOk ? Math.max(0, Math.min(100, (c.trades / overallTrades) * 100)) : null;
             const wtFillPct = wtOk ? Math.max(0, Math.min(100, (wtPct / 10) * 100)) : null;
             const wtTxt = wtOk ? wtPct.toFixed(1) + '%' : '—';
+            const tradesLabel = escapeHtml(dict.metrics_trades || 'trades');
             const wtLabel = escapeHtml(dict.metrics_weight || 'weight');
             const shLabel = escapeHtml(dict.metrics_sharpe_ratio || 'sharpe ratio');
             const volLabel = escapeHtml(dict.metrics_volatility || 'volatility');
             const winLabel = escapeHtml(dict.metrics_win_rate || 'win rate');
-            const sideMixLabel = escapeHtml(dict.metrics_side_mix || 'side');
-            const bestLabel = escapeHtml(dict.metrics_best || 'best');
-            const worstLabel = escapeHtml(dict.metrics_worst || 'worst');
+            const sideMixLabel = escapeHtml(dict.metrics_side_mix || 'direction');
+            const bestLabel = escapeHtml(dict.metrics_best || 'best trade');
+            const worstLabel = escapeHtml(dict.metrics_worst || 'worst trade');
             const avgWinLabel = escapeHtml(dict.metrics_avg_win || 'avg win');
             const avgLossLabel = escapeHtml(dict.metrics_avg_loss || 'avg loss');
             const fmtPct = (v) => (v != null && isFinite(v)) ? v.toFixed(1) + '%' : '—';
@@ -1393,6 +1407,9 @@
             const winBar = winOk
               ? '<div class="metric-bar" title="' + winTxt + '"><div class="metric-bar-fill" style="width:' + winPct + '%;"></div></div><span class="metric-badge">' + winTxt + '</span>'
               : '<div class="metric-bar"><div class="metric-bar-fill" style="width:0%;"></div></div><span class="metric-badge">—</span>';
+            const tradesBar = tradesOk
+              ? '<div class="metric-bar" title="' + tradesTxt + '"><div class="metric-bar-fill" style="width:' + tradesWidth + '%;"></div></div><span class="metric-badge">' + tradesTxt + '</span>'
+              : '<div class="metric-bar"><div class="metric-bar-fill" style="width:0%;"></div></div><span class="metric-badge">—</span>';
             const wtBar = wtOk
               ? '<div class="metric-bar" title="' + wtTxt + '"><div class="metric-bar-fill" style="width:' + wtFillPct + '%;"></div></div><span class="metric-badge">' + wtTxt + '</span>'
               : '<div class="metric-bar"><div class="metric-bar-fill" style="width:0%;"></div></div><span class="metric-badge">—</span>';
@@ -1417,17 +1434,62 @@
               (hasMultipleCards && c.title ? '<div class="benchmark-since">' + safeTitle + '</div>' : '') +
                 '<div class="metric-card">' +
                   (showTitle ? '<span class="metric-title">' + safeTitle + '</span>' : '') +
-                '<div class="metric-line chart-line"><span class="metric-label">' + wtLabel + '</span>' + wtBar + '</div>' +
+                '<div class="metric-line chart-line"><span class="metric-label">' + tradesLabel + '</span>' + tradesBar + '</div>' +
                 '<div class="metric-line chart-line"><span class="metric-label">' + winLabel + '</span>' + winBar + '</div>' +
+                (shOk ? ('<div class="metric-line chart-line"><span class="metric-label">' + shLabel + '</span><div class="metric-bar metric-bar-' + shCls + '" title="' + shTxt + '"><div class="metric-bar-fill" style="width:' + shWidth + '%;"></div></div><span class="metric-badge">' + shTxt + '</span></div>') : '') +
+                (volOk ? ('<div class="metric-line chart-line"><span class="metric-label">' + volLabel + '</span>' + volBar + '</div>') : '') +
                 '<div class="metric-line chart-line"><span class="metric-label">' + sideMixLabel + '</span>' + mixPie + '</div>' +
                 makePairBars(c.retBest, c.retWorst, bestLabel, worstLabel) +
                 makePairBars(c.retAvgWin, c.retAvgLoss, avgWinLabel, avgLossLabel) +
-                (volOk ? ('<div class="metric-line chart-line"><span class="metric-label">' + volLabel + '</span>' + volBar + '</div>') : '') +
-                (shOk ? ('<div class="metric-line chart-line"><span class="metric-label">' + shLabel + '</span><div class="metric-bar metric-bar-' + shCls + '" title="' + shTxt + '"><div class="metric-bar-fill" style="width:' + shWidth + '%;"></div></div><span class="metric-badge">' + shTxt + '</span></div>') : '') +
+                (!isOverallOnly ? '<div class="metric-line chart-line"><span class="metric-label">' + wtLabel + '</span>' + wtBar + '</div>' : '') +
               '</div>'
             );
           }).join('');
           host.style.display = '';
+        }
+
+        function benchmarkDigitTokens(valueText) {
+          const text = String(valueText || '');
+          const decimalIndex = text.indexOf('.');
+          const numberEnd = text.endsWith('%') ? text.length - 1 : text.length;
+          const integerEnd = decimalIndex === -1 ? numberEnd : decimalIndex;
+          let integerCount = 0;
+          for (let i = 0; i < integerEnd; i += 1) {
+            if (text[i] >= '0' && text[i] <= '9') integerCount += 1;
+          }
+          let integerSeen = 0;
+          let fractionSeen = 0;
+          return Array.from(text).map(function (character, index) {
+            let place = null;
+            const isDigit = character >= '0' && character <= '9';
+            if (isDigit && index < integerEnd) {
+              place = 'integer:' + String(integerCount - integerSeen - 1);
+              integerSeen += 1;
+            } else if (isDigit && decimalIndex !== -1 && index > decimalIndex && index < numberEnd) {
+              place = 'fraction:' + String(fractionSeen);
+              fractionSeen += 1;
+            }
+            return { character: character, place: place };
+          });
+        }
+
+        function benchmarkValueMarkup(benchmarkKey, valueText) {
+          const key = String(benchmarkKey || '');
+          const text = String(valueText || '');
+          const hasPrevious = Object.prototype.hasOwnProperty.call(benchmarkRenderedValues, key);
+          const previousDigits = Object.create(null);
+          if (hasPrevious) {
+            benchmarkDigitTokens(benchmarkRenderedValues[key]).forEach(function (token) {
+              if (token.place !== null) previousDigits[token.place] = token.character;
+            });
+          }
+          const markup = benchmarkDigitTokens(text).map(function (token) {
+            if (token.place === null) return escapeHtml(token.character);
+            const changed = hasPrevious && previousDigits[token.place] !== token.character;
+            return '<span class="benchmark-digit' + (changed ? ' is-changed' : '') + '">' + token.character + '</span>';
+          }).join('');
+          benchmarkRenderedValues[key] = text;
+          return markup;
         }
 
         function renderBenchmarkComparison() {
@@ -1444,17 +1506,38 @@
             return escapeHtml(head + tail);
           };
           const benchmarkLabelMap = {
+            en: {
+              'usa tech (nasdaq&nbsp;100)': 'usa (nasdaq&nbsp;100)',
+              'usa small caps (russell&nbsp;2000)': 'usa (russell&nbsp;2000)',
+              'brazil (msci brazil)': 'brazil (msci)',
+            },
             de: {
               'silver': 'silber',
+              'oil (wti)': 'öl (wti)',
+              'us dollar (dxy)': 'us-dollar (dxy)',
+              'usa tech (nasdaq&nbsp;100)': 'usa (nasdaq&nbsp;100)',
+              'usa small caps (russell&nbsp;2000)': 'usa (russell&nbsp;2000)',
               'germany (dax)': 'deutschland (dax)',
               'uk (ftse 100)': 'uk (ftse 100)',
               'switzerland (smi)': 'schweiz (smi)',
               'australia (asx 200)': 'australien (asx 200)',
-              'brazil (msci brazil)': 'brasilien (msci brazil)',
+              'brazil (msci brazil)': 'brasilien (msci)',
               'europe (stoxx&nbsp;50)': 'europa (stoxx&nbsp;50)',
+              'france (cac&nbsp;40)': 'frankreich (cac&nbsp;40)',
+              'netherlands (aex)': 'niederlande (aex)',
+              'spain (ibex&nbsp;35)': 'spanien (ibex&nbsp;35)',
+              'italy (mib)': 'italien (mib)',
               'japan (nikkei&nbsp;225)': 'japan (nikkei&nbsp;225)',
               'china (a50)': 'china (a50)',
+              'hong kong (hsi)': 'hongkong (hsi)',
+              'india (nifty&nbsp;50)': 'indien (nifty&nbsp;50)',
+              'mexico (msci)': 'mexiko (msci)',
+              's. africa (msci)': 'südafrika (msci)',
+              'singapore (sg25)': 'singapur (sg25)',
               'world (msci&nbsp;acwi)': 'welt (msci&nbsp;acwi)',
+              'world ex-us (acwx)': 'welt ex-usa (acwx)',
+              'emerging (msci)': 'schwellenländer',
+              'infrastructure': 'infrastruktur',
             },
           };
           const items = Array.isArray(injectedBenchmarkRanking) ? injectedBenchmarkRanking.slice() : [];
@@ -1477,28 +1560,33 @@
             return;
           }
           const rows = items.map((it) => {
-            const rawLabel = String(it.label || it.key || '');
+            const catalogLabel = BENCHMARK_LABELS[String(it.key || it.epic || '').toUpperCase()];
+            const rawLabel = String(catalogLabel || it.label || it.key || '');
             const labelKey = rawLabel.toLowerCase();
             const localizedLabel = lockBenchmarkLabelWrap((benchmarkLabelMap[currentLang] && benchmarkLabelMap[currentLang][labelKey]) || rawLabel || labelKey);
             const v = (typeof it.pct === 'number' && isFinite(it.pct)) ? it.pct : 0;
             const width = Math.max(3, Math.min(100, (Math.abs(v) / maxAbs) * 100));
             const cls = v >= 0 ? 'pos' : 'neg';
             const txt = v.toFixed(2) + '%';
-            const isSystem = (labelKey === systemBenchmarkKey);
-            const labelCls = isSystem ? 'metric-label metric-label-em' : 'metric-label';
-            const badgeCls = isSystem ? 'metric-badge metric-badge-em' : 'metric-badge';
+            const benchmarkKey = String(it.key || rawLabel || labelKey).toUpperCase();
+            const valueMarkup = benchmarkValueMarkup(benchmarkKey, txt);
+            const isDax = (labelKey === 'daxsnack');
+            const labelCls = isDax ? 'metric-label metric-label-em' : 'metric-label';
+            const badgeCls = isDax ? 'metric-badge metric-badge-em' : 'metric-badge';
             return (
               '<div class="metric-line chart-line">' +
-                '<span class="' + labelCls + '">' + localizedLabel + '</span>' +
+                '<span class="' + labelCls + '" title="' + localizedLabel + '">' + localizedLabel + '</span>' +
                 '<div class="metric-bar metric-bar-' + cls + '" title="' + txt + '">' +
                   '<div class="metric-bar-fill" style="width:' + width + '%;"></div>' +
                 '</div>' +
-                '<span class="' + badgeCls + '">' + txt + '</span>' +
+                '<span class="' + badgeCls + '" aria-label="' + escapeHtml(txt) + '">' +
+                  '<span class="benchmark-value-digits" aria-hidden="true">' + valueMarkup + '</span>' +
+                '</span>' +
               '</div>'
             );
           }).join('');
           const benchTitle = dict.benchmark_title || 'product comparison';
-          const benchSince = dict.benchmark_since || 'performance since configured start';
+          const benchSince = dict.benchmark_since || 'performance since sept. 2025';
           host.innerHTML = (
             '<h2 class="setup-metrics-title">' + escapeHtml(benchTitle) + '</h2>' +
             '<div class="benchmark-since">' + escapeHtml(benchSince) + '</div>' +
@@ -1594,11 +1682,12 @@
               if (!it || typeof it !== 'object') return;
               const keyRaw = String(it.key || it.epic || '').toUpperCase();
               if (!BENCHMARK_LABELS[keyRaw]) return;
+              if (it.pct == null) return;
               const pct = Number(it.pct);
               if (!isFinite(pct)) return;
               const label = BENCHMARK_LABELS[keyRaw];
               out.push({
-                key: (keyRaw === systemBenchmarkKey.toUpperCase()) ? systemBenchmarkKey : keyRaw,
+                key: (keyRaw === 'DAXSNACK') ? 'daxsnack' : keyRaw,
                 label: label,
                 pct: pct,
               });
@@ -1642,6 +1731,43 @@
           }
         }
 
+        function tradeCardFlashClass(side) {
+          const normalizedSide = String(side || '').trim().toLowerCase();
+          if (normalizedSide !== 'long' && normalizedSide !== 'short') return 'money-flash-box';
+          return 'money-flash-box trade-card-flash trade-side-' + normalizedSide;
+        }
+
+        function tradeValueMarkup(valueText, previousValueText) {
+          const text = String(valueText || '');
+          const hasPrevious = typeof previousValueText === 'string';
+          const previousDigits = Object.create(null);
+          if (hasPrevious) {
+            benchmarkDigitTokens(previousValueText).forEach(function (token) {
+              if (token.place !== null) previousDigits[token.place] = token.character;
+            });
+          }
+          const digits = benchmarkDigitTokens(text).map(function (token) {
+            if (token.place === null) return escapeHtml(token.character);
+            const changed = hasPrevious && previousDigits[token.place] !== token.character;
+            return '<span class="trade-digit' + (changed ? ' is-changed' : '') + '">' + token.character + '</span>';
+          }).join('');
+          return '<span class="trade-value" aria-label="' + escapeHtml(text) + '">' +
+            '<span class="trade-value-digits" aria-hidden="true">' + digits + '</span></span>';
+        }
+
+        function updateRunningMetricValue(host, html) {
+          const next = document.createElement('span');
+          next.innerHTML = html;
+          // Unchanged rounded values must not restart or interrupt a highlight.
+          if (host.textContent === next.textContent) return;
+          const previous = host.querySelector('.trade-value-digits');
+          const value = next.querySelector('.trade-value');
+          if (previous && value) {
+            value.outerHTML = tradeValueMarkup(value.textContent, previous.textContent);
+          }
+          host.replaceChildren(...next.childNodes);
+        }
+
         function computeRunningRetInlineHtml(it, side) {
           let retInline = '';
           try {
@@ -1661,7 +1787,8 @@
                 else if (side === 'short') { tri = '▼&nbsp;'; cls = 'return-neg'; }
               }
               const pct = Math.abs(movePct).toFixed(2) + '\u00A0%';
-              const valueHtml = cls ? ('<span class="' + cls + '">' + tri + sgn + pct + '</span>') : (tri + sgn + pct);
+              const digits = tradeValueMarkup(pct);
+              const valueHtml = cls ? ('<span class="' + cls + '">' + tri + sgn + digits + '</span>') : (tri + sgn + digits);
               retInline = '&nbsp;' + valueHtml;
             }
           } catch (_) {}
@@ -1715,8 +1842,9 @@
               const c2 = profitPct > 0 ? 'return-pos' : (profitPct < 0 ? 'return-neg' : '');
               const p2 = Math.abs(profitPct).toFixed(2) + '\u00A0%';
               // Do not show triangle next to profit label
-              const v2 = c2 ? ('<span class="' + c2 + '">' + s2 + p2 + '</span>') : (s2 + p2);
-              profitValueHtml = (t.label_pnl || 'profit') + ':&nbsp;' + v2;
+              const digits = tradeValueMarkup(p2);
+              const v2 = c2 ? ('<span class="' + c2 + '">' + s2 + digits + '</span>') : (s2 + digits);
+              profitValueHtml = (t.label_pnl || 'daxsnack') + ':&nbsp;' + v2;
             }
           } catch (_) {}
           return profitValueHtml;
@@ -1743,9 +1871,9 @@
               const cardEl = cardByKey.get(key);
               if (!cardEl) return;
               const retEl = cardEl.querySelector('.running-ret-inline');
-              if (retEl) retEl.innerHTML = computeRunningRetInlineHtml(it, side) || '';
+              if (retEl) updateRunningMetricValue(retEl, computeRunningRetInlineHtml(it, side) || '');
               const profitEl = cardEl.querySelector('.running-profit-inline');
-              if (profitEl) profitEl.innerHTML = computeRunningProfitValueHtml(it, side, t) || '';
+              if (profitEl) updateRunningMetricValue(profitEl, computeRunningProfitValueHtml(it, side, t) || '');
             });
           } catch (_) {}
         }
@@ -2068,7 +2196,7 @@
                     else if (sideTxt === 'short') dirInline = '&nbsp;<span class="return-neg">▼</span>';
                   } catch (_) {}
                   const card = document.createElement('div');
-                  card.className = 'running-card money-flash-box';
+                  card.className = 'running-card ' + tradeCardFlashClass(sideTxt);
                   const mainCheckIso = setupItemIso(mainBest, (data && data.generated_at_utc) || null);
                   const dateDisplay = formatDateDisplay(date);
                   const isNew = isRecentIso(mainCheckIso, 12);
@@ -2189,8 +2317,8 @@
               tvsym = toTVSymbol(newest && newest.instrument || {});
             }
           } catch (_) {}
-          // Generic example chart used only while the operator has no setup data.
-          if (!tvsym) tvsym = 'CAPITALCOM:US500';
+          // Hard fallback: Coffee Arabica
+          if (!tvsym) tvsym = 'CAPITALCOM:COFFEEARABICA';
           // Manual override from running-card control
           try {
             var manualTv = toCapitalTvSymbol(window._dax_tv_manual_symbol || null);
@@ -2200,7 +2328,7 @@
           setTopTVSymbol(tvsym);
 
           // Keep page title constant for branding/SEO
-          document.title = systemTitle;
+          document.title = 'daxsnack | one daily trade setup';
         }
 
         function renderOtherSetups(agg, best, listEl, orderCollector) {
@@ -2237,7 +2365,7 @@
             const dateDisplay = formatDateDisplay(date);
             const t = i18n[currentLang] || i18n.en;
             const div = document.createElement('div');
-            div.className = 'running-card money-flash-box';
+            div.className = 'running-card ' + tradeCardFlashClass(side);
             const setupIso = setupItemIso(it, (agg && agg.last_generated_at_utc) || null);
             const isNew = isRecentIso(setupIso, 12);
             const newLabel = (t.pill_new || 'new');
@@ -2501,16 +2629,16 @@
                 const outcomeLbl = t[outcomeKey] || t.activity_outcome_closed || 'closed';
                 if (outcomeLbl) detail = detail ? (detail + ' • ' + escapeHtml(outcomeLbl)) : escapeHtml(outcomeLbl);
               } else if (it.type === 'override_applied') {
-                title = t.activity_override_applied || 'strategy update applied';
+                title = t.activity_override_applied || 'strategy updated';
                 detail = epic;
               } else if (it.type === 'override_disabled') {
-                title = t.activity_override_disabled || 'strategy update disabled';
+                title = t.activity_override_disabled || 'strategy disabled';
                 detail = epic;
               } else if (it.type === 'gate_updated') {
-                title = t.activity_universe_updated || 'market universe refreshed';
+                title = t.activity_gate_updated || 'watchlist refreshed';
                 const enabledCount = Number.isFinite(Number(it.enabled_count)) ? Math.max(0, Number(it.enabled_count)) : 0;
                 const parts = [
-                  escapeHtml(String(enabledCount)) + ' ' + escapeHtml(t.activity_enabled_epics || 'epics enabled'),
+                  escapeHtml(String(enabledCount)) + ' ' + escapeHtml(t.activity_enabled_epics || 'active instruments'),
                 ];
                 const addedTxt = formatActivityEpicDelta(it.enabled_added, '+');
                 const removedTxt = formatActivityEpicDelta(it.enabled_removed, '-');
@@ -2553,10 +2681,8 @@
             const host = document.getElementById('activity-feed');
             if (!host) return false;
             const hasItems = host.getAttribute('data-has-items') === '1';
-            const totalVisible = Number(window._visible_running_count || 0) + Number(window._visible_closed_count || 0);
-            const shouldShow = !!(hasItems && totalVisible <= 2);
-            host.style.display = shouldShow ? '' : 'none';
-            return shouldShow;
+            host.style.display = hasItems ? '' : 'none';
+            return hasItems;
           } catch (_) {
             return false;
           }
@@ -2662,6 +2788,17 @@
           } catch (_) {
             return null;
           }
+        }
+
+        function buildTradeTimestampMarkup(label, iso, fallbackDate) {
+          const stamp = (typeof iso === 'string' && iso.trim()) ? iso.trim() : '';
+          const dateValue = stamp ? stamp.split('T')[0] : (fallbackDate || '—');
+          const dateTimeHtml = buildDateTimeMarkup(
+            formatDateDisplay(dateValue),
+            formatUtcHm(stamp),
+            'trade-card-time-value'
+          );
+          return '<span class="trade-card-time-label">' + escapeHtml(label || '') + ':</span>&nbsp;' + dateTimeHtml;
         }
 
         function setupItemIso(it, fallbackIso) {
@@ -2808,21 +2945,14 @@
               const nameHtml = withNbsp(name);
               const symbolHtml = withNbsp(symbol);
               const date = it.date || '—';
-              const dateDisplay = formatDateDisplay(date);
               const side = (it.side || '—').toString().toLowerCase();
               const sideHtml = escapeHtml(side);
               const epicForChart = inst.epic || inst.symbol || symbol || '';
               const cardKey = buildRunningCardKey(it);
               const isExpanded = (window._expandedRunningCardKey === cardKey);
               const chartContainerId = 'running_tv_' + idx + '_' + cardKey.replace(/[^a-zA-Z0-9_]+/g, '_');
-              let titleHtml = escapeHtml(dateDisplay);
-              try {
-                const timeIso = it.entry_time_utc || it.executed_at_utc || (it.raw && it.raw.entry_time_utc) || null;
-                const timeTxt = formatUtcHm(timeIso);
-                if (timeTxt) {
-                  titleHtml = buildDateTimeMarkup(dateDisplay, timeTxt, 'setup-last-check setup-last-check-inline setup-last-check-dot-inline setup-last-check-card-inline');
-                }
-              } catch (_) {}
+              const openedIso = it.entry_time_utc || it.executed_at_utc || (it.raw && it.raw.entry_time_utc) || null;
+              const openedTimestampHtml = buildTradeTimestampMarkup(t.label_opened_at || 'opened', openedIso, date);
               const entryDisplay = formatPx(it.entry);
               let stopDisplay = formatPx(it.stop);
               const initialStopNum = (() => {
@@ -2917,7 +3047,7 @@
               }
             } catch (_) {}
             const div = document.createElement('div');
-            div.className = 'running-card running-trade-card money-flash-box' + (isExpanded ? ' is-expanded' : '');
+            div.className = 'running-card running-trade-card ' + tradeCardFlashClass(side) + (isExpanded ? ' is-expanded' : '');
             if (cardKey) div.setAttribute('data-running-card-key', cardKey);
             // Append size and risk to the same details row (inline, with separators)
             let rs = '';
@@ -2947,14 +3077,12 @@
             var topChartLbl = (t.running_main_chart_tip || (currentLang === 'de' ? 'dieses Instrument im oberen Chart anzeigen' : 'show this instrument in top chart'));
             var topChartLblHtml = escapeHtml(topChartLbl);
             var topChartBtn = '<button type="button" class="running-main-chart-btn" aria-label="' + topChartLblHtml + '" title="' + topChartLblHtml + '"><svg class="running-main-chart-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M7 14l3-3 2 2 5-5"/></svg></button>';
-            var rightControls = pillWrap ? ('<div class="running-hdr-controls">' + pillWrap + '</div>') : '';
+            var rightControls = pillWrap ? ('<div class="trade-card-status-row">' + pillWrap + '</div>') : '';
             var chartHtml = '<div class="running-chart-wrap"><div id="' + chartContainerId + '" class="running-tv-chart"></div></div>';
             var profitLine = '<div class="running-meta return-line"><span class="return-left">' + expandBtn + topChartBtn + '</span><span class="return-right"><span class="running-profit-inline">' + (profitValueHtml || '') + '</span></span></div>';
             div.innerHTML = (
-                '<div class="running-hdr">'
-                + '<p class="running-title">' + titleHtml + '</p>'
+                '<div class="trade-card-time trade-card-time-opened">' + openedTimestampHtml + '</div>'
                 + rightControls
-                + '</div>'
                 + '<div class="running-meta">'
                   + '<span class="nocaps inst-strong">' + nameHtml + '</span>' + ' (' + '<span class="nocaps">' + symbolHtml + '</span>' + ')' + '<span class="running-ret-inline">' + (retInline || '') + '</span>'
                 + '</div>'
@@ -3046,6 +3174,18 @@
           }
         }
 
+        function closedTradeProfitPct(it) {
+          if (!it || typeof it !== 'object') return null;
+          const pnlPctR = (typeof it.pnl_pct_r === 'number' && Number.isFinite(it.pnl_pct_r)) ? it.pnl_pct_r : null;
+          const pnlPctEquity = (typeof it.pnl_pct_equity === 'number' && Number.isFinite(it.pnl_pct_equity)) ? it.pnl_pct_equity : null;
+          return pnlPctR != null ? pnlPctR : pnlPctEquity;
+        }
+
+        function isProfitableClosedTrade(it) {
+          const profitPct = closedTradeProfitPct(it);
+          return profitPct != null && profitPct > 0;
+        }
+
         async function loadClosed() {
           try {
             closedPanelLoaded = false;
@@ -3053,7 +3193,8 @@
             const boxEl = document.querySelector('.running-box');
             if (!listEl || !boxEl) return;
             listEl.innerHTML = '';
-            const items = (injectedClosed && Array.isArray(injectedClosed.items)) ? injectedClosed.items : [];
+            const allClosedItems = (injectedClosed && Array.isArray(injectedClosed.items)) ? injectedClosed.items : [];
+            const items = allClosedItems.filter(isProfitableClosedTrade);
             window._has_closed = items.length > 0;
             window._visible_closed_count = items.length;
             if (!window._has_closed) {
@@ -3091,15 +3232,10 @@
               }
               const qty = (typeof it.qty === 'number') ? it.qty : (typeof it.size === 'number' ? it.size : null);
               const date = (it.closed_at_utc ? String(it.closed_at_utc).split('T')[0] : (it.date || '—'));
-              const dateDisplay = formatDateDisplay(date);
               const closedIso = (it.closed_at_utc ? String(it.closed_at_utc) : null);
-              let titleHtml = escapeHtml(dateDisplay);
-              try {
-                const timeTxt = formatUtcHm(closedIso);
-                if (timeTxt) {
-                  titleHtml = buildDateTimeMarkup(dateDisplay, timeTxt, 'setup-last-check setup-last-check-inline setup-last-check-dot-inline setup-last-check-card-inline');
-                }
-              } catch (_) {}
+              const openedIso = it.entry_time_utc || it.executed_at_utc || (it.raw && it.raw.entry_time_utc) || null;
+              const openedTimestampHtml = buildTradeTimestampMarkup(t.label_opened_at || 'opened', openedIso, null);
+              const closedTimestampHtml = buildTradeTimestampMarkup(t.label_closed_at || 'closed', closedIso, date);
               const reason = (String(it.reason || '')).toLowerCase();
               // compute price change pct (instrument move), independent of side
               let chgPct = null;
@@ -3144,31 +3280,28 @@
               // Separate profit line: compute realized PnL in account currency when available
               let profitLine = '';
               try {
-                const pnlPctR = (typeof it.pnl_pct_r === 'number' && Number.isFinite(it.pnl_pct_r)) ? it.pnl_pct_r : null;
-                const pnlPctEquity = (typeof it.pnl_pct_equity === 'number' && Number.isFinite(it.pnl_pct_equity)) ? it.pnl_pct_equity : null;
-                const profitPct = (pnlPctR != null) ? pnlPctR : pnlPctEquity;
+                const profitPct = closedTradeProfitPct(it);
                 if (profitPct != null && Number.isFinite(profitPct)) {
                   const s2 = profitPct > 0 ? '+' : (profitPct < 0 ? '-' : '');
                   const c2 = profitPct > 0 ? 'return-pos' : (profitPct < 0 ? 'return-neg' : '');
                   const p2 = Math.abs(profitPct).toFixed(1) + '\u00A0%';
                   // Do not show triangle next to profit label
                   const v2 = c2 ? ('<span class="' + c2 + '">' + s2 + p2 + '</span>') : (s2 + p2);
-                  profitLine = '<div class="running-meta return-line"><span class="return-right">' + (t.label_pnl || 'profit') + ':&nbsp;' + v2 + '</span></div>';
+                  profitLine = '<div class="running-meta return-line"><span class="return-right">' + (t.label_pnl || 'daxsnack') + ':&nbsp;' + v2 + '</span></div>';
                 }
               } catch (_) {}
               const div = document.createElement('div');
-              div.className = 'running-card money-flash-box';
+              div.className = 'running-card ' + tradeCardFlashClass(side);
               var pillWrap = pill ? ('<div class="pill-wrap">' + pill + '</div>') : '';
               div.innerHTML = (
-                '<div class="running-hdr">'
-                + '<p class="running-title">' + titleHtml + '</p>'
-                + pillWrap
-                + '</div>'
+                '<div class="trade-card-time trade-card-time-opened">' + openedTimestampHtml + '</div>'
+                + '<div class="trade-card-status-row">' + pillWrap + '</div>'
                   + '<div class="running-meta">'
                   + '<span class="nocaps inst-strong">' + nameHtml + '</span>' + ' (' + '<span class="nocaps">' + symbolHtml + '</span>' + ')' + (profitInline || '')
                 + '</div>'
                 + '<div class="running-meta">' + '<span class="side-strong">' + sideHtml + '</span>' + ' • ' + escapeHtml(t.label_entry || 'entry') + ':&nbsp;' + entryDisplay + ' • ' + escapeHtml(t.label_close || 'close') + ':&nbsp;' + closeDisplay + (sizeSuffix || '') + '</div>'
                 + (profitLine || '')
+                + '<div class="trade-card-time trade-card-time-closed">' + closedTimestampHtml + '</div>'
               );
               listEl.appendChild(div);
               observeMoneyFlashBoxes(div);
@@ -3279,21 +3412,21 @@
 
         function markIntroBrandReady() {
           try {
-            if (window._public_intro_brand_ready === true) return;
-            window._public_intro_brand_ready = true;
-            window.dispatchEvent(new Event('public:intro-brand-ready'));
+            if (window._dax_intro_brand_ready === true) return;
+            window._dax_intro_brand_ready = true;
+            window.dispatchEvent(new Event('dax:intro-brand-ready'));
           } catch (_) {}
         }
 
         function onIntroBrandReady(fn) {
           if (typeof fn !== 'function') return;
           try {
-            if (window._public_intro_brand_ready === true) {
+            if (window._dax_intro_brand_ready === true) {
               fn();
               return;
             }
           } catch (_) {}
-          window.addEventListener('public:intro-brand-ready', function () {
+          window.addEventListener('dax:intro-brand-ready', function () {
             try { fn(); } catch (_) {}
           }, { once: true });
         }
@@ -3407,8 +3540,12 @@
 
         // ——— Impressum modal
         function getCookie(name) {
-          const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
-          return v ? v.pop() : '';
+          const prefix = name + '=';
+          for (const pair of document.cookie.split(';')) {
+            const item = pair.trim();
+            if (item.startsWith(prefix)) return item.slice(prefix.length);
+          }
+          return '';
         }
 
         function fetchFormTokens() {

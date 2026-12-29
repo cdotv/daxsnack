@@ -1,6 +1,19 @@
 daxsnack
 Copyright 2026 Christopher Vogt
+https://daxsnack.com
 
-This distribution contains a reusable public web application. Project-specific
-strategies, backtests, data, production configuration, and private operational
-material are not part of this distribution.
+Project source is distributed under Apache License 2.0. Retain this notice.
+Third-party software, fonts, artwork and marks remain subject to their own terms.
+
+Hubot Sans and IBM Plex Mono include their respective notices under
+static/fonts/HubotSans/OFL.txt and static/fonts/IBMPlexMono/LICENSE.txt.
+Tux by Larry Ewing, created with GIMP. https://isc.tamu.edu/~lewing/linux/
+Python logo and trademarks are associated with the Python Software Foundation.
+https://www.python.org/community/logos/
+HTML5 badge by W3C, CC BY 3.0. https://www.w3.org/html/logo/
+JavaScript community logo by Chris Williams. https://github.com/voodootikigod/logo.js
+Linux is a trademark of Linus Torvalds. JavaScript is a trademark of Oracle.
+TradingView and Capital.com are external services. Use of their services
+and any acquired data is subject to the applicable provider terms.
+Dependencies are installed separately. Retain their license files when
+redistributing installed software, including binary distributions.

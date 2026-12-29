@@ -1,0 +1,115 @@
+{
+  "generated_at_utc": "2026-04-07T22:04:31.434585+00:00",
+  "payload": {
+    "setup_payload": {
+      "generated_at_utc": "2025-10-16T00:00:00Z",
+      "best": {
+        "strategy": "Volume Second Entry",
+        "side": "long",
+        "entry": 48036.9,
+        "stop": 46918.0,
+        "instrument": {
+          "epic": "J225",
+          "symbol": "J225",
+          "name": "Japan 225"
+        },
+        "raw": {
+          "risk_pct": 0.01
+        }
+      }
+    },
+    "day_setups_payload": null,
+    "acct_equity": null,
+    "acct_delta_eur": null,
+    "acct_delta_pct": null,
+    "acct_total_delta_eur": null,
+    "acct_total_delta_pct": null,
+    "est_annual_return_pct": null,
+    "benchmark_ranking": [
+      {
+        "key": "SILVER",
+        "label": "silver",
+        "pct": 80.89218965178043
+      },
+      {
+        "key": "GOLD",
+        "label": "gold",
+        "pct": 36.04813584263591
+      },
+      {
+        "key": "EWZ",
+        "label": "Brazil (MSCI Brazil)",
+        "pct": 32.92766540966747
+      },
+      {
+        "key": "J225",
+        "label": "japan (nikkei&nbsp;225)",
+        "pct": 28.44691734297291
+      },
+      {
+        "key": "UK100",
+        "label": "UK (FTSE 100)",
+        "pct": 13.918815975623033
+      },
+      {
+        "key": "EU50",
+        "label": "europe (stoxx&nbsp;50)",
+        "pct": 7.459398917304472
+      },
+      {
+        "key": "SW20",
+        "label": "Switzerland (SMI)",
+        "pct": 6.242077410620883
+      },
+      {
+        "key": "ACWI",
+        "label": "world (msci&nbsp;acwi)",
+        "pct": 5.822937474088863
+      },
+      {
+        "key": "US500",
+        "label": "usa (s&p&nbsp;500)",
+        "pct": 3.263520576052037
+      },
+      {
+        "key": "AU200",
+        "label": "Australia (ASX 200)",
+        "pct": -1.826086468087007
+      },
+      {
+        "key": "DE40",
+        "label": "Germany (DAX)",
+        "pct": -2.2895802436220136
+      },
+      {
+        "key": "CN50",
+        "label": "China (A50)",
+        "pct": -2.343014656447495
+      },
+      {
+        "key": "BRKB",
+        "label": "Warren Buffett (BRK)",
+        "pct": -4.284872043408317
+      },
+      {
+        "key": "BTCUSD",
+        "label": "bitcoin",
+        "pct": -35.8587021241638
+      }
+    ],
+    "capital_check": null,
+    "running_items": [],
+    "closed_items": [],
+    "public_activity": {
+      "items": [
+        {
+          "type": "gate_updated",
+          "ts": "2026-04-03T14:26:05.180727+00:00",
+          "enabled_count": 4
+        }
+      ]
+    },
+    "version_number": null,
+    "instrument_stats": null
+  }
+}

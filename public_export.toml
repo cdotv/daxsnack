@@ -1,0 +1,1510 @@
+schema_version = 6
+
+[policy]
+default = "tracked-source"
+git_history = "exclude"
+unlisted_files = "classify"
+symlinks = "exclude"
+binary_files = "sha256-pinned"
+max_file_size_bytes = 4194304
+approved_path_updates = "rescan"
+
+[[public_file]]
+path = "PUBLIC_RELEASE_BOUNDARY.md"
+target = "PUBLIC_RELEASE_BOUNDARY.md"
+
+[[public_file]]
+path = "backtest_all.py"
+target = "backtest_all.py"
+
+[[public_file]]
+path = "config/__init__.py"
+target = "config/__init__.py"
+
+[[public_file]]
+path = "config/urls.py"
+target = "config/urls.py"
+
+[[public_file]]
+path = "config/wsgi.py"
+target = "config/wsgi.py"
+
+[[public_file]]
+path = "core/__init__.py"
+target = "core/__init__.py"
+
+[[public_file]]
+path = "core/benchmark_catalog.py"
+target = "core/benchmark_catalog.py"
+
+[[public_file]]
+path = "core/broker_trade_service.py"
+target = "core/broker_trade_service.py"
+
+[[public_file]]
+path = "core/capital_account.py"
+target = "core/capital_account.py"
+
+[[public_file]]
+path = "core/capital_auth.py"
+target = "core/capital_auth.py"
+
+[[public_file]]
+path = "core/capital_stream.py"
+target = "core/capital_stream.py"
+
+[[public_file]]
+path = "core/execution_quotes.py"
+target = "core/execution_quotes.py"
+
+[[public_file]]
+path = "core/file_security.py"
+target = "core/file_security.py"
+
+[[public_file]]
+path = "core/live_mirror_state.py"
+target = "core/live_mirror_state.py"
+
+[[public_file]]
+path = "core/mail_delivery.py"
+target = "core/mail_delivery.py"
+
+[[public_file]]
+path = "core/management/commands/account_snapshot.py"
+target = "core/management/commands/account_snapshot.py"
+
+[[public_file]]
+path = "core/management/commands/auto_execute_setup.py"
+target = "core/management/commands/auto_execute_setup.py"
+
+[[public_file]]
+path = "core/management/commands/build_home_payload.py"
+target = "core/management/commands/build_home_payload.py"
+
+[[public_file]]
+path = "core/management/commands/close_position.py"
+target = "core/management/commands/close_position.py"
+
+[[public_file]]
+path = "core/management/commands/daily_trade.py"
+target = "core/management/commands/daily_trade.py"
+
+[[public_file]]
+path = "core/management/commands/execute_setup.py"
+target = "core/management/commands/execute_setup.py"
+
+[[public_file]]
+path = "core/management/commands/fetch_candles.py"
+target = "core/management/commands/fetch_candles.py"
+
+[[public_file]]
+path = "core/management/commands/monitor_vse_exits.py"
+target = "core/management/commands/monitor_vse_exits.py"
+
+[[public_file]]
+path = "core/management/commands/place_extreme_stop.py"
+target = "core/management/commands/place_extreme_stop.py"
+
+[[public_file]]
+path = "core/management/commands/setup_of_the_day.py"
+target = "core/management/commands/setup_of_the_day.py"
+
+[[public_file]]
+path = "core/management/commands/stream_benchmarks.py"
+target = "core/management/commands/stream_benchmarks.py"
+
+[[public_file]]
+path = "core/management/commands/stream_open_trades.py"
+target = "core/management/commands/stream_open_trades.py"
+
+[[public_file]]
+path = "core/management/commands/stream_vse_entries.py"
+target = "core/management/commands/stream_vse_entries.py"
+
+[[public_file]]
+path = "core/management/commands/stream_vse_stops.py"
+target = "core/management/commands/stream_vse_stops.py"
+
+[[public_file]]
+path = "core/management/commands/stream_vse_trail_touch.py"
+target = "core/management/commands/stream_vse_trail_touch.py"
+
+[[public_file]]
+path = "core/management/commands/update_epics.py"
+target = "core/management/commands/update_epics.py"
+
+[[public_file]]
+path = "core/management/commands/update_stop.py"
+target = "core/management/commands/update_stop.py"
+
+[[public_file]]
+path = "core/management/commands/update_version.py"
+target = "core/management/commands/update_version.py"
+
+[[public_file]]
+path = "core/management/commands/vse_exit_color_test.py"
+target = "core/management/commands/vse_exit_color_test.py"
+
+[[public_file]]
+path = "core/management/commands/vse_gslo_compat.py"
+target = "core/management/commands/vse_gslo_compat.py"
+
+[[public_file]]
+path = "core/metrics.py"
+target = "core/metrics.py"
+
+[[public_file]]
+path = "core/middleware.py"
+target = "core/middleware.py"
+
+[[public_file]]
+path = "core/migrations/0001_initial.py"
+target = "core/migrations/0001_initial.py"
+
+[[public_file]]
+path = "core/migrations/0002_alter_quote_id.py"
+target = "core/migrations/0002_alter_quote_id.py"
+
+[[public_file]]
+path = "core/migrations/0002_subscription.py"
+target = "core/migrations/0002_subscription.py"
+
+[[public_file]]
+path = "core/migrations/0003_alter_quote_id.py"
+target = "core/migrations/0003_alter_quote_id.py"
+
+[[public_file]]
+path = "core/migrations/0004_quote_text.py"
+target = "core/migrations/0004_quote_text.py"
+
+[[public_file]]
+path = "core/migrations/0005_alter_quote_text.py"
+target = "core/migrations/0005_alter_quote_text.py"
+
+[[public_file]]
+path = "core/migrations/0006_merge_0002_subscription_0005_alter_quote_text.py"
+target = "core/migrations/0006_merge_0002_subscription_0005_alter_quote_text.py"
+
+[[public_file]]
+path = "core/migrations/0007_alter_subscription_id.py"
+target = "core/migrations/0007_alter_subscription_id.py"
+
+[[public_file]]
+path = "core/migrations/0008_add_subscription_language_if_missing.py"
+target = "core/migrations/0008_add_subscription_language_if_missing.py"
+
+[[public_file]]
+path = "core/migrations/__init__.py"
+target = "core/migrations/__init__.py"
+
+[[public_file]]
+path = "core/models.py"
+target = "core/models.py"
+
+[[public_file]]
+path = "core/privacy.py"
+target = "core/privacy.py"
+
+[[public_file]]
+path = "core/ratelimit.py"
+target = "core/ratelimit.py"
+
+[[public_file]]
+path = "core/redis_cache.py"
+target = "core/redis_cache.py"
+
+[[public_file]]
+path = "core/runtime_limits.py"
+target = "core/runtime_limits.py"
+
+[[public_file]]
+path = "core/site_profile.py"
+target = "core/site_profile.py"
+
+[[public_file]]
+path = "core/strategies/__init__.py"
+target = "core/strategies/__init__.py"
+
+[[public_file]]
+path = "core/strategies/atr_no_timer.py"
+target = "core/strategies/atr_no_timer.py"
+
+[[public_file]]
+path = "core/strategies/base.py"
+target = "core/strategies/base.py"
+
+[[public_file]]
+path = "core/strategies/entry_signals.py"
+target = "core/strategies/entry_signals.py"
+
+[[public_file]]
+path = "core/strategies/entry_signals_atr.py"
+target = "core/strategies/entry_signals_atr.py"
+
+[[public_file]]
+path = "core/strategies/entry_signals_rsi.py"
+target = "core/strategies/entry_signals_rsi.py"
+
+[[public_file]]
+path = "core/strategies/multi_day_atr.py"
+target = "core/strategies/multi_day_atr.py"
+
+[[public_file]]
+path = "core/strategies/multi_day_hold.py"
+target = "core/strategies/multi_day_hold.py"
+
+[[public_file]]
+path = "core/strategies/one_day_hold.py"
+target = "core/strategies/one_day_hold.py"
+
+[[public_file]]
+path = "core/strategies/volume_second_entry.py"
+target = "core/strategies/volume_second_entry.py"
+
+[[public_file]]
+path = "core/strategies/vse_deterministic_filters.py"
+target = "core/strategies/vse_deterministic_filters.py"
+
+[[public_file]]
+path = "core/strategies/wireups.py"
+target = "core/strategies/wireups.py"
+
+[[public_file]]
+path = "core/subscription_tokens.py"
+target = "core/subscription_tokens.py"
+
+[[public_file]]
+path = "core/urls.py"
+target = "core/urls.py"
+
+[[public_file]]
+path = "core/views.py"
+target = "core/views.py"
+
+[[public_file]]
+path = "core/vse_live_evaluator.py"
+target = "core/vse_live_evaluator.py"
+
+[[public_file]]
+path = "current_crontab_ds.txt"
+target = "current_crontab_ds.txt"
+
+[[public_file]]
+path = "current_crontab_ds2.txt"
+target = "current_crontab_ds2.txt"
+
+[[public_file]]
+path = "data/gslo_min_stop.json"
+target = "data/gslo_min_stop.json"
+
+[[public_file]]
+path = "data/instrument_gate.json"
+target = "data/instrument_gate.json"
+
+[[public_file]]
+path = "data/instrument_gate_history.jsonl"
+target = "data/instrument_gate_history.jsonl"
+
+[[public_file]]
+path = "data/manual_instruments.json"
+target = "data/manual_instruments.json"
+
+[[public_file]]
+path = "data/model_acceptance.json"
+target = "data/model_acceptance.json"
+
+[[public_file]]
+path = "data/override_events.jsonl"
+target = "data/override_events.jsonl"
+
+[[public_file]]
+path = "data/overrides_custom.json"
+target = "data/overrides_custom.json"
+
+[[public_file]]
+path = "data/strategy_history.json"
+target = "data/strategy_history.json"
+
+[[public_file]]
+path = "data/strategy_history.jsonl"
+target = "data/strategy_history.jsonl"
+
+[[public_file]]
+path = "data/vse_best_runs.json"
+target = "data/vse_best_runs.json"
+
+[[public_file]]
+path = "data/vse_best_runs_BTCUSD.json"
+target = "data/vse_best_runs_BTCUSD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_COFFEEARABICA.json"
+target = "data/vse_best_runs_COFFEEARABICA.json"
+
+[[public_file]]
+path = "data/vse_best_runs_COPPER.json"
+target = "data/vse_best_runs_COPPER.json"
+
+[[public_file]]
+path = "data/vse_best_runs_DOGEUSD.json"
+target = "data/vse_best_runs_DOGEUSD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_DXY.json"
+target = "data/vse_best_runs_DXY.json"
+
+[[public_file]]
+path = "data/vse_best_runs_ETHUSD.json"
+target = "data/vse_best_runs_ETHUSD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_GOLD.json"
+target = "data/vse_best_runs_GOLD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_J225.json"
+target = "data/vse_best_runs_J225.json"
+
+[[public_file]]
+path = "data/vse_best_runs_NATURALGAS.json"
+target = "data/vse_best_runs_NATURALGAS.json"
+
+[[public_file]]
+path = "data/vse_best_runs_PLATINUM.json"
+target = "data/vse_best_runs_PLATINUM.json"
+
+[[public_file]]
+path = "data/vse_best_runs_SILVER.json"
+target = "data/vse_best_runs_SILVER.json"
+
+[[public_file]]
+path = "data/vse_best_runs_SOLUSD.json"
+target = "data/vse_best_runs_SOLUSD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_SOXL.json"
+target = "data/vse_best_runs_SOXL.json"
+
+[[public_file]]
+path = "data/vse_best_runs_SW20.json"
+target = "data/vse_best_runs_SW20.json"
+
+[[public_file]]
+path = "data/vse_best_runs_UNIUSD.json"
+target = "data/vse_best_runs_UNIUSD.json"
+
+[[public_file]]
+path = "data/vse_best_runs_US100.json"
+target = "data/vse_best_runs_US100.json"
+
+[[public_file]]
+path = "data/vse_best_runs_USCOCOA.json"
+target = "data/vse_best_runs_USCOCOA.json"
+
+[[public_file]]
+path = "data/vse_best_runs_USDJPY.json"
+target = "data/vse_best_runs_USDJPY.json"
+
+[[public_file]]
+path = "data/vse_best_runs_XRPUSD.json"
+target = "data/vse_best_runs_XRPUSD.json"
+
+[[public_file]]
+path = "data/vse_refine_ALUMINUM_d1000.json"
+target = "data/vse_refine_ALUMINUM_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_ALUMINUM_d500.json"
+target = "data/vse_refine_ALUMINUM_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_AU200_d1000.json"
+target = "data/vse_refine_AU200_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_AU200_d480.json"
+target = "data/vse_refine_AU200_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_BTCUSD_d350.json"
+target = "data/vse_refine_BTCUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_BTCUSD_d500.json"
+target = "data/vse_refine_BTCUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_BTCUSD_d700.json"
+target = "data/vse_refine_BTCUSD_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_COFFEEARABICA_d1000.json"
+target = "data/vse_refine_COFFEEARABICA_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_COFFEEARABICA_d480.json"
+target = "data/vse_refine_COFFEEARABICA_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_COFFEEARABICA_d500.json"
+target = "data/vse_refine_COFFEEARABICA_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_COFFEEARABICA_d600.json"
+target = "data/vse_refine_COFFEEARABICA_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_COPPER_d1000.json"
+target = "data/vse_refine_COPPER_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_COPPER_d480.json"
+target = "data/vse_refine_COPPER_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_COPPER_d500.json"
+target = "data/vse_refine_COPPER_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_COPPER_d600.json"
+target = "data/vse_refine_COPPER_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_DOGEUSD_d350.json"
+target = "data/vse_refine_DOGEUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_DOGEUSD_d500.json"
+target = "data/vse_refine_DOGEUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_DOGEUSD_d700.json"
+target = "data/vse_refine_DOGEUSD_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_DOTUSD_d500.json"
+target = "data/vse_refine_DOTUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_DXY_d1000.json"
+target = "data/vse_refine_DXY_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_DXY_d480.json"
+target = "data/vse_refine_DXY_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_DXY_d500.json"
+target = "data/vse_refine_DXY_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_DXY_d600.json"
+target = "data/vse_refine_DXY_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d100.json"
+target = "data/vse_refine_ETHUSD_d100.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d25.json"
+target = "data/vse_refine_ETHUSD_d25.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d350.json"
+target = "data/vse_refine_ETHUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d50.json"
+target = "data/vse_refine_ETHUSD_d50.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d500.json"
+target = "data/vse_refine_ETHUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_ETHUSD_d700.json"
+target = "data/vse_refine_ETHUSD_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d10.json"
+target = "data/vse_refine_GOLD_d10.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d100.json"
+target = "data/vse_refine_GOLD_d100.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d1000.json"
+target = "data/vse_refine_GOLD_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d480.json"
+target = "data/vse_refine_GOLD_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d50.json"
+target = "data/vse_refine_GOLD_d50.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d500.json"
+target = "data/vse_refine_GOLD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_GOLD_d600.json"
+target = "data/vse_refine_GOLD_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_J225_d1000.json"
+target = "data/vse_refine_J225_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_J225_d480.json"
+target = "data/vse_refine_J225_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_J225_d500.json"
+target = "data/vse_refine_J225_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_J225_d600.json"
+target = "data/vse_refine_J225_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_MU_d1000.json"
+target = "data/vse_refine_MU_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_MU_d480.json"
+target = "data/vse_refine_MU_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_NATURALGAS_d1000.json"
+target = "data/vse_refine_NATURALGAS_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_NATURALGAS_d480.json"
+target = "data/vse_refine_NATURALGAS_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_NATURALGAS_d500.json"
+target = "data/vse_refine_NATURALGAS_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_NATURALGAS_d600.json"
+target = "data/vse_refine_NATURALGAS_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_OIL_CRUDE_d1000.json"
+target = "data/vse_refine_OIL_CRUDE_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_OIL_CRUDE_d480.json"
+target = "data/vse_refine_OIL_CRUDE_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_PALLADIUM_d1000.json"
+target = "data/vse_refine_PALLADIUM_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_PALLADIUM_d480.json"
+target = "data/vse_refine_PALLADIUM_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_PALLADIUM_d500.json"
+target = "data/vse_refine_PALLADIUM_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_PLATINUM_d1000.json"
+target = "data/vse_refine_PLATINUM_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_PLATINUM_d480.json"
+target = "data/vse_refine_PLATINUM_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_PLATINUM_d500.json"
+target = "data/vse_refine_PLATINUM_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_PLATINUM_d600.json"
+target = "data/vse_refine_PLATINUM_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_PLTR_d1000.json"
+target = "data/vse_refine_PLTR_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_PLTR_d480.json"
+target = "data/vse_refine_PLTR_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_RTY_d1000.json"
+target = "data/vse_refine_RTY_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_SILVER_d1000.json"
+target = "data/vse_refine_SILVER_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_SILVER_d480.json"
+target = "data/vse_refine_SILVER_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_SILVER_d500.json"
+target = "data/vse_refine_SILVER_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_SILVER_d600.json"
+target = "data/vse_refine_SILVER_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_SOLUSD_d350.json"
+target = "data/vse_refine_SOLUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_SOLUSD_d500.json"
+target = "data/vse_refine_SOLUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_SOLUSD_d700.json"
+target = "data/vse_refine_SOLUSD_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_SOXL_d1000.json"
+target = "data/vse_refine_SOXL_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_SOXL_d480.json"
+target = "data/vse_refine_SOXL_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_SOXL_d500.json"
+target = "data/vse_refine_SOXL_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_SOXL_d600.json"
+target = "data/vse_refine_SOXL_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_SW20_d1000.json"
+target = "data/vse_refine_SW20_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_SW20_d480.json"
+target = "data/vse_refine_SW20_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_SW20_d500.json"
+target = "data/vse_refine_SW20_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_SW20_d600.json"
+target = "data/vse_refine_SW20_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_UNIUSD_d350.json"
+target = "data/vse_refine_UNIUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_UNIUSD_d500.json"
+target = "data/vse_refine_UNIUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_UNIUSD_d700.json"
+target = "data/vse_refine_UNIUSD_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_US100_d1000.json"
+target = "data/vse_refine_US100_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_US100_d480.json"
+target = "data/vse_refine_US100_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_US100_d500.json"
+target = "data/vse_refine_US100_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_US100_d600.json"
+target = "data/vse_refine_US100_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_USCOCOA_d1000.json"
+target = "data/vse_refine_USCOCOA_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_USCOCOA_d480.json"
+target = "data/vse_refine_USCOCOA_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_USCOCOA_d500.json"
+target = "data/vse_refine_USCOCOA_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_USCOCOA_d600.json"
+target = "data/vse_refine_USCOCOA_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_USCOCOA_d700.json"
+target = "data/vse_refine_USCOCOA_d700.json"
+
+[[public_file]]
+path = "data/vse_refine_USDJPY_d1000.json"
+target = "data/vse_refine_USDJPY_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_USDJPY_d480.json"
+target = "data/vse_refine_USDJPY_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_USDJPY_d500.json"
+target = "data/vse_refine_USDJPY_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_USDJPY_d600.json"
+target = "data/vse_refine_USDJPY_d600.json"
+
+[[public_file]]
+path = "data/vse_refine_VIX_d1000.json"
+target = "data/vse_refine_VIX_d1000.json"
+
+[[public_file]]
+path = "data/vse_refine_VIX_d480.json"
+target = "data/vse_refine_VIX_d480.json"
+
+[[public_file]]
+path = "data/vse_refine_VIX_d500.json"
+target = "data/vse_refine_VIX_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_XRPUSD_d350.json"
+target = "data/vse_refine_XRPUSD_d350.json"
+
+[[public_file]]
+path = "data/vse_refine_XRPUSD_d500.json"
+target = "data/vse_refine_XRPUSD_d500.json"
+
+[[public_file]]
+path = "data/vse_refine_XRPUSD_d700.json"
+target = "data/vse_refine_XRPUSD_d700.json"
+
+[[public_file]]
+path = "manage.py"
+target = "manage.py"
+
+[[public_file]]
+path = "my_changes.patch"
+target = "my_changes.patch"
+
+[[public_file]]
+path = "ops/backfill_sp35_nl25.sh"
+target = "ops/backfill_sp35_nl25.sh"
+
+[[public_file]]
+path = "ops/codex_continue.md"
+target = "ops/codex_continue.md"
+
+[[public_file]]
+path = "ops/cron_env.sh"
+target = "ops/cron_env.sh"
+
+[[public_file]]
+path = "ops/harden_permissions.sh"
+target = "ops/harden_permissions.sh"
+
+[[public_file]]
+path = "ops/live_mirror_recovery.txt"
+target = "ops/live_mirror_recovery.txt"
+
+[[public_file]]
+path = "ops/logrotate.conf"
+target = "ops/logrotate.conf"
+
+[[public_file]]
+path = "public_export.toml"
+target = "public_export.toml"
+
+[[public_file]]
+path = "public_scaffold/CONTRIBUTING.md"
+target = "CONTRIBUTING.md"
+
+[[public_file]]
+path = "public_scaffold/LICENSE"
+target = "LICENSE"
+
+[[public_file]]
+path = "public_scaffold/NOTICE.tmpl"
+target = "NOTICE"
+template = true
+
+[[public_file]]
+path = "public_scaffold/OPERATIONS.md"
+target = "OPERATIONS.md"
+
+[[public_file]]
+path = "public_scaffold/README.md.tmpl"
+target = "README.md"
+template = true
+
+[[public_file]]
+path = "public_scaffold/RESEARCH.md"
+target = "RESEARCH.md"
+
+[[public_file]]
+path = "public_scaffold/SECURITY.md"
+target = "SECURITY.md"
+
+[[public_file]]
+path = "public_scaffold/app/config/devsettings.py"
+target = "config/devsettings.py"
+
+[[public_file]]
+path = "public_scaffold/app/config/settings.py"
+target = "config/settings.py"
+
+[[public_file]]
+path = "public_scaffold/app/core/setup_provider.py"
+target = "core/setup_provider.py"
+
+[[public_file]]
+path = "public_scaffold/env.example.tmpl"
+target = ".env.example"
+template = true
+
+[[public_file]]
+path = "public_scaffold/examples/best_strategies.json"
+target = "data/best_strategies.json"
+
+[[public_file]]
+path = "public_scaffold/examples/dashboard.json"
+target = "examples/dashboard.json"
+
+[[public_file]]
+path = "public_scaffold/examples/equity.json"
+target = "examples/equity.json"
+
+[[public_file]]
+path = "public_scaffold/examples/setup_of_the_day.json"
+target = "examples/setup_of_the_day.json"
+
+[[public_file]]
+path = "public_scaffold/examples/simulated_positions.json"
+target = "examples/simulated_positions.json"
+
+[[public_file]]
+path = "public_scaffold/examples/synthetic.json"
+target = "examples/synthetic.json"
+
+[[public_file]]
+path = "public_scaffold/examples/synthetic.svg"
+target = "examples/synthetic.svg"
+
+[[public_file]]
+path = "public_scaffold/github/workflows/ci.yml"
+target = ".github/workflows/ci.yml"
+
+[[public_file]]
+path = "public_scaffold/gitignore"
+target = ".gitignore"
+
+[[public_file]]
+path = "public_scaffold/public_metadata.toml"
+target = "public_metadata.toml"
+
+[[public_file]]
+path = "public_scaffold/requirements-ci.txt"
+target = "requirements-ci.txt"
+
+[[public_file]]
+path = "public_scaffold/requirements-dev.txt"
+target = "requirements-dev.txt"
+
+[[public_file]]
+path = "public_scaffold/requirements-ta.txt"
+target = "requirements-ta.txt"
+
+[[public_file]]
+path = "public_scaffold/requirements.txt"
+target = "requirements.txt"
+
+[[public_file]]
+path = "public_scaffold/tests/test_broker_trade_service.py"
+target = "tests/test_public_broker_trade_service.py"
+
+[[public_file]]
+path = "public_scaffold/tests/test_components.py"
+target = "tests/test_components.py"
+
+[[public_file]]
+path = "public_scaffold/tests/test_self_hosting.py"
+target = "tests/test_self_hosting.py"
+
+[[public_file]]
+path = "pyproject.toml"
+target = "pyproject.toml"
+
+[[public_file]]
+path = "security/audit-requirements.lock"
+target = "security/audit-requirements.lock"
+
+[[public_file]]
+path = "security/audit-requirements.txt"
+target = "security/audit-requirements.txt"
+
+[[public_file]]
+path = "static/css/style.css"
+target = "static/css/style.css"
+
+[[public_file]]
+path = "static/fonts/HubotSans/HubotSans-Light.woff2"
+target = "static/fonts/HubotSans/HubotSans-Light.woff2"
+sha256 = "de357d18679ee43fdf5d390047f43a0e861add43bfd103f5dbf8fc2f6498a104"
+
+[[public_file]]
+path = "static/fonts/HubotSans/OFL.txt"
+target = "static/fonts/HubotSans/OFL.txt"
+
+[[public_file]]
+path = "static/fonts/IBMPlexMono/IBMPlexMono-Bold.woff2"
+target = "static/fonts/IBMPlexMono/IBMPlexMono-Bold.woff2"
+sha256 = "5788454f0ba4bd6300752c474215c4dd926682fa173ae1c6252d57828b6a235d"
+
+[[public_file]]
+path = "static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2"
+target = "static/fonts/IBMPlexMono/IBMPlexMono-Medium.woff2"
+sha256 = "8c2c290cbd998fa1f647e4572aca6ebbd72589551b0f3f9f8bb8628fbb8219d5"
+
+[[public_file]]
+path = "static/fonts/IBMPlexMono/IBMPlexMono-Regular.woff2"
+target = "static/fonts/IBMPlexMono/IBMPlexMono-Regular.woff2"
+sha256 = "49ce58b41a0e1cb921c0f58d9a5b8b96a2cc21437c7066f3ba4f24873076d131"
+
+[[public_file]]
+path = "static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2"
+target = "static/fonts/IBMPlexMono/IBMPlexMono-SemiBold.woff2"
+sha256 = "ed5eaca7522336959d6c3810bd9bb78424f0d964082d581bfbea169ee08d14e3"
+
+[[public_file]]
+path = "static/fonts/IBMPlexMono/LICENSE.txt"
+target = "static/fonts/IBMPlexMono/LICENSE.txt"
+
+[[public_file]]
+path = "static/images/apple-touch-icon.png"
+target = "static/images/apple-touch-icon.png"
+sha256 = "68bc3a4cc4c0a391bc62207c70bf1f4e9abcaff7ed100473b25403100479f2cf"
+
+[[public_file]]
+path = "static/images/apple-touch-icon_redesign_v2.png"
+target = "static/images/apple-touch-icon_redesign_v2.png"
+sha256 = "169790429fc900169aec414a3c2b00948dc1430566dc1b24afbdf3c6b64b7ea6"
+
+[[public_file]]
+path = "static/images/apple-touch-icon_redesign_v3.png"
+target = "static/images/apple-touch-icon_redesign_v3.png"
+sha256 = "30c4cbd82e4505db08b429f0c8b8bd6aaaafc35d36ca49993e15599499f9e2bf"
+
+[[public_file]]
+path = "static/images/favicon.ico"
+target = "static/images/favicon.ico"
+sha256 = "02122320bf5c68b65e863af66d3a39c1be2860de7a8e1ea00e9fd659c9ed6b11"
+
+[[public_file]]
+path = "static/images/favicon_redesign_v2.ico"
+target = "static/images/favicon_redesign_v2.ico"
+sha256 = "9b2ff699e9dc495c3c6c18938b88f051dc4cdea8d692a9a8f9ef2ed3cc5e6e4c"
+
+[[public_file]]
+path = "static/images/favicon_redesign_v2_32.png"
+target = "static/images/favicon_redesign_v2_32.png"
+sha256 = "2f4d7a7466434224cf7dea259533b1145e46150fd0674d76ef1b7cdebc5d507c"
+
+[[public_file]]
+path = "static/images/favicon_redesign_v3.ico"
+target = "static/images/favicon_redesign_v3.ico"
+sha256 = "00ab1019315ea32021116afbbb5846314338b40733da8e679d36f2a51f426ac0"
+
+[[public_file]]
+path = "static/images/favicon_redesign_v3_32.png"
+target = "static/images/favicon_redesign_v3_32.png"
+sha256 = "7fe54747a2db0cd8ccd31d41c639148c3f0eb5ffd649392c8917b802c9fc07be"
+
+[[public_file]]
+path = "static/images/favicon_redesign_v3_512.png"
+target = "static/images/favicon_redesign_v3_512.png"
+sha256 = "6c9ae7ad21092ad849522a39a8e212a104e82b135b7e9c7223855ee4c806743e"
+
+[[public_file]]
+path = "static/images/logo.png"
+target = "static/images/logo.png"
+sha256 = "ef830ee4ba2d69dcc41ecbb42b3b1f223d0caf52ae16294bb7997bfbffb2565e"
+
+[[public_file]]
+path = "static/images/logo_badge_v3_512.png"
+target = "static/images/logo_badge_v3_512.png"
+sha256 = "7a6eec96e7675cf8ee7c7ecd2543fca0d5fc1d2415b23edb3a154426985928a5"
+
+[[public_file]]
+path = "static/images/logo_badge_v3_512.webp"
+target = "static/images/logo_badge_v3_512.webp"
+sha256 = "198de5e68260db8efe5e208b497cef7c2acf231609c8b560c8e51c54cc54c350"
+
+[[public_file]]
+path = "static/images/logo_badge_v4_512.png"
+target = "static/images/logo_badge_v4_512.png"
+sha256 = "0ab8ff20cd0bc9cc683b0ad401a35f96237fdf1500a805b93eb9cbc9851164c6"
+
+[[public_file]]
+path = "static/images/logo_badge_v4_512.webp"
+target = "static/images/logo_badge_v4_512.webp"
+sha256 = "f7250adef9ac27ecd0bce08931616462e07939b0cb88639be7486d086e905e8e"
+
+[[public_file]]
+path = "static/images/logo_badge_v5_512.png"
+target = "static/images/logo_badge_v5_512.png"
+sha256 = "8547ee723465eabe6f14685fcb981793901f93e890764447587380ceea54d407"
+
+[[public_file]]
+path = "static/images/logo_badge_v5_512.webp"
+target = "static/images/logo_badge_v5_512.webp"
+sha256 = "7fd63c8503edb244d9e35424288510a6e9d1fb725f08e8e1ecd320375638ca15"
+
+[[public_file]]
+path = "static/images/logo_badge_v6_512.png"
+target = "static/images/logo_badge_v6_512.png"
+sha256 = "4ad3bd4f2d9e0086056096f4b320d00fc8b14f0771c716b32bbd205095c97324"
+
+[[public_file]]
+path = "static/images/logo_badge_v6_512.webp"
+target = "static/images/logo_badge_v6_512.webp"
+sha256 = "c76bc5a5971ae72ad5c9e9257565c5ffdba71b366883007e08a857e19cc43508"
+
+[[public_file]]
+path = "static/images/logo_before_solid_cleanup.png"
+target = "static/images/logo_before_solid_cleanup.png"
+sha256 = "007ac5660b512ade773753e9c808105b2ea8ab9ace3f00edbc5c41dce96e271b"
+
+[[public_file]]
+path = "static/images/logo_before_transparent_backup.png"
+target = "static/images/logo_before_transparent_backup.png"
+sha256 = "0c04a25e3ac880710f9d68baef34491578ace2f7713978e8f45861f213ad7930"
+
+[[public_file]]
+path = "static/images/logo_no_text.png"
+target = "static/images/logo_no_text.png"
+sha256 = "0c04a25e3ac880710f9d68baef34491578ace2f7713978e8f45861f213ad7930"
+
+[[public_file]]
+path = "static/images/logo_redesign_v2.png"
+target = "static/images/logo_redesign_v2.png"
+sha256 = "c5cb5468408b5cc76dafb56c055ffe9cf49c13ebf20e90bc181ec8610fcecd7f"
+
+[[public_file]]
+path = "static/images/logo_redesign_v2_start_512.png"
+target = "static/images/logo_redesign_v2_start_512.png"
+sha256 = "60fc4d3b4147e8550748aa676ad5df5670246d45d095447b6de45986cf655a1a"
+
+[[public_file]]
+path = "static/images/logo_redesign_v2_start_512.webp"
+target = "static/images/logo_redesign_v2_start_512.webp"
+sha256 = "49e4baad61929a7c52aa6f93ecb3c0b1aa92c8cfe0a2f1e0350b3c190f215e53"
+
+[[public_file]]
+path = "static/images/logo_redesign_v2_watermark_320.webp"
+target = "static/images/logo_redesign_v2_watermark_320.webp"
+sha256 = "5b7273a344604d38520671bc5af3adba0c7185e27ef7b50ede6f4b106d683c15"
+
+[[public_file]]
+path = "static/images/logo_redesign_v2_watermark_640.webp"
+target = "static/images/logo_redesign_v2_watermark_640.webp"
+sha256 = "540229eceeb03b8c708eb237227650f762a35e3c15834ce0b49a63f5d59ac8c9"
+
+[[public_file]]
+path = "static/images/logo_start_512.png"
+target = "static/images/logo_start_512.png"
+sha256 = "26e0640b063deea88bcd0bb086e480cab9b8b71843f1b6320a678af208ccdc2a"
+
+[[public_file]]
+path = "static/images/logo_start_512.webp"
+target = "static/images/logo_start_512.webp"
+sha256 = "7851f7c37feed4c9846a4cf7df6a188216738613faf371ebbb9d8314cb5a0c1f"
+
+[[public_file]]
+path = "static/images/logo_transparent.png"
+target = "static/images/logo_transparent.png"
+sha256 = "007ac5660b512ade773753e9c808105b2ea8ab9ace3f00edbc5c41dce96e271b"
+
+[[public_file]]
+path = "static/images/logo_watermark_320.webp"
+target = "static/images/logo_watermark_320.webp"
+sha256 = "6ef92ffa2ac2c6fa6558537a625b9a51b0ecf4e2ec8bcf7d70d8aef400d324e2"
+
+[[public_file]]
+path = "static/images/logo_watermark_640.webp"
+target = "static/images/logo_watermark_640.webp"
+sha256 = "579115dc6896b16b0f1e501b54376e7af58c66fd603e6605845e342b89f061ca"
+
+[[public_file]]
+path = "static/images/logo_with_text_backup.png"
+target = "static/images/logo_with_text_backup.png"
+sha256 = "7666b3497735cd9a6bcd6a6fd604034c3b874b11e30fcf6b891ae7e7b564138c"
+
+[[public_file]]
+path = "static/images/tech/html5-badge.svg"
+target = "static/images/tech/html5-badge.svg"
+
+[[public_file]]
+path = "static/images/tech/javascript-community.svg"
+target = "static/images/tech/javascript-community.svg"
+
+[[public_file]]
+path = "static/images/tech/python-logo-only.svg"
+target = "static/images/tech/python-logo-only.svg"
+
+[[public_file]]
+path = "static/images/tech/tux-bw-tran.gif"
+target = "static/images/tech/tux-bw-tran.gif"
+sha256 = "0e1bcb80db307f1220929ad1389138575e75c66c44e374d3939db1f7e8ad2dc4"
+
+[[public_file]]
+path = "static/images/tech/tux.gif"
+target = "static/images/tech/tux.gif"
+sha256 = "8779af6f0f7b101a2ce011b8abe50c4744e7d4d55b2e7a5cf4254b3701b7d711"
+
+[[public_file]]
+path = "static/images/toast_watermark_v3_320.webp"
+target = "static/images/toast_watermark_v3_320.webp"
+sha256 = "9200adbeb2ff1527677426ec0553d55b523803add1f02da6b30d78bdd9f26e61"
+
+[[public_file]]
+path = "static/images/toast_watermark_v3_512.webp"
+target = "static/images/toast_watermark_v3_512.webp"
+sha256 = "733ed21cfffaa83f68664c48d66d70c00113f80bdffc8134da9c0cda03e028e0"
+
+[[public_file]]
+path = "static/js/app.js"
+target = "static/js/app.js"
+
+[[public_file]]
+path = "static/js/app_main.js"
+target = "static/js/app_main.js"
+
+[[public_file]]
+path = "static/js/theme_bootstrap.js"
+target = "static/js/theme_bootstrap.js"
+
+[[public_file]]
+path = "templates/index.html"
+target = "templates/index.html"
+
+[[public_file]]
+path = "templates/subscription_action.html"
+target = "templates/subscription_action.html"
+
+[[public_file]]
+path = "terminal_log.txt"
+target = "terminal_log.txt"
+
+[[public_file]]
+path = "test.sh"
+target = "test.sh"
+
+[[public_file]]
+path = "tests/test_account_snapshot_validation.py"
+target = "tests/test_account_snapshot_validation.py"
+
+[[public_file]]
+path = "tests/test_benchmark_data.py"
+target = "tests/test_benchmark_data.py"
+
+[[public_file]]
+path = "tests/test_benchmark_visibility.py"
+target = "tests/test_benchmark_visibility.py"
+
+[[public_file]]
+path = "tests/test_branding.py"
+target = "tests/test_branding.py"
+
+[[public_file]]
+path = "tests/test_broker_trade_service.py"
+target = "tests/test_broker_trade_service.py"
+
+[[public_file]]
+path = "tests/test_capital_account.py"
+target = "tests/test_capital_account.py"
+
+[[public_file]]
+path = "tests/test_capital_live_trade_switch.py"
+target = "tests/test_capital_live_trade_switch.py"
+
+[[public_file]]
+path = "tests/test_capital_stream.py"
+target = "tests/test_capital_stream.py"
+
+[[public_file]]
+path = "tests/test_closed_trades_ui.py"
+target = "tests/test_closed_trades_ui.py"
+
+[[public_file]]
+path = "tests/test_codex_continue.py"
+target = "tests/test_codex_continue.py"
+
+[[public_file]]
+path = "tests/test_execute_setup_risk_utilization.py"
+target = "tests/test_execute_setup_risk_utilization.py"
+
+[[public_file]]
+path = "tests/test_frontend_security.py"
+target = "tests/test_frontend_security.py"
+
+[[public_file]]
+path = "tests/test_home_copy.py"
+target = "tests/test_home_copy.py"
+
+[[public_file]]
+path = "tests/test_live_metric_display.py"
+target = "tests/test_live_metric_display.py"
+
+[[public_file]]
+path = "tests/test_live_mirror_recovery.py"
+target = "tests/test_live_mirror_recovery.py"
+
+[[public_file]]
+path = "tests/test_live_snapshot_endpoints.py"
+target = "tests/test_live_snapshot_endpoints.py"
+
+[[public_file]]
+path = "tests/test_mail_delivery_security.py"
+target = "tests/test_mail_delivery_security.py"
+
+[[public_file]]
+path = "tests/test_monitor_close_failure_notify.py"
+target = "tests/test_monitor_close_failure_notify.py"
+
+[[public_file]]
+path = "tests/test_operational_security.py"
+target = "tests/test_operational_security.py"
+
+[[public_file]]
+path = "tests/test_portfolio_compare_historical.py"
+target = "tests/test_portfolio_compare_historical.py"
+
+[[public_file]]
+path = "tests/test_portfolio_compare_signal_block.py"
+target = "tests/test_portfolio_compare_signal_block.py"
+
+[[public_file]]
+path = "tests/test_private_git_automation.py"
+target = "tests/test_private_git_automation.py"
+
+[[public_file]]
+path = "tests/test_public_activity_feed.py"
+target = "tests/test_public_activity_feed.py"
+
+[[public_file]]
+path = "tests/test_public_ci_policy.py"
+target = "tests/test_public_ci_policy.py"
+
+[[public_file]]
+path = "tests/test_public_export_boundary.py"
+target = "tests/test_public_export_boundary.py"
+
+[[public_file]]
+path = "tests/test_public_export_builder.py"
+target = "tests/test_public_export_builder.py"
+
+[[public_file]]
+path = "tests/test_public_git_automation.py"
+target = "tests/test_public_git_automation.py"
+
+[[public_file]]
+path = "tests/test_public_release_audit.py"
+target = "tests/test_public_release_audit.py"
+
+[[public_file]]
+path = "tests/test_runtime_limits.py"
+target = "tests/test_runtime_limits.py"
+
+[[public_file]]
+path = "tests/test_secret_key_security.py"
+target = "tests/test_secret_key_security.py"
+
+[[public_file]]
+path = "tests/test_start_guide_layout.py"
+target = "tests/test_start_guide_layout.py"
+
+[[public_file]]
+path = "tests/test_strategy_metrics.py"
+target = "tests/test_strategy_metrics.py"
+
+[[public_file]]
+path = "tests/test_stream_subscription_runtime.py"
+target = "tests/test_stream_subscription_runtime.py"
+
+[[public_file]]
+path = "tests/test_stream_vse_entry_runtime.py"
+target = "tests/test_stream_vse_entry_runtime.py"
+
+[[public_file]]
+path = "tests/test_stream_vse_execution_retry.py"
+target = "tests/test_stream_vse_execution_retry.py"
+
+[[public_file]]
+path = "tests/test_stream_vse_trail_touch.py"
+target = "tests/test_stream_vse_trail_touch.py"
+
+[[public_file]]
+path = "tests/test_subscription_token_security.py"
+target = "tests/test_subscription_token_security.py"
+
+[[public_file]]
+path = "tests/test_theme_preferences.py"
+target = "tests/test_theme_preferences.py"
+
+[[public_file]]
+path = "tests/test_typography.py"
+target = "tests/test_typography.py"
+
+[[public_file]]
+path = "tests/test_version_display.py"
+target = "tests/test_version_display.py"
+
+[[public_file]]
+path = "tests/test_vse_holdout_warmup.py"
+target = "tests/test_vse_holdout_warmup.py"
+
+[[public_file]]
+path = "tests/test_vse_live_candidate.py"
+target = "tests/test_vse_live_candidate.py"
+
+[[public_file]]
+path = "tests/test_vse_live_watchlist.py"
+target = "tests/test_vse_live_watchlist.py"
+
+[[public_file]]
+path = "tests/test_vse_optimizer_fail_closed.py"
+target = "tests/test_vse_optimizer_fail_closed.py"
+
+[[public_file]]
+path = "tests/test_vse_optimizer_parity.py"
+target = "tests/test_vse_optimizer_parity.py"
+
+[[public_file]]
+path = "tests/test_vse_trailing_timing.py"
+target = "tests/test_vse_trailing_timing.py"
+
+[[public_file]]
+path = "tests/test_web_rate_limits.py"
+target = "tests/test_web_rate_limits.py"
+
+[[public_file]]
+path = "tools/audit_public_release.py"
+target = "tools/audit_public_release.py"
+
+[[public_file]]
+path = "tools/build_public_export.py"
+target = "tools/build_public_export.py"
+
+[[public_file]]
+path = "tools/check_static_delivery.py"
+target = "tools/check_static_delivery.py"
+
+[[public_file]]
+path = "tools/codex_continue.py"
+target = "tools/codex_continue.py"
+
+[[public_file]]
+path = "tools/live_account_monte_carlo_svg.py"
+target = "tools/live_account_monte_carlo_svg.py"
+
+[[public_file]]
+path = "tools/portfolio_compare.py"
+target = "tools/portfolio_compare.py"
+
+[[public_file]]
+path = "tools/private_git_automation.py"
+target = "tools/private_git_automation.py"
+
+[[public_file]]
+path = "tools/process_limit_guard.py"
+target = "tools/process_limit_guard.py"
+
+[[public_file]]
+path = "tools/public_git_automation.py"
+target = "tools/public_git_automation.py"
+
+[[public_file]]
+path = "tools/public_metadata.py"
+target = "tools/public_metadata.py"
+
+[[public_file]]
+path = "tools/public_transforms.py"
+target = "tools/public_transforms.py"
+
+[[public_file]]
+path = "tools/run_tests.py"
+target = "tools/run_tests.py"
+
+[[public_file]]
+path = "tools/smtp_test.py"
+target = "tools/smtp_test.py"
+
+[[public_file]]
+path = "tools/timeout_notify.py"
+target = "tools/timeout_notify.py"
+
+[[public_file]]
+path = "tools/validate_public_export.py"
+target = "tools/validate_public_export.py"
+
+[[public_file]]
+path = "tools/vse_build_instrument_gate.py"
+target = "tools/vse_build_instrument_gate.py"
+
+[[public_file]]
+path = "tools/vse_check_filter_parity.py"
+target = "tools/vse_check_filter_parity.py"
+
+[[public_file]]
+path = "tools/vse_find_best_by_sharpe.py"
+target = "tools/vse_find_best_by_sharpe.py"
+
+[[public_file]]
+path = "tools/vse_history_support.py"
+target = "tools/vse_history_support.py"
+
+[[public_file]]
+path = "tools/vse_monte_carlo.py"
+target = "tools/vse_monte_carlo.py"
+
+[[public_file]]
+path = "tools/vse_objective.py"
+target = "tools/vse_objective.py"
+
+[[public_file]]
+path = "tools/vse_optimize_and_update.py"
+target = "tools/vse_optimize_and_update.py"
+
+[[public_file]]
+path = "tools/vse_policy_support.py"
+target = "tools/vse_policy_support.py"
+
+[[public_file]]
+path = "tools/vse_refine_params.py"
+target = "tools/vse_refine_params.py"
+
+[[public_file]]
+path = "tools/vse_selection_support.py"
+target = "tools/vse_selection_support.py"
+
+[[public_file]]
+path = "tools/vse_stability_check.py"
+target = "tools/vse_stability_check.py"
+
+[[public_file]]
+path = "tools/vse_stats_support.py"
+target = "tools/vse_stats_support.py"
+
+[[public_file]]
+path = "tools/vse_touch_confirm_support.py"
+target = "tools/vse_touch_confirm_support.py"

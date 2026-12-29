@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import math
 import time
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Optional, Tuple
 
 import requests
 from decouple import config as _dc
@@ -93,7 +93,13 @@ def build_trade_headers(api_base: str, debug: bool = False) -> Dict[str, str]:
 
 
 def resolve_confirm(
-    api_base: str, headers: Dict[str, str], ack: Dict[str, Any], debug: bool = False
+    api_base: str,
+    headers: Dict[str, str],
+    ack: Dict[str, Any],
+    debug: bool = False,
+    *,
+    attempts: int = 7,
+    timeout: float = 20,
 ) -> Dict[str, Any]:
     """Best-effort resolve dealId and status from confirms endpoint."""
     out = dict(ack or {})
@@ -101,9 +107,9 @@ def resolve_confirm(
     if not isinstance(deal_ref, str) or not deal_ref:
         return out
     conf_url = f"{str(api_base).rstrip('/')}/api/v1/confirms/{deal_ref}"
-    for attempt in range(1, 8):
+    for attempt in range(1, attempts + 1):
         try:
-            r = requests.get(conf_url, headers=headers, timeout=20)
+            r = requests.get(conf_url, headers=headers, timeout=timeout)
             if r.ok:
                 cj = _json_or_empty(r)
                 try:
@@ -122,7 +128,8 @@ def resolve_confirm(
                         out[key] = value
                 if did or st in TERMINAL_CONFIRM_FAILURE_STATUSES:
                     break
-            time.sleep(0.25 * attempt)
+            if attempt < attempts:
+                time.sleep(0.25 * attempt)
         except Exception:
             continue
     return out
@@ -229,11 +236,23 @@ def submit_open_order(
     debug: bool = False,
     headers: Optional[Dict[str, str]] = None,
     timeout: int = 30,
+    before_submit: Optional[Callable] = None,
+    on_ack: Optional[Callable] = None,
+    confirm_attempts: int = 7,
+    confirm_timeout: float = 20,
+    recover_from_positions: bool = True,
 ) -> Tuple[bool, Dict[str, Any], str, Dict[str, str]]:
     """
     Submit a trade open order (POST /positions).
     Returns: (ok, ack, error_message, headers_used)
     """
+    from core.capital_auth import checked_base
+
+    api_base = checked_base(api_base)
+    from core.capital_auth import LIVE_CAPITAL_BASE, live_new_trades_enabled
+
+    if api_base == LIVE_CAPITAL_BASE and not live_new_trades_enabled():
+        raise ValueError("New live orders disabled")
     hdrs = dict(headers or {})
     if not hdrs:
         hdrs = build_trade_headers(api_base, debug=debug)
@@ -244,6 +263,10 @@ def submit_open_order(
         ensure_account_header(api_base, hdrs)
 
     url = f"{str(api_base).rstrip('/')}/api/v1/positions"
+    # No authentication/account HTTP work may intervene between this guard
+    # and the POST. A refusal is guaranteed to mean no order was submitted.
+    if before_submit is not None:
+        before_submit(order)
     try:
         resp = requests.post(url, headers=hdrs, json=order, timeout=timeout)
     except Exception as e:
@@ -254,7 +277,17 @@ def submit_open_order(
     ack = _json_or_empty(resp)
     if "size" not in ack and isinstance(order, dict) and order.get("size") is not None:
         ack["size"] = order.get("size")
-    ack = resolve_confirm(api_base, hdrs, ack, debug=debug)
+    if on_ack is not None:
+        # Persist the broker reference before polling, including across crashes.
+        on_ack(ack)
+    ack = resolve_confirm(
+        api_base,
+        hdrs,
+        ack,
+        debug=debug,
+        attempts=confirm_attempts,
+        timeout=confirm_timeout,
+    )
     confirm_status = str((ack or {}).get("confirm_status") or "").strip().upper()
     if confirm_status in TERMINAL_CONFIRM_FAILURE_STATUSES:
         reason = ""
@@ -269,7 +302,7 @@ def submit_open_order(
         return False, ack, error, hdrs
 
     deal_id = ack.get("dealId") if isinstance(ack, dict) else None
-    if not (isinstance(deal_id, str) and deal_id):
+    if recover_from_positions and not (isinstance(deal_id, str) and deal_id):
         recovered_deal_id = resolve_open_deal_id_from_positions(
             api_base, hdrs, order, debug=debug
         )
@@ -298,6 +331,9 @@ def submit_close_order(
     - Else: POST /positions.
     Returns: (ok, ack, error_message, headers_used)
     """
+    from core.capital_auth import checked_base
+
+    api_base = checked_base(api_base)
     hdrs = dict(headers or {})
     if not hdrs:
         hdrs = build_trade_headers(api_base, debug=debug)
@@ -352,6 +388,9 @@ def submit_stop_update(
     if not (isinstance(deal_id, str) and deal_id):
         return False, "missing_deal_id", dict(headers or {})
 
+    from core.capital_auth import checked_base
+
+    api_base = checked_base(api_base)
     hdrs = dict(headers or {})
     if not hdrs:
         hdrs = build_trade_headers(api_base, debug=debug)

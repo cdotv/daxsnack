@@ -1,0 +1,122 @@
+{
+  "epic": "ETHUSD",
+  "target_dd": 5.0,
+  "top": [
+    {
+      "params": {
+        "skip_weekends": false,
+        "collect_equity_metrics": true,
+        "enforce_color_swings": false,
+        "wma_period": 40,
+        "max_hold_days": 4,
+        "vol_exit_mode": "avg20",
+        "vol_exit_factor": 1.0,
+        "disable_min_first_swing": true,
+        "require_break_pullback_extreme": true,
+        "require_positive_for_exits": true,
+        "trailing_stop_extreme": true,
+        "exit_on_color_reversal": false,
+        "entry_requires_small_body": false,
+        "entry_small_body_lookback": 20,
+        "entry_small_body_frac_of_avg_range": 0.35,
+        "entry_min_pullback_retrace_pct": 0.382,
+        "trailing_start_delay_bars": 0,
+        "trailing_update_requires_full_body_and_entry_color": false,
+        "trailing_update_anchor_body": false,
+        "require_exit_same_color": false,
+        "vol_exit_delay_days": 0,
+        "adx_period": 14,
+        "min_adx": 0.0,
+        "wma_slope_lookback": 0,
+        "min_wma_slope_bps_per_bar": 0.0,
+        "stop_atr_period": 14,
+        "stop_atr_mult": 1.0,
+        "entry_volume_filter_mode": "none",
+        "entry_volume_lookback": 20,
+        "entry_volume_multiplier": 1.0
+      },
+      "summary": {
+        "windows": 2,
+        "median_sharpe": 2.029058678814903,
+        "pos_sharpe_frac": 1.0,
+        "median_trades": 36.0,
+        "worst_dd": -3.850911884774244,
+        "beat_frac": null,
+        "beat_count": null,
+        "base_median_sharpe": null,
+        "base_median_trades": null,
+        "base_worst_dd": null,
+        "per": [
+          [
+            "last_252",
+            2.7443207639935747,
+            -0.9031835982186709,
+            21,
+            null,
+            null,
+            null
+          ],
+          [
+            "last_504",
+            1.3137965936362317,
+            -3.850911884774244,
+            51,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "metrics": {
+        "trades": 77,
+        "winrate_pct": 44.15584415584416,
+        "sharpe": 0.7822347361383404,
+        "max_dd_pct": -4.933796724538442,
+        "annual_pct": 3.69093751622378,
+        "latest_trades": [
+          {
+            "entry_date": "2025-10-21",
+            "exit_date": "2025-10-23",
+            "side": "SHORT",
+            "entry_fill": 3874.805,
+            "exit_fill": 3892.05,
+            "pnl": -6.07
+          },
+          {
+            "entry_date": "2025-10-15",
+            "exit_date": "2025-10-16",
+            "side": "SHORT",
+            "entry_fill": 3987.675,
+            "exit_fill": 3895.195,
+            "pnl": 34.52
+          },
+          {
+            "entry_date": "2025-10-09",
+            "exit_date": "2025-10-10",
+            "side": "SHORT",
+            "entry_fill": 4370.755,
+            "exit_fill": 3835.475,
+            "pnl": 262.27
+          },
+          {
+            "entry_date": "2025-10-02",
+            "exit_date": "2025-10-06",
+            "side": "LONG",
+            "entry_fill": 4487.635,
+            "exit_fill": 4686.525,
+            "pnl": 107.41
+          },
+          {
+            "entry_date": "2025-09-23",
+            "exit_date": "2025-09-25",
+            "side": "SHORT",
+            "entry_fill": 4164.975,
+            "exit_fill": 3875.225,
+            "pnl": 164.85
+          }
+        ]
+      },
+      "score": 0.561724
+    }
+  ]
+}

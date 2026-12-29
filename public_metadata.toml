@@ -1,0 +1,13 @@
+[public]
+project_name = "daxsnack"
+project_title = "Daxsnack"
+project_summary = "A self-hostable Django dashboard for strategy research, backtesting and execution."
+example_site_url = "https://example.com"
+example_contact_email = "contact@example.com"
+example_owner_name = "Example Operator"
+provider_setting = "TRADING_SYSTEM_HOME_PAYLOAD_PROVIDER"
+provider_example = "my_private_package.provider.get_home_payload"
+copyright_notice = "Copyright 2026 Christopher Vogt"
+source_project_name = "daxsnack"
+source_project_url = "https://daxsnack.com"
+source_author = "Christopher Vogt"

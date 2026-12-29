@@ -1,0 +1,92 @@
+SHELL=/bin/bash
+BASH_ENV=/srv/daxsnack/ops/cron_env.sh
+PATH=/usr/local/bin:/usr/bin:/bin:/srv/daxsnack/venv/bin
+CRON_TZ=UTC
+# Live server: cap implicit numeric worker pools to stay below RLIMIT_NPROC.
+TRADING_SYSTEM_NUMERIC_THREADS=1
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1
+VECLIB_MAXIMUM_THREADS=1
+
+BASE=/srv/daxsnack
+VENV=/srv/daxsnack/venv
+PY=/srv/daxsnack/venv/bin/python
+LOG=/srv/logs
+LOCK=/srv/daxsnack
+TIMEOUT_BACKTEST="$PY tools/timeout_notify.py --label backtest_weekly --limit 6h --kill-after 60s --"
+TIMEOUT_VERSION="$PY tools/timeout_notify.py --label update_version --limit 2m --kill-after 15s --"
+TIMEOUT_PAYLOAD="$PY tools/timeout_notify.py --label build_home_payload --limit 10m --kill-after 30s --"
+TIMEOUT_ACCOUNT="$PY tools/timeout_notify.py --label account_snapshot --limit 10m --kill-after 30s --"
+TIMEOUT_FETCH="$PY tools/timeout_notify.py --label fetch_candles --limit 45m --kill-after 60s --"
+TIMEOUT_MONITOR="$PY tools/timeout_notify.py --label monitor_vse_exits --limit 90m --kill-after 60s --"
+TIMEOUT_DAILY="$PY tools/timeout_notify.py --label daily_trade --limit 90m --kill-after 60s --"
+
+# SP35 and NL25 are under evaluation. Keep them out of daily watches until qualified.
+EPIC_INDEX_PREVIEW="SP35|NL25"
+EPIC_WEEKLY="USCOCOA|COFFEEARABICA|COPPER|SILVER|GOLD|BTCUSD|UNIUSD|US100|SW20|DOGEUSD|J225|DXY|ETHUSD|PLATINUM|NATURALGAS|SOLUSD|USDJPY|SOXL|XRPUSD|SP35|NL25"
+EPIC_COCOA="USCOCOA|COFFEEARABICA"
+EPIC_SW20="SW20|DXY"
+EPIC_SW20_WATCH="SW20"
+# DXY watch disabled; keep DXY in monitor/fetch universes for existing-position safety.
+#EPIC_DXY_WATCH="DXY"
+EPIC_MON_THU="COPPER|SILVER|GOLD|US100|OIL_CRUDE|VIX|PALLADIUM|PLATINUM|J225|NATURALGAS|USDJPY|SOXL"
+EPIC_FRI="COPPER|SILVER|GOLD|PALLADIUM|US100|OIL_CRUDE|VIX|PLATINUM|J225|DXY|NATURALGAS|USDJPY|SOXL"
+EPIC_FRI_WATCH="COPPER|SILVER|GOLD|PALLADIUM|US100|OIL_CRUDE|VIX|PLATINUM|J225|NATURALGAS|USDJPY|SOXL"
+EPIC_CRYPTO="BTCUSD|UNIUSD|DOGEUSD|ETHUSD|SOLUSD|XRPUSD"
+EPIC_MON_THU_MONITOR="COPPER|SILVER|GOLD|US100|OIL_CRUDE|VIX|PALLADIUM|PLATINUM|J225|NATURALGAS|USDJPY|SOXL|BTCUSD|UNIUSD|DOGEUSD|ETHUSD|SOLUSD|XRPUSD"
+FETCH_EPICS="USCOCOA|COFFEEARABICA|COPPER|SILVER|GOLD|BTCUSD|UNIUSD|US100|OIL_CRUDE|VIX|SW20|DOGEUSD|PALLADIUM|PLATINUM|J225|DXY|ETHUSD|US500|EU50|ACWI|BRKB|DE40|UK100|CN50|EWZ|NATURALGAS|AU200|SOLUSD|USDJPY|SOXL|XRPUSD|RTY|FR40|NL25|SP35|IT40|HK50|INDY|EWW|EZA|SG25|ACWX|EEM|IGF"
+
+# Rotate cron logs daily and retain two weeks of compressed history.
+# EXAMPLE 17 2 * * * mkdir -p /srv/state && /usr/sbin/logrotate --state /srv/state/daxsnack-logrotate.status /srv/daxsnack/ops/logrotate.conf >> /srv/logs/logrotate.log 2>&1
+
+# Process/thread budget guard (quiet unless warn/critical)
+# EXAMPLE * * * * * cd $BASE && $PY tools/process_limit_guard.py --warn-tasks 650 --critical-tasks 850 --log $LOG/process_limit_guard.log --top 12 --restart-supervisor 'streams:*' --restart-cooldown-sec 3600 >> $LOG/process_limit_guard.log 2>&1
+
+# Weekly Check --universe limited (removed palladium, vix, oil_crude)
+# EXAMPLE 15 0 * * 1 cd $BASE && flock -n $LOCK/.lock_backtest -c "$TIMEOUT_BACKTEST $PY backtest_all.py --back 300 --forward 0 --save_best_path data/best_strategies.json --strategies 'Volume Second Entry' --universe \"$EPIC_WEEKLY\" --force-add \"$EPIC_WEEKLY\"" >> $LOG/backtest_weekly.log 2>&1
+
+# The half-hour fetch captures the open HOUR bar. Re-fetch closed bars after the winter close.
+# EXAMPLE 5 21 * * 1-5 cd $BASE && flock -n $LOCK/.lock_candles -c "$TIMEOUT_FETCH $PY manage.py fetch_candles --max 5 --hourly --hourly-max 96 --epic \"$EPIC_INDEX_PREVIEW\"" >> $LOG/fetch_candles.log 2>&1
+
+# Demo preview only. Skip holidays and stale feeds, and never publish a watch.
+# EXAMPLE 15 21 * * 1-5 cd $BASE && today=$(date -u -I) && for epic in ${EPIC_INDEX_PREVIEW//|/ }; do grep -q "^$today," "data/candles/${epic}_DAY.csv" || exit 0; done && test -s data/instrument_gate.json && CAPITAL_API_BASE=https://demo-api-capital.backend-capital.com CAPITAL_LIVE_NEW_TRADES_ENABLED=false flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_INDEX_PREVIEW\" --dry-run --email none --debug" >> $LOG/daily_trade.log 2>&1
+
+# Update Version Number
+# EXAMPLE 5 7 * * * cd $BASE && flock -n $LOCK/.lock_update_version -c "$TIMEOUT_VERSION $PY manage.py update_version" >> $LOG/update_version.log 2>&1
+
+# Build Home Payload (precompute homepage data)
+# EXAMPLE * * * * * cd $BASE && flock -n $LOCK/.lock_home_payload -c "$TIMEOUT_PAYLOAD $PY manage.py build_home_payload --output data/home_payload.json --skip-minify-static" >> $LOG/build_home_payload.log 2>&1
+
+
+# Daily Trade (exits -> account snapshot -> trade)
+# Mon - Fri US COCOA | COFFEE ARABICA
+# EXAMPLE 15 17 * * 1-5 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_COCOA\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_COCOA\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Mon - Thu: monitor SW20 | DXY; create new watches for SW20 only.
+# EXAMPLE 45 20 * * 1-4 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_SW20\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_SW20_WATCH\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Fri SW20/DXY exit/account work before broker close; create a new SW20 watch only after the 20:00 UTC close.
+# EXAMPLE 45 19 * * 5 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_SW20\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1
+# EXAMPLE 15 20 * * 5 cd $BASE && echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_SW20_WATCH\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Mon - Thu DXY
+#45 21 * * 1-4 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_DXY\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_DXY\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Mon - Thu non-crypto group (crypto daily signals run after the UTC close below)
+# EXAMPLE 45 23 * * 1-4 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_MON_THU_MONITOR\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_MON_THU\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Fri: monitor the full group including DXY; create new watches without DXY.
+# EXAMPLE 45 20 * * 5 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_FRI\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_FRI_WATCH\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+# Fri - Sun crypto exit/account work before the UTC daily close.
+# EXAMPLE 45 23 * * 5-7 cd $BASE && echo "$(date -Is) START vse_monitor" >> $LOG/vse_monitor.log 2>&1 && flock -n $LOCK/.lock_vse_monitor -c "$TIMEOUT_MONITOR $PY manage.py monitor_vse_exits --force-all --epic \"$EPIC_CRYPTO\"" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) END $?" >> $LOG/vse_monitor.log 2>&1; echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1
+
+# Crypto completed-D signal creation: run after the 00:00 UTC candle close, every day.
+# EXAMPLE 15 0 * * * cd $BASE && echo "$(date -Is) START daily_trade" >> $LOG/daily_trade.log 2>&1; flock -n $LOCK/.lock_daily_trade -c "$TIMEOUT_DAILY $PY manage.py daily_trade --next-day-touch --use-instrument-gate --universe \"$EPIC_CRYPTO\"" >> $LOG/daily_trade.log 2>&1; echo "$(date -Is) END $?" >> $LOG/daily_trade.log 2>&1
+
+
+# Account Snapshot + Update Instruments Every Hour
+# At :30, refresh the previous hour's final prices alongside the current bar.
+# EXAMPLE 30 */1 * * * cd $BASE && echo "$(date -Is) START account_snapshot" >> $LOG/account_snapshot.log 2>&1; flock -n $LOCK/.lock_account -c "$TIMEOUT_ACCOUNT $PY manage.py account_snapshot" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) END $?" >> $LOG/account_snapshot.log 2>&1; echo "$(date -Is) START fetch_candles" >> $LOG/fetch_candles.log 2>&1; flock -n $LOCK/.lock_candles -c "$TIMEOUT_FETCH $PY manage.py fetch_candles --max 1 --merge-today --hourly --hourly-max 2 --epic \"$FETCH_EPICS\"" >> $LOG/fetch_candles.log 2>&1; echo "$(date -Is) END $?" >> $LOG/fetch_candles.log 2>&1

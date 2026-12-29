@@ -1,0 +1,36 @@
+from datetime import datetime
+
+BENCHMARK_ANCHOR_DATE = datetime(2025, 9, 1, 0, 0, 0)
+
+BENCHMARKS = (
+    ("BTCUSD", "bitcoin"),
+    ("GOLD", "gold"),
+    ("SILVER", "silver"),
+    ("OIL_CRUDE", "oil (wti)"),
+    ("DXY", "us dollar (dxy)"),
+    ("US500", "usa (s&p&nbsp;500)"),
+    ("US100", "usa tech (nasdaq&nbsp;100)"),
+    ("RTY", "usa small caps (russell&nbsp;2000)"),
+    ("DE40", "Germany (DAX)"),
+    ("UK100", "UK (FTSE 100)"),
+    ("SW20", "Switzerland (SMI)"),
+    ("AU200", "Australia (ASX 200)"),
+    ("EU50", "europe (stoxx&nbsp;50)"),
+    ("FR40", "france (cac&nbsp;40)"),
+    ("NL25", "netherlands (aex)"),
+    ("SP35", "spain (ibex&nbsp;35)"),
+    ("IT40", "italy (mib)"),
+    ("J225", "japan (nikkei&nbsp;225)"),
+    ("CN50", "China (A50)"),
+    ("HK50", "hong kong (hsi)"),
+    ("INDY", "india (nifty&nbsp;50)"),
+    ("EWW", "mexico (msci)"),
+    ("EZA", "s. africa (msci)"),
+    ("SG25", "singapore (sg25)"),
+    ("ACWI", "world (msci&nbsp;acwi)"),
+    ("ACWX", "world ex-us (acwx)"),
+    ("EEM", "emerging (msci)"),
+    ("IGF", "infrastructure"),
+    ("EWZ", "Brazil (MSCI Brazil)"),
+    ("BRKB", "Warren Buffett (BRK)"),
+)

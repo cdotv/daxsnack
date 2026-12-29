@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2025-10-16T00:00:00Z",
+  "best": {
+    "strategy": "Volume Second Entry",
+    "side": "long",
+    "entry": 48036.9,
+    "stop": 46918.0,
+    "instrument": {
+      "epic": "J225",
+      "symbol": "J225",
+      "name": "Japan 225"
+    },
+    "raw": {
+      "risk_pct": 0.01
+    }
+  }
+}

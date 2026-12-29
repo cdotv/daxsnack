@@ -83,9 +83,11 @@ class PublicComponentTests(unittest.TestCase):
 
 class PublicApplicationTests(SimpleTestCase):
     def test_homepage_runs_without_a_private_provider(self):
-        response = Client().get("/")
+        with patch("core.views.Quote.objects.order_by") as quotes:
+            quotes.return_value.first.return_value = None
+            response = Client().get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "your universe. your strategy. your setup.")
+        self.assertContains(response, "ds-data")
         self.assertNotContains(response, "Configure SITE_OWNER_ADDRESS")
 
     def test_provider_boundary_accepts_only_strict_documented_payloads(self):
@@ -113,34 +115,39 @@ class PublicApplicationTests(SimpleTestCase):
 
     def test_live_broker_writes_are_opt_in(self):
         with patch.dict(os.environ, {}, clear=False):
-            os.environ.pop("CAPITAL_LIVE_NEW_TRADES_ENABLED", None)
+            os.environ["CAPITAL_LIVE_ACCESS_ENABLED"] = "false"
+            os.environ["CAPITAL_LIVE_NEW_TRADES_ENABLED"] = "false"
             self.assertFalse(live_new_trades_enabled())
             self.assertEqual(
                 [target["name"] for target in get_trade_write_targets()], ["demo"]
             )
 
-    def test_private_source_categories_are_absent(self):
-        self.assertFalse((ROOT / "core" / "strategies").exists())
-        self.assertFalse((ROOT / "data").exists())
-        paths = [path.relative_to(ROOT).as_posix().lower() for path in ROOT.rglob("*")]
-        self.assertFalse(any("backtest" in path for path in paths))
+    def test_research_and_execution_present(self):
+        from core.strategies import get_registry
 
-    def test_source_identity_is_limited_to_attribution_files(self):
-        forbidden = ("dax" + "snack", "christopher" + " vogt")
-        attribution_files = {ROOT / "NOTICE", ROOT / "README.md"}
-        for path in ROOT.rglob("*"):
-            if not path.is_file() or ".git" in path.parts:
-                continue
-            try:
-                text = path.read_text(encoding="utf-8").casefold()
-            except UnicodeDecodeError:
-                continue
-            for value in forbidden:
-                with self.subTest(path=path, value=value):
-                    if path in attribution_files:
-                        self.assertIn(value, text)
-                    else:
-                        self.assertNotIn(value, text)
+        REGISTRY = get_registry()
+        self.assertIn("Volume Second Entry", REGISTRY)
+        self.assertGreaterEqual(len(REGISTRY), 8)
+        for path in [
+            "data/overrides_custom.json",
+            "backtest_all.py",
+            "tools/vse_optimize_and_update.py",
+            "core/management/commands/execute_setup.py",
+        ]:
+            self.assertTrue((ROOT / path).is_file(), path)
+
+    def test_live_auth_is_disabled_even_for_explicit_endpoints(self):
+        from core import capital_auth as auth
+
+        with (
+            patch.object(auth, "config", side_effect=lambda key, default=None: default),
+            patch.object(auth.requests, "post") as post,
+        ):
+            self.assertEqual(auth.get_api_base(), auth.DEMO_CAPITAL_BASE)
+            for url in [auth.LIVE_CAPITAL_BASE, "https://example.org"]:
+                with self.assertRaises(ValueError):
+                    auth.get_token_headers_for_base(url)
+            post.assert_not_called()
 
     def test_frontend_avoids_codeql_blocking_patterns(self):
         loader = (ROOT / "static" / "js" / "app.js").read_text(encoding="utf-8")
@@ -194,3 +201,43 @@ class PublicApplicationTests(SimpleTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublicBrokerGuards(unittest.TestCase):
+    def test_explicit_headers_do_not_bypass_live_access(self):
+        from core import capital_auth as auth, broker_trade_service as svc
+
+        with (
+            patch.object(auth, "config", side_effect=lambda key, default=None: default),
+            patch.object(svc.requests.sessions.Session, "request") as http,
+        ):
+            for operation, args in [
+                (svc.submit_open_order, ({},)),
+                (svc.submit_close_order, ({},)),
+                (svc.submit_stop_update, ("example", 1.0)),
+            ]:
+                with self.assertRaises(ValueError):
+                    operation(
+                        auth.LIVE_CAPITAL_BASE,
+                        *args,
+                        headers={"Accept": "application/json"},
+                    )
+            http.assert_not_called()
+
+    def test_management_access_does_not_enable_new_orders(self):
+        from core import capital_auth as auth, broker_trade_service as svc
+
+        with (
+            patch.dict(
+                os.environ,
+                CAPITAL_LIVE_ACCESS_ENABLED="true",
+                CAPITAL_LIVE_NEW_TRADES_ENABLED="false",
+            ),
+            patch.object(svc.requests.sessions.Session, "request") as http,
+        ):
+            self.assertIn("live", [x["name"] for x in auth.get_trade_write_targets()])
+            with self.assertRaises(ValueError):
+                svc.submit_open_order(
+                    auth.LIVE_CAPITAL_BASE, {}, headers={"X-CAP-ACCOUNT-ID": "test"}
+                )
+            http.assert_not_called()
